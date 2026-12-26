@@ -40,8 +40,10 @@ export interface AlertItem {
   timestamp?: string;
   /** 공식 공지 원문 링크 */
   url?: string;
-  /** 라이브 방송 등 확장 가능한 핵심 요약 (bullet 목록 또는 한 문단) */
+  /** 라이브 방송 등 확장 가능한 핵심 요약 (bullet 목록 또는 한 문단). 비어 있으면 요약 버튼 숨김 */
   summary?: string[] | string;
+  /** 요약 출처: gemini(AI 요약) · curated(수동 큐레이션) · rules(규칙 정제) */
+  summarySource?: 'gemini' | 'curated' | 'rules';
   source?: 'seed' | 'remote' | 'manual';
 }
 

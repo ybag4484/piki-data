@@ -132,6 +132,8 @@ npm run eas:production                    # AAB (Play Console 업로드용)
 | `EXPO_PUBLIC_FIREBASE_API_KEY` · `EXPO_PUBLIC_FIREBASE_PROJECT_ID` · `EXPO_PUBLIC_FIREBASE_APP_ID` 외 | (없음) | `가짜 AI` 커뮤니티 Firebase 실서비스 설정. 비우면 미리보기(로컬) 모드 — [FIREBASE_SETUP.md](./FIREBASE_SETUP.md) |
 | `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID` · `EXPO_PUBLIC_GOOGLE_ANDROID_CLIENT_ID` | (없음) | Google 로그인 OAuth 클라이언트 ID |
 
+> 앱이 아닌 **백엔드/GitHub Actions 전용 선택 환경변수**: `FCM_SERVICE_ACCOUNT_JSON`(FCM 토픽 푸시) · `GEMINI_API_KEY`(무료 티어 Gemini 요약, 없으면 규칙 정제 폴백) · `GEMINI_MODEL`(기본 `gemini-2.5-flash`). 발급·등록 방법은 `FIREBASE_SETUP.md` · `backend/README.md`.
+>
 > `EXPO_PUBLIC_*` 값은 빌드 시 앱 번들에 인라인됩니다. 바꾸면 **다시 빌드**해야 반영됩니다.
 > 비밀값(서비스 계정 JSON, API 키)은 여기에 넣지 마세요.
 

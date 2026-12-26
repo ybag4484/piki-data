@@ -356,6 +356,20 @@ SSR HTML 사이트는 `html_board` 의 `item_selector`/`link_regex`/`title_selec
 
 ---
 
+## 요약 정제 · 무료 Gemini 요약 (선택)
+
+`알림판` 의 라이브·공지 `summary`(내용 요약 보기)는 아래 순서로 만들어집니다.
+
+1. **규칙 정제 `clean_summary_lines()`** (`backend/scraper.py`) — 인사말/상투구(`안녕하세요`, `운영팀입니다`, `~입니다`, `자세한 내용은 아래에서…`, `감지된 새 글`), 쿠폰 코드 뭉치(대문자+숫자 8자 이상 — **쿠폰 코드는 쿠폰함에만**), 제목 반복, 영문 슬로건, 조사로 끊긴 단편을 제거합니다. **실질적인 핵심 줄이 1개 이상 남지 않으면 `summary: []`** 로 비우고, 앱은 `내용 요약 보기` 버튼을 숨깁니다.
+2. **선택형 Gemini 요약 (`GEMINI_API_KEY`)** — 무료 티어 Gemini API 를 `urllib.request` 만으로 호출(외부 패키지 추가 없음). 대상은 **라이브/쇼케이스 · 점검 연장/업데이트/신규/로드맵 등 중요 신규 글만**(쿠폰 글 제외, 쿠폰 코드는 프롬프트에서도 금지). 한국어 3~4줄 불릿 JSON 으로 받고, 인사말·쿠폰 코드·제목 반복은 규칙 정제로 한 번 더 걸러냅니다. 실패·할당량 초과·키 없음이면 조용히 규칙 정제로 폴백합니다.
+   - 모델 기본 `GEMINI_MODEL=gemini-2.5-flash` · 실행당 호출 상한 `GEMINI_MAX_CALLS`(기본 8)
+   - **캐시 재사용**: `alerts.json` 에 `summarySource: "gemini"` 또는 `"curated"` 로 저장된 글은 다음 실행에서 재요약하지 않습니다. `curated` 는 수동 큐레이션으로 절대 덮어쓰지 않습니다.
+   - **무료 Gemini API 키 3줄 가이드**: ① <https://aistudio.google.com/apikey> 에서 API 키 생성 → ② GitHub 저장소 `Settings → Secrets and variables → Actions → New repository secret` 에 이름 `GEMINI_API_KEY` 로 붙여 넣기 → ③ 워크플로(`.github/workflows/hourly-scrape.yml` = `docs/hourly-scrape.workflow.yml` 붙여넣기)의 Run hourly scraper `env` 에 `GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}` 한 줄이 있는지 확인.
+   - 수동 정리: `python3 backend/scraper.py --clean-only --export ../public` (수집 없이 기존 `alerts.json` 요약만 정제 · curated/gemini 캐시 유지)
+3. **한계 (솔직하게)**: 0원 자동 스크래퍼는 공식 글 본문의 핵심 문장을 규칙(또는 무료 Gemini)으로 정제해 보여주므로, 쇼케이스처럼 아주 긴 글은 원문 링크(`공지 원문 보기`)와 함께 보거나 별도 큐레이션 요약(`summarySource: "curated"`)을 덮어씌우는 구조가 가장 정확합니다.
+
+---
+
 ## 검증 명령
 
 ```bash
@@ -369,6 +383,9 @@ cd backend && python scraper.py --list-games
 cd backend && python scraper.py --dry-run
 cd backend && python scraper.py --dry-run --games sol-enchant,roadnine,poe2
 
-# 테스트 (오프라인, 선택)
-python3 -m unittest discover -s backend/tests -v   # backend/tests/test_scraper.py
+# 기존 public/alerts.json 요약만 정제 (수집 없음)
+cd backend && python scraper.py --clean-only --export ../public
+
+# 테스트 (오프라인)
+python3 -m unittest discover -s backend/tests -v   # test_scraper · test_platform_adapters · test_summary · test_fcm_push · test_moderate_reports
 ```

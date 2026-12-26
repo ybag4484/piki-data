@@ -35,6 +35,8 @@ jobs:
           SCRAPE_TIMEOUT: "15"
           # 0원 FCM 토픽 푸시 (선택) — GitHub Secret 에 없으면 자동 skip
           FCM_SERVICE_ACCOUNT_JSON: ${{ secrets.FCM_SERVICE_ACCOUNT_JSON }}
+          # 무료 티어 Gemini 요약 (선택) — 없거나 실패/할당량 초과 시 규칙 정제로 자동 폴백
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python scraper.py --export ../public
       - name: Commit updated public JSON
         run: |

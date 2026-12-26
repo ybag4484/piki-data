@@ -173,6 +173,18 @@ python3 backend/moderate_reports.py --apply    # 신고 3회 누적 · 스팸/�
 - 신고 누적 3회 이상, 외부링크·스팸 키워드(카톡/텔레그램/입금/대리작업…), 반복 문자 도배를 감지합니다.
 - 환경변수가 없으면 아무것도 하지 않고 `skipped` 안내만 출력합니다.
 
+## 8-1. 무료 Gemini API 요약 (선택 · 0원)
+
+라이브·쇼케이스·점검 연장 같은 중요한 새 글의 `내용 요약 보기` 를 무료 티어 Gemini 로 더 깔끔하게 만들 수 있습니다. (`GEMINI_API_KEY` 가 없거나 실패·할당량 초과면 규칙 정제 `clean_summary_lines` 로 자동 폴백)
+
+1. <https://aistudio.google.com/apikey> 접속 → **Create API key** → 키 복사
+2. GitHub 저장소 → **Settings → Secrets and variables → Actions → New repository secret** → 이름 `GEMINI_API_KEY`, 값에 붙여 넣기
+3. 워크플로(`docs/hourly-scrape.workflow.yml` 를 github.com 의 `.github/workflows/hourly-scrape.yml` 에 붙여넣기)의 Run hourly scraper `env` 에 `GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}` 줄이 있는지 확인 (이미 들어 있음)
+
+- 모델: `GEMINI_MODEL` 환경변수(기본 `gemini-2.5-flash`) · 실행당 호출 상한 `GEMINI_MAX_CALLS`(기본 8)
+- 비용 절약: `alerts.json` 에 `summarySource: "gemini"` / `"curated"` 로 저장된 글은 재요약하지 않고 캐시 재사용 · 수동 큐레이션(`curated`)은 절대 덮어쓰지 않음
+- 자세한 규칙·한계: `backend/README.md` 의 “요약 정제 · 무료 Gemini 요약” 절
+
 ## 9. 문제 해결
 
 | 증상 | 확인 |

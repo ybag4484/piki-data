@@ -15,7 +15,8 @@
       "time": "12/26 기준",
       "timestamp": "2026-12-26T10:00:00+09:00",
       "url": "https://bbs.kakaogames.com/ko/1329429/event/list",
-      "source": "seed"
+      "source": "seed",
+      "summary": []
     },
     {
       "id": "l9-20261226-onair11",
@@ -30,12 +31,11 @@
       "timestamp": "2026-12-26T10:00:00+09:00",
       "url": "https://page.onstove.com/L9/global/list/128075",
       "summary": [
-        "로드나잇 온에어 11화 방송 기념 공개 쿠폰 10종",
-        "기존 서버 5종: LNONAIRNOW1 · LORDTOGETHER2 · MERRYXMASLORD3 · LORDNEWYEAR4 · THANKULORD4EVER5",
-        "하칸 서버 5종: LNHKONAIRNOW1 · HKLORDTOGETHER2 · MERRYXMASHKLORD3 · LORDHKNEWYEAR4 · THANKUHKLORD4EVER5",
+        "방송 기념 라이브 쿠폰 10종 공개 — 기존 서버 5종 · 하칸 서버 5종 (쿠폰 코드는 쿠폰함에서 확인)",
         "모든 쿠폰 사용 기한: 2026-12-26(토) 23:59까지"
       ],
-      "source": "seed"
+      "source": "seed",
+      "summarySource": "curated"
     },
     {
       "id": "rf-20261226-holiday",
@@ -49,7 +49,8 @@
       "time": "12/26 기준",
       "timestamp": "2026-12-26T10:00:00+09:00",
       "url": "https://forum.netmarble.com/rfonlinenext",
-      "source": "seed"
+      "source": "seed",
+      "summary": []
     },
     {
       "id": "rf-next-282792d7ee91",
@@ -64,11 +65,7 @@
       "barotemId": "3614",
       "timestamp": "2026-12-25T18:00:08+09:00",
       "url": "https://forum.netmarble.com/rfonlinenext/view/3/23592",
-      "summary": [
-        "안녕하세요.",
-        "다시, 낭만의 전장으로 RF 온라인 넥스트입니다.",
-        "익스펜션 강화로 인해 파괴된 장비 복구가 가능한 Ctrl+Z 쿠폰이"
-      ]
+      "summary": []
     },
     {
       "id": "rf-next-9fcee073bcb6",
@@ -83,11 +80,7 @@
       "barotemId": "3614",
       "timestamp": "2026-12-25T18:00:08+09:00",
       "url": "https://forum.netmarble.com/rfonlinenext/view/3/23591",
-      "summary": [
-        "안녕하세요.",
-        "다시, 낭만의 전장으로 RF 온라인 넥스트입니다.",
-        "강화로 인해 파괴된 장비 복구가 가능한 Ctrl+Z 쿠폰이"
-      ]
+      "summary": []
     },
     {
       "id": "sol-20261225-coupon",
@@ -101,7 +94,8 @@
       "time": "12/25 기준",
       "timestamp": "2026-12-25T09:00:00+09:00",
       "url": "https://forum.netmarble.com/sol/view/8/12725",
-      "source": "seed"
+      "source": "seed",
+      "summary": []
     },
     {
       "id": "lineage-classic-eccbd7c297cc",
@@ -116,10 +110,7 @@
       "barotemId": "3931",
       "timestamp": "2026-12-25T08:20:00+09:00",
       "url": "https://lineageclassic.plaync.com/ko-kr/board/notice/view?articleId=6b2db2005afb139813518473",
-      "summary": [
-        "안녕하세요, 리니지 클래식입니다.",
-        "임시점검에 대해 안내 드립니다."
-      ]
+      "summary": []
     },
     {
       "id": "lost-ark-1e90535516e7",
@@ -133,7 +124,8 @@
       "source": "remote",
       "barotemId": "2973",
       "timestamp": "2026-12-25T00:00:00+09:00",
-      "url": "https://lostark.game.onstove.com/News/Notice/Views/13639?page=1&searchtype=0&searchtext=&noticetype=all"
+      "url": "https://lostark.game.onstove.com/News/Notice/Views/13639?page=1&searchtype=0&searchtext=&noticetype=all",
+      "summary": []
     },
     {
       "id": "lost-ark-c1dd2b35bea0",
@@ -147,7 +139,8 @@
       "source": "remote",
       "barotemId": "2973",
       "timestamp": "2026-12-25T00:00:00+09:00",
-      "url": "https://lostark.game.onstove.com/News/Notice/Views/13638?page=1&searchtype=0&searchtext=&noticetype=all"
+      "url": "https://lostark.game.onstove.com/News/Notice/Views/13638?page=1&searchtype=0&searchtext=&noticetype=all",
+      "summary": []
     },
     {
       "id": "lost-ark-6ed40c8f52d4",
@@ -161,7 +154,8 @@
       "source": "remote",
       "barotemId": "2973",
       "timestamp": "2026-12-25T00:00:00+09:00",
-      "url": "https://lostark.game.onstove.com/News/Notice/Views/13636?page=1&searchtype=0&searchtext=&noticetype=all"
+      "url": "https://lostark.game.onstove.com/News/Notice/Views/13636?page=1&searchtype=0&searchtext=&noticetype=all",
+      "summary": []
     },
     {
       "id": "lost-ark-7987d1cd0667",
@@ -175,7 +169,8 @@
       "source": "remote",
       "barotemId": "2973",
       "timestamp": "2026-12-25T00:00:00+09:00",
-      "url": "https://lostark.game.onstove.com/News/Notice/Views/13635?page=1&searchtype=0&searchtext=&noticetype=all"
+      "url": "https://lostark.game.onstove.com/News/Notice/Views/13635?page=1&searchtype=0&searchtext=&noticetype=all",
+      "summary": []
     },
     {
       "id": "lost-ark-b9fd706bb5a0",
@@ -189,7 +184,8 @@
       "source": "remote",
       "barotemId": "2973",
       "timestamp": "2026-12-25T00:00:00+09:00",
-      "url": "https://lostark.game.onstove.com/News/Notice/Views/13634?page=1&searchtype=0&searchtext=&noticetype=all"
+      "url": "https://lostark.game.onstove.com/News/Notice/Views/13634?page=1&searchtype=0&searchtext=&noticetype=all",
+      "summary": []
     },
     {
       "id": "lost-ark-68202bbec511",
@@ -203,7 +199,8 @@
       "source": "remote",
       "barotemId": "2973",
       "timestamp": "2026-12-25T00:00:00+09:00",
-      "url": "https://lostark.game.onstove.com/News/Notice/Views/13632?page=1&searchtype=0&searchtext=&noticetype=all"
+      "url": "https://lostark.game.onstove.com/News/Notice/Views/13632?page=1&searchtype=0&searchtext=&noticetype=all",
+      "summary": []
     },
     {
       "id": "lost-ark-eb5c17b5b377",
@@ -217,7 +214,8 @@
       "source": "remote",
       "barotemId": "2973",
       "timestamp": "2026-12-25T00:00:00+09:00",
-      "url": "https://lostark.game.onstove.com/News/Notice/Views/13633?page=1&searchtype=0&searchtext=&noticetype=all"
+      "url": "https://lostark.game.onstove.com/News/Notice/Views/13633?page=1&searchtype=0&searchtext=&noticetype=all",
+      "summary": []
     },
     {
       "id": "lineage-classic-ce833514962e",
@@ -232,10 +230,7 @@
       "barotemId": "3931",
       "timestamp": "2026-12-24T23:26:01+09:00",
       "url": "https://lineageclassic.plaync.com/ko-kr/board/notice/view?articleId=6b2d2a89792f576aeb6565f4",
-      "summary": [
-        "안녕하세요, 리니지 클래식입니다.",
-        "임시점검에 대해 안내 드립니다."
-      ]
+      "summary": []
     },
     {
       "id": "dokkaebi-d6a917940c32",
@@ -249,7 +244,8 @@
       "source": "remote",
       "barotemId": "4112",
       "timestamp": "2026-12-24T19:05:00+09:00",
-      "url": "https://bbs.kakaogames.com/ko/1329429/notice/detail?id=8359"
+      "url": "https://bbs.kakaogames.com/ko/1329429/notice/detail?id=8359",
+      "summary": []
     },
     {
       "id": "poe2-63de8f9d6112",
@@ -263,7 +259,8 @@
       "source": "remote",
       "barotemId": "3580",
       "timestamp": "2026-12-24T18:08:18+09:00",
-      "url": "https://poe2.kakaogames.com/kr/news/25621"
+      "url": "https://poe2.kakaogames.com/kr/news/25621",
+      "summary": []
     },
     {
       "id": "dokkaebi-690b100f8218",
@@ -277,7 +274,8 @@
       "source": "remote",
       "barotemId": "4112",
       "timestamp": "2026-12-24T18:00:00+09:00",
-      "url": "https://bbs.kakaogames.com/ko/1329429/event/detail?id=3959"
+      "url": "https://bbs.kakaogames.com/ko/1329429/event/detail?id=3959",
+      "summary": []
     },
     {
       "id": "dokkaebi-bed877ea58e0",
@@ -291,7 +289,8 @@
       "source": "remote",
       "barotemId": "4112",
       "timestamp": "2026-12-24T17:30:00+09:00",
-      "url": "https://bbs.kakaogames.com/ko/1329429/event/detail?id=3958"
+      "url": "https://bbs.kakaogames.com/ko/1329429/event/detail?id=3958",
+      "summary": []
     },
     {
       "id": "dokkaebi-38eaf7f65194",
@@ -305,7 +304,8 @@
       "source": "remote",
       "barotemId": "4112",
       "timestamp": "2026-12-24T16:00:00+09:00",
-      "url": "https://bbs.kakaogames.com/ko/1329429/notice/detail?id=8356"
+      "url": "https://bbs.kakaogames.com/ko/1329429/notice/detail?id=8356",
+      "summary": []
     },
     {
       "id": "lineage-classic-0ff33973eed1",
@@ -320,10 +320,7 @@
       "barotemId": "3931",
       "timestamp": "2026-12-24T12:30:00+09:00",
       "url": "https://lineageclassic.plaync.com/ko-kr/board/notice/view?articleId=6b2c91b81252642c842deea9",
-      "summary": [
-        "안녕하세요, 리니지 클래식입니다.",
-        "임시점검에 대해 안내 드립니다."
-      ]
+      "summary": []
     },
     {
       "id": "dk-20261224-showcase",
@@ -338,12 +335,13 @@
       "timestamp": "2026-12-24T12:00:00+09:00",
       "url": "https://bbs.kakaogames.com/ko/1329429/notice/detail?id=8359",
       "summary": [
-        "12/24 일상초월 쇼케이스 '도깨비전' 종합 안내 공개",
-        "일상초월 사전예약: 2027-01-05(화) 23:59까지",
-        "2027-01-06(수) 신규 서버 '금옥' 오픈 예정",
-        "상시 쿠폰 3종(도깨비의다짐 · 도깨비의약속 · 도깨비의마음) 사용 가능"
+        "1/6(수) 개선 4종: 도술 강화 통합(기존 재료 전량 반환), 비경 소탕 추가, 상점·재화 통폐합, 분신 소환(사냥 중 본체 다른 콘텐츠 가능)",
+        "1월 일상초월 업데이트: 실패 없는 초월·경지, 융합 도술 12종, 신규 지역 귀수사, 4vs4 결투장, 낚시·채집·요리 생활 콘텐츠, 혼례",
+        "2월~4월 로드맵: 2월 타바로 놀이터·흥부와 놀부·낙화의 전장 시즌2 / 3월 8인 카오스 레이드·로그라이크 던전 / 4월 배틀로얄·8개 문파 연합 대전",
+        "쇼케이스 보상 & 일정: 12/30 점검 전 우편 선물 수령, 1/5 23:59까지 사전예약(설빔 의복·룰렛), 1/6 신규 서버 '금옥' 오픈"
       ],
-      "source": "seed"
+      "source": "seed",
+      "summarySource": "curated"
     },
     {
       "id": "lost-ark-f285672a9dee",
@@ -357,7 +355,8 @@
       "source": "remote",
       "barotemId": "2973",
       "timestamp": "2026-12-24T00:00:00+09:00",
-      "url": "https://lostark.game.onstove.com/News/Notice/Views/13631?page=1&searchtype=0&searchtext=&noticetype=all"
+      "url": "https://lostark.game.onstove.com/News/Notice/Views/13631?page=1&searchtype=0&searchtext=&noticetype=all",
+      "summary": []
     },
     {
       "id": "lost-ark-d9a1482cd033",
@@ -371,7 +370,8 @@
       "source": "remote",
       "barotemId": "2973",
       "timestamp": "2026-12-24T00:00:00+09:00",
-      "url": "https://lostark.game.onstove.com/News/Notice/Views/13630?page=1&searchtype=0&searchtext=&noticetype=all"
+      "url": "https://lostark.game.onstove.com/News/Notice/Views/13630?page=1&searchtype=0&searchtext=&noticetype=all",
+      "summary": []
     },
     {
       "id": "roadnine-bc39dff2d22c",
@@ -386,9 +386,7 @@
       "barotemId": "3484",
       "timestamp": "2026-12-23T20:58:23+09:00",
       "url": "https://page.onstove.com/l9/global/view/14692622",
-      "summary": [
-        "ALL CLASS MMORPG 로드나인 안녕하세요. 로드나인 운영팀입니다. 12/23(수) 로드나잇 11화 라이브 방송을 통해 공개된 쿠폰을 정리하여 안내드립니다. 아래에서 자세한 쿠폰 정보를 확인…"
-      ]
+      "summary": []
     },
     {
       "id": "poe2-f9e65355e309",
@@ -402,7 +400,8 @@
       "source": "remote",
       "barotemId": "3580",
       "timestamp": "2026-12-23T18:27:15+09:00",
-      "url": "https://poe2.kakaogames.com/kr/news/23618"
+      "url": "https://poe2.kakaogames.com/kr/news/23618",
+      "summary": []
     },
     {
       "id": "aion2-fa6ced5bf6c8",
@@ -417,9 +416,7 @@
       "barotemId": "3839",
       "timestamp": "2026-12-23T16:03:00+09:00",
       "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b2b4740792f576aeb65658e",
-      "summary": [
-        "안녕하세요, 아이온2입니다."
-      ]
+      "summary": []
     },
     {
       "id": "zeus-20261223-done",
@@ -433,7 +430,8 @@
       "time": "12/23",
       "timestamp": "2026-12-23T12:00:00+09:00",
       "url": "https://zeus.com2us.com/news/notice",
-      "source": "seed"
+      "source": "seed",
+      "summary": []
     },
     {
       "id": "l9-20261223-maint",
@@ -447,7 +445,8 @@
       "time": "12/23 12:00",
       "timestamp": "2026-12-23T12:00:00+09:00",
       "url": "https://page.onstove.com/l9/global/list/128074",
-      "source": "seed"
+      "source": "seed",
+      "summary": []
     },
     {
       "id": "sol-20261223-done",
@@ -461,7 +460,8 @@
       "time": "12/23 09:00",
       "timestamp": "2026-12-23T09:00:00+09:00",
       "url": "https://forum.netmarble.com/sol/view/3/12701",
-      "source": "seed"
+      "source": "seed",
+      "summary": []
     },
     {
       "id": "dokkaebi-471583c5b194",
@@ -475,7 +475,8 @@
       "source": "remote",
       "barotemId": "4112",
       "timestamp": "2026-12-23T07:34:00+09:00",
-      "url": "https://bbs.kakaogames.com/ko/1329429/event/detail?id=3945"
+      "url": "https://bbs.kakaogames.com/ko/1329429/event/detail?id=3945",
+      "summary": []
     },
     {
       "id": "dokkaebi-e795affb29cd",
@@ -489,7 +490,8 @@
       "source": "remote",
       "barotemId": "4112",
       "timestamp": "2026-12-23T07:33:00+09:00",
-      "url": "https://bbs.kakaogames.com/ko/1329429/event/detail?id=3944"
+      "url": "https://bbs.kakaogames.com/ko/1329429/event/detail?id=3944",
+      "summary": []
     },
     {
       "id": "dokkaebi-c90e8d834aff",
@@ -503,7 +505,8 @@
       "source": "remote",
       "barotemId": "4112",
       "timestamp": "2026-12-23T07:32:00+09:00",
-      "url": "https://bbs.kakaogames.com/ko/1329429/event/detail?id=3943"
+      "url": "https://bbs.kakaogames.com/ko/1329429/event/detail?id=3943",
+      "summary": []
     },
     {
       "id": "dokkaebi-14cdf37376ef",
@@ -517,7 +520,8 @@
       "source": "remote",
       "barotemId": "4112",
       "timestamp": "2026-12-23T07:30:00+09:00",
-      "url": "https://bbs.kakaogames.com/ko/1329429/event/detail?id=3942"
+      "url": "https://bbs.kakaogames.com/ko/1329429/event/detail?id=3942",
+      "summary": []
     },
     {
       "id": "dokkaebi-1221a373d753",
@@ -531,7 +535,8 @@
       "source": "remote",
       "barotemId": "4112",
       "timestamp": "2026-12-23T07:30:00+09:00",
-      "url": "https://bbs.kakaogames.com/ko/1329429/event/detail?id=3941"
+      "url": "https://bbs.kakaogames.com/ko/1329429/event/detail?id=3941",
+      "summary": []
     },
     {
       "id": "maple-story-c9cd11a90380",
@@ -545,7 +550,8 @@
       "source": "remote",
       "barotemId": "2867",
       "timestamp": "2026-12-23T00:00:00+09:00",
-      "url": "https://maplestory.nexon.com/News/Notice/All/150714"
+      "url": "https://maplestory.nexon.com/News/Notice/All/150714",
+      "summary": []
     },
     {
       "id": "maple-story-e2c3bea67422",
@@ -559,7 +565,8 @@
       "source": "remote",
       "barotemId": "2867",
       "timestamp": "2026-12-23T00:00:00+09:00",
-      "url": "https://maplestory.nexon.com/News/Notice/All/150706"
+      "url": "https://maplestory.nexon.com/News/Notice/All/150706",
+      "summary": []
     },
     {
       "id": "odin-c449510abee5",
@@ -573,7 +580,8 @@
       "source": "remote",
       "barotemId": "2958",
       "timestamp": "2026-12-23T00:00:00+09:00",
-      "url": "https://cafe.daum.net/odin/CT9G/2037"
+      "url": "https://cafe.daum.net/odin/CT9G/2037",
+      "summary": []
     },
     {
       "id": "odin-90e3330d40a0",
@@ -587,7 +595,8 @@
       "source": "remote",
       "barotemId": "2958",
       "timestamp": "2026-12-23T00:00:00+09:00",
-      "url": "https://cafe.daum.net/odin/CT9G/2035"
+      "url": "https://cafe.daum.net/odin/CT9G/2035",
+      "summary": []
     },
     {
       "id": "lineage-m-7031be593d48",
@@ -602,10 +611,7 @@
       "barotemId": "1",
       "timestamp": "2026-12-22T20:00:00+09:00",
       "url": "https://lineagem.plaync.com/board/notice/view?articleId=65c9b2dd5afb139813518349",
-      "summary": [
-        "리니지M – UNBREAKABLE: 불굴의 의지",
-        "안녕하세요, 리니지M입니다."
-      ]
+      "summary": []
     },
     {
       "id": "aion2-0e4a41602133",
@@ -620,9 +626,7 @@
       "barotemId": "3839",
       "timestamp": "2026-12-22T20:00:00+09:00",
       "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b2a58305afb13981351835d",
-      "summary": [
-        "안녕하세요, 아이온2입니다."
-      ]
+      "summary": []
     },
     {
       "id": "roadnine-0e03af6031d1",
@@ -637,9 +641,7 @@
       "barotemId": "3484",
       "timestamp": "2026-12-22T17:00:02+09:00",
       "url": "https://page.onstove.com/l9/global/view/14690695",
-      "summary": [
-        "ALL CLASS MMORPG 로드나인 안녕하세요. 로드나인 운영팀입니다. 점검이 완료되어 안내 드립니다. 오랜 시간 기다려 주신 로드님들께 감사드립니다. [임시 점검 완료 안내] ■ 점검 일정 :…"
-      ]
+      "summary": []
     },
     {
       "id": "sol-enchant-0a4a67aaeb00",
@@ -654,11 +656,7 @@
       "barotemId": "3967",
       "timestamp": "2026-12-22T06:50:08+09:00",
       "url": "https://forum.netmarble.com/sol/view/2/12693",
-      "summary": [
-        "안녕하세요.",
-        "전지적 MMORPG 솔: 인챈트입니다.",
-        "12월 23일(수) 진행된 업데이트 점검이 완료되어 안내해 드립니다."
-      ]
+      "summary": []
     },
     {
       "id": "mapleland-d571182567af",
@@ -672,7 +670,8 @@
       "source": "remote",
       "barotemId": "4038",
       "timestamp": "2026-12-22T00:00:00+09:00",
-      "url": "https://maple.land/board/notices/h5bnj7g4kfik5r1vw6aqdgx6"
+      "url": "https://maple.land/board/notices/h5bnj7g4kfik5r1vw6aqdgx6",
+      "summary": []
     },
     {
       "id": "dungeon-fighter-8a7989e82ced",
@@ -686,7 +685,8 @@
       "source": "remote",
       "barotemId": "3121",
       "timestamp": "2026-12-22T00:00:00+09:00",
-      "url": "https://df.nexon.com/community/news/notice/2929226"
+      "url": "https://df.nexon.com/community/news/notice/2929226",
+      "summary": []
     },
     {
       "id": "mabinogi-9af50e596be0",
@@ -700,7 +700,8 @@
       "source": "remote",
       "barotemId": "3254",
       "timestamp": "2026-12-22T00:00:00+09:00",
-      "url": "https://mabinogi.nexon.com/page/news/notice_view.asp?id=4894004"
+      "url": "https://mabinogi.nexon.com/page/news/notice_view.asp?id=4894004",
+      "summary": []
     },
     {
       "id": "odin-6bdbc4bb3067",
@@ -714,7 +715,8 @@
       "source": "remote",
       "barotemId": "2958",
       "timestamp": "2026-12-22T00:00:00+09:00",
-      "url": "https://cafe.daum.net/odin/CT9G/2033"
+      "url": "https://cafe.daum.net/odin/CT9G/2033",
+      "summary": []
     },
     {
       "id": "lineage-m-a803ffbd143f",
@@ -729,10 +731,7 @@
       "barotemId": "1",
       "timestamp": "2026-12-21T20:00:00+09:00",
       "url": "https://lineagem.plaync.com/board/notice/view?articleId=6b2906b0792f576aeb6564a2",
-      "summary": [
-        "리니지M – UNBREAKABLE: 불굴의 의지",
-        "안녕하세요, 리니지M입니다."
-      ]
+      "summary": []
     },
     {
       "id": "lineage-classic-7a6cca833513",
@@ -747,10 +746,7 @@
       "barotemId": "3931",
       "timestamp": "2026-12-21T19:00:00+09:00",
       "url": "https://lineageclassic.plaync.com/ko-kr/board/notice/view?articleId=6b28f8a01252642c842ded46",
-      "summary": [
-        "안녕하세요, 리니지 클래식입니다.",
-        "리니지 클래식은 안정된 서비스를 제공하기 위해 매주 정기 점검을 진행하고 있습니다."
-      ]
+      "summary": []
     },
     {
       "id": "zeus-f966fdebec36",
@@ -765,11 +761,7 @@
       "barotemId": "4075",
       "timestamp": "2026-12-21T18:00:00+09:00",
       "url": "https://zeus.com2us.com/p/47d0e1f2-33d7-4a34-857d-580f88959da3",
-      "summary": [
-        "안녕하세요.",
-        "모두에게 허락된, 가장 거대한 신화 <제우스: 오만의 신> 입니다.",
-        "12월 23일(수) 업데이트 점검이 예정되어 안내드립니다."
-      ]
+      "summary": []
     },
     {
       "id": "aion2-f5d2bf96e86c",
@@ -784,9 +776,7 @@
       "barotemId": "3839",
       "timestamp": "2026-12-21T17:00:00+09:00",
       "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b28dc805afb1398135182ec",
-      "summary": [
-        "안녕하세요, 아이온2입니다."
-      ]
+      "summary": []
     },
     {
       "id": "lineage-201533290b60",
@@ -801,10 +791,7 @@
       "barotemId": "2413",
       "timestamp": "2026-12-21T17:00:00+09:00",
       "url": "https://lineage.plaync.com/board/notice/view?articleId=6b28dc805afb1398135182f9",
-      "summary": [
-        "리니지 고객님, 안녕하세요.",
-        "리니지는 안정된 서비스를 제공하기 위해 매주 정기 점검을 진행하고 있습니다."
-      ]
+      "summary": []
     },
     {
       "id": "rf-next-832f878281ab",
@@ -819,11 +806,7 @@
       "barotemId": "3614",
       "timestamp": "2026-12-21T08:00:19+09:00",
       "url": "https://forum.netmarble.com/rfonlinenext/view/3/23512",
-      "summary": [
-        "안녕하세요.",
-        "다시, 낭만의 전장으로 RF 온라인 넥스트입니다.",
-        "12월 22일(화) 08:00부터 업데이트 점검이 예정되어 안내해 드립니다."
-      ]
+      "summary": []
     },
     {
       "id": "sudden-attack-321be51dafc4",
@@ -837,7 +820,8 @@
       "source": "remote",
       "barotemId": "3189",
       "timestamp": "2026-12-21T00:00:00+09:00",
-      "url": "https://notice.nexon.com/Notice/NoticeView?sn=150690"
+      "url": "https://notice.nexon.com/Notice/NoticeView?sn=150690",
+      "summary": []
     },
     {
       "id": "lineage-classic-eb27c87991bb",
@@ -852,11 +836,7 @@
       "barotemId": "3931",
       "timestamp": "2026-12-19T09:00:00+09:00",
       "url": "https://lineageclassic.plaync.com/ko-kr/board/notice/view?articleId=6b25c9001252642c842ded0c",
-      "summary": [
-        "안녕하세요, 리니지 클래식입니다.",
-        "임시 점검으로 불편을 드리게 된 점 진심으로 사과 드립니다.",
-        "용사님들께서 겪으신 불편함에 대한 죄송함과 기다려 주심에 대한 감사의 마음을 담아 아래와 같은 보상을 준비하였습니다."
-      ]
+      "summary": []
     },
     {
       "id": "lineage-classic-5c4a3ef2388f",
@@ -871,10 +851,7 @@
       "barotemId": "3931",
       "timestamp": "2026-12-18T20:00:00+09:00",
       "url": "https://lineageclassic.plaync.com/ko-kr/board/notice/view?articleId=6b2504201252642c842ded07",
-      "summary": [
-        "안녕하세요, 리니지 클래식입니다.",
-        "임시점검에 대해 안내 드립니다."
-      ]
+      "summary": []
     },
     {
       "id": "roadnine-8594e07b442a",
@@ -889,9 +866,7 @@
       "barotemId": "3484",
       "timestamp": "2026-12-18T19:00:03+09:00",
       "url": "https://page.onstove.com/l9/global/view/14685095",
-      "summary": [
-        "ALL CLASS MMORPG로드나인 안녕하세요. 로드나인 운영팀입니다. 다가오는 2027년, 더욱 완성도 높은 콘텐츠와 안정적인 서비스를 제공해 드리기 위한 재정비의 일환으로 1월 업데이트 점검 …"
-      ]
+      "summary": []
     },
     {
       "id": "sol-enchant-003a56c0e706",
@@ -906,11 +881,7 @@
       "barotemId": "3967",
       "timestamp": "2026-12-18T18:57:46+09:00",
       "url": "https://forum.netmarble.com/sol/view/8/12647",
-      "summary": [
-        "안녕하세요.",
-        "전지적 MMORPG 솔: 인챈트입니다.",
-        "<솔: 인챈트>의 웹상점 쿠폰 할인 이벤트를 안내해 드립니다."
-      ]
+      "summary": []
     },
     {
       "id": "rf-next-bd5c1efe9fe9",
@@ -925,11 +896,7 @@
       "barotemId": "3614",
       "timestamp": "2026-12-18T18:00:04+09:00",
       "url": "https://forum.netmarble.com/rfonlinenext/view/3/23515",
-      "summary": [
-        "안녕하세요.",
-        "다시, 낭만의 전장으로 RF 온라인 넥스트입니다.",
-        "무기 형상 합성에 실패하신 용병님을 위해 재합성이 가능한 Ctrl+Z 쿠폰이"
-      ]
+      "summary": []
     },
     {
       "id": "roadnine-270b4570d840",
@@ -944,9 +911,7 @@
       "barotemId": "3484",
       "timestamp": "2026-12-18T18:00:03+09:00",
       "url": "https://page.onstove.com/l9/global/view/14684966",
-      "summary": [
-        "ALL CLASS MMORPG 로드나인 안녕하세요. 로드나인 운영팀입니다. 월드 레이드 콘텐츠 이슈 조치로 인해, 하단에 안내 드린 임시 점검 일정이 변경될 예정입니다. 변경된 점검 일정은 확정되는…"
-      ]
+      "summary": []
     },
     {
       "id": "rf-next-4a872956b8bc",
@@ -962,10 +927,9 @@
       "timestamp": "2026-12-18T18:00:01+09:00",
       "url": "https://forum.netmarble.com/rfonlinenext/view/3/23508",
       "summary": [
-        "안녕하세요.",
-        "다시, 낭만의 전장으로 RF 온라인 넥스트입니다.",
         "12월 21일(월) 19:00부터"
-      ]
+      ],
+      "summarySource": "rules"
     },
     {
       "id": "dungeon-fighter-6df89900ee4f",
@@ -979,7 +943,8 @@
       "source": "remote",
       "barotemId": "3121",
       "timestamp": "2026-12-18T00:00:00+09:00",
-      "url": "https://df.nexon.com/community/news/notice/2929171"
+      "url": "https://df.nexon.com/community/news/notice/2929171",
+      "summary": []
     },
     {
       "id": "sudden-attack-ea5b5d571e44",
@@ -993,7 +958,8 @@
       "source": "remote",
       "barotemId": "3189",
       "timestamp": "2026-12-18T00:00:00+09:00",
-      "url": "https://notice.nexon.com/Notice/NoticeView?sn=150674"
+      "url": "https://notice.nexon.com/Notice/NoticeView?sn=150674",
+      "summary": []
     },
     {
       "id": "poe2-2bfe40d67ba0",
@@ -1007,7 +973,8 @@
       "source": "remote",
       "barotemId": "3580",
       "timestamp": "2026-12-17T09:30:28+09:00",
-      "url": "https://poe2.kakaogames.com/kr/news/12903"
+      "url": "https://poe2.kakaogames.com/kr/news/12903",
+      "summary": []
     },
     {
       "id": "lineage-m-51e33d7dcd47",
@@ -1022,10 +989,7 @@
       "barotemId": "1",
       "timestamp": "2026-12-17T09:00:00+09:00",
       "url": "https://lineagem.plaync.com/board/notice/view?articleId=6b2326005afb139813518265",
-      "summary": [
-        "리니지M – UNBREAKABLE: 불굴의 의지",
-        "안녕하세요, 리니지M입니다."
-      ]
+      "summary": []
     },
     {
       "id": "lineage-classic-a900eb4f3c95",
@@ -1040,11 +1004,7 @@
       "barotemId": "3931",
       "timestamp": "2026-12-17T09:00:00+09:00",
       "url": "https://lineageclassic.plaync.com/ko-kr/board/notice/view?articleId=6b2323a8792f576aeb656468",
-      "summary": [
-        "안녕하세요, 리니지 클래식입니다.",
-        "임시 점검으로 불편을 드리게 된 점 진심으로 사과 드립니다.",
-        "용사님들께서 겪으신 불편함에 대한 죄송함과 기다려 주심에 대한 감사의 마음을 담아 아래와 같은 보상을 준비하였습니다."
-      ]
+      "summary": []
     },
     {
       "id": "lineage-classic-67d601e776f5",
@@ -1059,10 +1019,7 @@
       "barotemId": "3931",
       "timestamp": "2026-12-16T20:00:00+09:00",
       "url": "https://lineageclassic.plaync.com/ko-kr/board/notice/view?articleId=6b2236f0b91033e0fd946910",
-      "summary": [
-        "안녕하세요, 리니지 클래식입니다.",
-        "임시점검에 대해 안내 드립니다."
-      ]
+      "summary": []
     },
     {
       "id": "roadnine-d718d4de66c9",
@@ -1077,9 +1034,7 @@
       "barotemId": "3484",
       "timestamp": "2026-12-16T18:00:01+09:00",
       "url": "https://page.onstove.com/l9/global/view/14680808",
-      "summary": [
-        "ALL CLASS MMORPG 로드나인 안녕하세요. 로드나인 운영팀입니다. 12월 23일 (수) 오후 8시, 로드나잇 온에어 11화 라이브 방송이 진행됩니다. 이번 방송에서는 12월 업데이트로 선보…"
-      ]
+      "summary": []
     },
     {
       "id": "aion2-a77d2a689551",
@@ -1094,9 +1049,7 @@
       "barotemId": "3839",
       "timestamp": "2026-12-16T17:14:00+09:00",
       "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b22462c1252642c842decc5",
-      "summary": [
-        "안녕하세요, 아이온2입니다."
-      ]
+      "summary": []
     },
     {
       "id": "lineage-c007ef065bc5",
@@ -1111,11 +1064,7 @@
       "barotemId": "2413",
       "timestamp": "2026-12-16T15:41:00+09:00",
       "url": "https://lineage.plaync.com/board/notice/view?articleId=6b2236f05afb13981351823d",
-      "summary": [
-        "리니지 고객님, 안녕하세요.",
-        "금일 업데이트를 위한 임시 점검이 진행될 예정입니다.",
-        "서비스 이용에 불편을 드려 대단히 죄송합니다."
-      ]
+      "summary": []
     },
     {
       "id": "dokkaebi-4193d3c5e21c",
@@ -1129,7 +1078,8 @@
       "source": "remote",
       "barotemId": "4112",
       "timestamp": "2026-12-16T08:55:00+09:00",
-      "url": "https://bbs.kakaogames.com/ko/1329429/event/detail?id=3893"
+      "url": "https://bbs.kakaogames.com/ko/1329429/event/detail?id=3893",
+      "summary": []
     },
     {
       "id": "dokkaebi-593f420a1ba4",
@@ -1143,7 +1093,8 @@
       "source": "remote",
       "barotemId": "4112",
       "timestamp": "2026-12-16T08:55:00+09:00",
-      "url": "https://bbs.kakaogames.com/ko/1329429/event/detail?id=3892"
+      "url": "https://bbs.kakaogames.com/ko/1329429/event/detail?id=3892",
+      "summary": []
     },
     {
       "id": "dokkaebi-600e8b6f08f4",
@@ -1157,7 +1108,8 @@
       "source": "remote",
       "barotemId": "4112",
       "timestamp": "2026-12-16T08:55:00+09:00",
-      "url": "https://bbs.kakaogames.com/ko/1329429/event/detail?id=3891"
+      "url": "https://bbs.kakaogames.com/ko/1329429/event/detail?id=3891",
+      "summary": []
     },
     {
       "id": "odin-3e03cf73c517",
@@ -1171,7 +1123,8 @@
       "source": "remote",
       "barotemId": "2958",
       "timestamp": "2026-12-16T00:00:00+09:00",
-      "url": "https://cafe.daum.net/odin/CT9G/2028"
+      "url": "https://cafe.daum.net/odin/CT9G/2028",
+      "summary": []
     },
     {
       "id": "odin-b784ae15e7f5",
@@ -1185,7 +1138,8 @@
       "source": "remote",
       "barotemId": "2958",
       "timestamp": "2026-12-16T00:00:00+09:00",
-      "url": "https://cafe.daum.net/odin/CT9G/2027"
+      "url": "https://cafe.daum.net/odin/CT9G/2027",
+      "summary": []
     },
     {
       "id": "odin-e0c52412e487",
@@ -1199,7 +1153,8 @@
       "source": "remote",
       "barotemId": "2958",
       "timestamp": "2026-12-16T00:00:00+09:00",
-      "url": "https://cafe.daum.net/odin/CT9G/2026"
+      "url": "https://cafe.daum.net/odin/CT9G/2026",
+      "summary": []
     },
     {
       "id": "roadnine-3d7ad59dac70",
@@ -1214,9 +1169,7 @@
       "barotemId": "3484",
       "timestamp": "2026-12-15T18:00:01+09:00",
       "url": "https://page.onstove.com/l9/global/view/14679187",
-      "summary": [
-        "ALL CLASS MMORPG 로드나인 안녕하세요. 로드나인 운영팀입니다. 점검이 완료되어 안내 드립니다. 오랜시간 기다려 주신 로드님들께 감사드립니다. ◈ 업데이트 점검 완료 안내 ◈ - 점검 일…"
-      ]
+      "summary": []
     },
     {
       "id": "poe2-5fc2581ffbc3",
@@ -1230,7 +1183,8 @@
       "source": "remote",
       "barotemId": "3580",
       "timestamp": "2026-12-15T16:58:30+09:00",
-      "url": "https://poe2.kakaogames.com/kr/news/9429"
+      "url": "https://poe2.kakaogames.com/kr/news/9429",
+      "summary": []
     },
     {
       "id": "rf-next-dbf27383ee82",
@@ -1245,11 +1199,7 @@
       "barotemId": "3614",
       "timestamp": "2026-12-15T08:00:19+09:00",
       "url": "https://forum.netmarble.com/rfonlinenext/view/3/23483",
-      "summary": [
-        "안녕하세요.",
-        "다시, 낭만의 전장으로 RF 온라인 넥스트입니다.",
-        "12월 16일(수) 08:00부터 업데이트 점검이 예정되어 안내해 드립니다."
-      ]
+      "summary": []
     },
     {
       "id": "dungeon-fighter-12714a50d10b",
@@ -1263,7 +1213,8 @@
       "source": "remote",
       "barotemId": "3121",
       "timestamp": "2026-12-15T00:00:00+09:00",
-      "url": "https://df.nexon.com/community/news/notice/2929181"
+      "url": "https://df.nexon.com/community/news/notice/2929181",
+      "summary": []
     },
     {
       "id": "dungeon-fighter-cb77e7266736",
@@ -1277,7 +1228,8 @@
       "source": "remote",
       "barotemId": "3121",
       "timestamp": "2026-12-15T00:00:00+09:00",
-      "url": "https://df.nexon.com/community/news/notice/2929179"
+      "url": "https://df.nexon.com/community/news/notice/2929179",
+      "summary": []
     },
     {
       "id": "mabinogi-5272e8b1072f",
@@ -1291,7 +1243,8 @@
       "source": "remote",
       "barotemId": "3254",
       "timestamp": "2026-12-15T00:00:00+09:00",
-      "url": "https://mabinogi.nexon.com/page/news/notice_view.asp?id=4893996"
+      "url": "https://mabinogi.nexon.com/page/news/notice_view.asp?id=4893996",
+      "summary": []
     },
     {
       "id": "mabinogi-6fc06b1696c1",
@@ -1305,7 +1258,8 @@
       "source": "remote",
       "barotemId": "3254",
       "timestamp": "2026-12-15T00:00:00+09:00",
-      "url": "https://mabinogi.nexon.com/page/news/notice_view.asp?id=4893995"
+      "url": "https://mabinogi.nexon.com/page/news/notice_view.asp?id=4893995",
+      "summary": []
     },
     {
       "id": "sudden-attack-6449f87f483c",
@@ -1319,7 +1273,8 @@
       "source": "remote",
       "barotemId": "3189",
       "timestamp": "2026-12-15T00:00:00+09:00",
-      "url": "https://notice.nexon.com/Notice/NoticeView?sn=150627"
+      "url": "https://notice.nexon.com/Notice/NoticeView?sn=150627",
+      "summary": []
     },
     {
       "id": "sudden-attack-27bb4b593c2f",
@@ -1333,7 +1288,8 @@
       "source": "remote",
       "barotemId": "3189",
       "timestamp": "2026-12-15T00:00:00+09:00",
-      "url": "https://notice.nexon.com/Notice/NoticeView?sn=150622"
+      "url": "https://notice.nexon.com/Notice/NoticeView?sn=150622",
+      "summary": []
     },
     {
       "id": "odin-5b13689c22b2",
@@ -1347,7 +1303,8 @@
       "source": "remote",
       "barotemId": "2958",
       "timestamp": "2026-12-15T00:00:00+09:00",
-      "url": "https://cafe.daum.net/odin/CT9G/2025"
+      "url": "https://cafe.daum.net/odin/CT9G/2025",
+      "summary": []
     },
     {
       "id": "lineage-20306a39733e",
@@ -1362,10 +1319,7 @@
       "barotemId": "2413",
       "timestamp": "2026-12-14T17:00:00+09:00",
       "url": "https://lineage.plaync.com/board/notice/view?articleId=6b1fa2004e6662e14249edf9",
-      "summary": [
-        "리니지 고객님, 안녕하세요.",
-        "리니지는 안정된 서비스를 제공하기 위해 매주 정기 점검을 진행하고 있습니다."
-      ]
+      "summary": []
     },
     {
       "id": "odin-67339092cc48",
@@ -1379,7 +1333,8 @@
       "source": "remote",
       "barotemId": "2958",
       "timestamp": "2026-12-11T00:00:00+09:00",
-      "url": "https://cafe.daum.net/odin/CT9G/2024"
+      "url": "https://cafe.daum.net/odin/CT9G/2024",
+      "summary": []
     },
     {
       "id": "lineage-e2ad0b9dca0b",
@@ -1394,10 +1349,7 @@
       "barotemId": "2413",
       "timestamp": "2026-12-09T11:10:00+09:00",
       "url": "https://lineage.plaync.com/board/notice/view?articleId=6b18b878784f3502781050a5",
-      "summary": [
-        "리니지 고객님, 안녕하세요.",
-        "정기점검 연장으로 불편을 드리게 된 점 진심으로 사과의 말씀을 드립니다."
-      ]
+      "summary": []
     },
     {
       "id": "mapleland-349c38a305e7",
@@ -1411,7 +1363,8 @@
       "source": "remote",
       "barotemId": "4038",
       "timestamp": "2026-12-09T00:00:00+09:00",
-      "url": "https://maple.land/board/notices/j5dirgeely4xqopmsndbdp2s"
+      "url": "https://maple.land/board/notices/j5dirgeely4xqopmsndbdp2s",
+      "summary": []
     },
     {
       "id": "odin-5daa424a5745",
@@ -1425,7 +1378,8 @@
       "source": "remote",
       "barotemId": "2958",
       "timestamp": "2026-12-09T00:00:00+09:00",
-      "url": "https://cafe.daum.net/odin/CT9G/2021"
+      "url": "https://cafe.daum.net/odin/CT9G/2021",
+      "summary": []
     },
     {
       "id": "odin-dfe5603dd64c",
@@ -1439,7 +1393,8 @@
       "source": "remote",
       "barotemId": "2958",
       "timestamp": "2026-12-08T00:00:00+09:00",
-      "url": "https://cafe.daum.net/odin/CT9G/2019"
+      "url": "https://cafe.daum.net/odin/CT9G/2019",
+      "summary": []
     },
     {
       "id": "lineage-1e22444f2484",
@@ -1454,10 +1409,7 @@
       "barotemId": "2413",
       "timestamp": "2026-12-07T17:00:00+09:00",
       "url": "https://lineage.plaync.com/board/notice/view?articleId=6b166780784f350278104fb8",
-      "summary": [
-        "리니지 고객님, 안녕하세요.",
-        "리니지는 안정된 서비스를 제공하기 위해 매주 정기 점검을 진행하고 있습니다."
-      ]
+      "summary": []
     },
     {
       "id": "mapleland-3f3e5a389c6f",
@@ -1471,7 +1423,8 @@
       "source": "remote",
       "barotemId": "4038",
       "timestamp": "2026-12-03T00:00:00+09:00",
-      "url": "https://maple.land/board/notices/hvf1u75icfsg5ytxns9rg212"
+      "url": "https://maple.land/board/notices/hvf1u75icfsg5ytxns9rg212",
+      "summary": []
     },
     {
       "id": "lineage-ce722b4c37a8",
@@ -1486,10 +1439,7 @@
       "barotemId": "2413",
       "timestamp": "2026-12-02T11:30:00+09:00",
       "url": "https://lineage.plaync.com/board/notice/view?articleId=6b0f82a84d404d0c15420af1",
-      "summary": [
-        "리니지 고객님, 안녕하세요.",
-        "정기점검 연장으로 불편을 드리게 된 점 진심으로 사과의 말씀을 드립니다."
-      ]
+      "summary": []
     },
     {
       "id": "dokkaebi-f29a30b35ab5",
@@ -1503,7 +1453,8 @@
       "source": "remote",
       "barotemId": "4112",
       "timestamp": "2026-12-02T09:40:00+09:00",
-      "url": "https://bbs.kakaogames.com/ko/1329429/event/detail?id=3822"
+      "url": "https://bbs.kakaogames.com/ko/1329429/event/detail?id=3822",
+      "summary": []
     },
     {
       "id": "mapleland-05188db88663",
@@ -1517,7 +1468,8 @@
       "source": "remote",
       "barotemId": "4038",
       "timestamp": "2026-12-02T00:00:00+09:00",
-      "url": "https://maple.land/board/notices/hx2tuhgedmkjal0pxk3elqrr"
+      "url": "https://maple.land/board/notices/hx2tuhgedmkjal0pxk3elqrr",
+      "summary": []
     },
     {
       "id": "dokkaebi-341a658893ad",
@@ -1531,7 +1483,8 @@
       "source": "remote",
       "barotemId": "4112",
       "timestamp": "2026-12-01T20:50:00+09:00",
-      "url": "https://bbs.kakaogames.com/ko/1329429/event/detail?id=3817"
+      "url": "https://bbs.kakaogames.com/ko/1329429/event/detail?id=3817",
+      "summary": []
     },
     {
       "id": "dokkaebi-4442617a22dc",
@@ -1545,7 +1498,8 @@
       "source": "remote",
       "barotemId": "4112",
       "timestamp": "2026-12-01T20:50:00+09:00",
-      "url": "https://bbs.kakaogames.com/ko/1329429/event/detail?id=3816"
+      "url": "https://bbs.kakaogames.com/ko/1329429/event/detail?id=3816",
+      "summary": []
     },
     {
       "id": "dokkaebi-a8d4a402cb05",
@@ -1559,7 +1513,8 @@
       "source": "remote",
       "barotemId": "4112",
       "timestamp": "2026-12-01T20:50:00+09:00",
-      "url": "https://bbs.kakaogames.com/ko/1329429/event/detail?id=3815"
+      "url": "https://bbs.kakaogames.com/ko/1329429/event/detail?id=3815",
+      "summary": []
     },
     {
       "id": "dokkaebi-316720987562",
@@ -1573,7 +1528,8 @@
       "source": "remote",
       "barotemId": "4112",
       "timestamp": "2026-12-01T20:50:00+09:00",
-      "url": "https://bbs.kakaogames.com/ko/1329429/event/detail?id=3814"
+      "url": "https://bbs.kakaogames.com/ko/1329429/event/detail?id=3814",
+      "summary": []
     },
     {
       "id": "roadnine-c8f2e7860e30",
@@ -1588,9 +1544,7 @@
       "barotemId": "3484",
       "timestamp": "2026-12-01T18:00:02+09:00",
       "url": "https://page.onstove.com/l9/global/view/14659228",
-      "summary": [
-        "ALL CLASS MMORPG 로드나인 안녕하세요. 로드나인 운영팀입니다. 점검이 완료되어 안내 드립니다. 오랜시간 기다려 주신 로드님들께 감사드립니다. ◈ 업데이트 점검 완료 안내 ◈ - 점검 일…"
-      ]
+      "summary": []
     },
     {
       "id": "mapleland-d883f5e17787",
@@ -1604,7 +1558,8 @@
       "source": "remote",
       "barotemId": "4038",
       "timestamp": "2026-11-26T00:00:00+09:00",
-      "url": "https://maple.land/board/notices/l9j6wy7fx2ecph05udm3ry4j"
+      "url": "https://maple.land/board/notices/l9j6wy7fx2ecph05udm3ry4j",
+      "summary": []
     },
     {
       "id": "roadnine-474f5a4adecc",
@@ -1619,9 +1574,7 @@
       "barotemId": "3484",
       "timestamp": "2026-11-20T17:35:39+09:00",
       "url": "https://page.onstove.com/l9/global/view/14642048",
-      "summary": [
-        "ALL CLASS MMORPG 로드나인 안녕하세요. 로드나인 운영팀입니다. 11월 18일에 제공된 카카오톡 정기 쿠폰과 대만 권역에서 사용할 수 있는 페이스북 정기 쿠폰을 동일 계정에서 중복으로 사…"
-      ]
+      "summary": []
     },
     {
       "id": "roadnine-4419874924ec",
@@ -1636,9 +1589,7 @@
       "barotemId": "3484",
       "timestamp": "2026-11-20T17:00:02+09:00",
       "url": "https://page.onstove.com/l9/global/view/14641983",
-      "summary": [
-        "ALL CLASS MMORPG 로드나인 안녕하세요. 로드나인 운영팀입니다. 리:메이크 서버 ‘하칸’ BEST 파트너 크리에이터 이벤트에서 투표 참여 보상으로 획득한 쿠폰을 사용할 수 없는 현상이 확…"
-      ]
+      "summary": []
     },
     {
       "id": "dokkaebi-f56930631269",
@@ -1652,7 +1603,8 @@
       "source": "remote",
       "barotemId": "4112",
       "timestamp": "2026-10-11T11:30:00+09:00",
-      "url": "https://bbs.kakaogames.com/ko/1329429/notice/detail?id=7646"
+      "url": "https://bbs.kakaogames.com/ko/1329429/notice/detail?id=7646",
+      "summary": []
     },
     {
       "id": "roadnine-ceffadc19eea",
@@ -1667,9 +1619,7 @@
       "barotemId": "3484",
       "timestamp": "2025-06-26T13:00:01+09:00",
       "url": "https://page.onstove.com/l9/global/view/10817230",
-      "summary": [
-        "ALL CLASS MMORPG 로드나인 안녕하세요. GM 유바르입니다. 1주년을 맞아 로드나인 카카오톡 채널에서 신규/복귀 로드님들을 위한 “웰컴 쿠폰”이 제공됩니다! 해당 쿠폰은 신규/복귀 로드님…"
-      ]
+      "summary": []
     },
     {
       "id": "cpbv26-a2290dea46fe",
@@ -1682,7 +1632,8 @@
       "time": "",
       "source": "remote",
       "barotemId": "3683",
-      "url": "https://cpbv-community.com2us.com/board/1/324854"
+      "url": "https://cpbv-community.com2us.com/board/1/324854",
+      "summary": []
     },
     {
       "id": "cpbv26-451f15580bdf",
@@ -1695,7 +1646,8 @@
       "time": "",
       "source": "remote",
       "barotemId": "3683",
-      "url": "https://cpbv-community.com2us.com/board/1/324517"
+      "url": "https://cpbv-community.com2us.com/board/1/324517",
+      "summary": []
     }
   ]
 }

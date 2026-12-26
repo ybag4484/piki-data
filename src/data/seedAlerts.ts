@@ -111,11 +111,10 @@ export const SEED_ALERTS: AlertItem[] = [
     timestamp: '2026-12-26T10:00:00+09:00',
     url: 'https://page.onstove.com/L9/global/list/128075',
     summary: [
-      '로드나잇 온에어 11화 방송 기념 공개 쿠폰 10종',
-      '기존 서버 5종: LNONAIRNOW1 · LORDTOGETHER2 · MERRYXMASLORD3 · LORDNEWYEAR4 · THANKULORD4EVER5',
-      '하칸 서버 5종: LNHKONAIRNOW1 · HKLORDTOGETHER2 · MERRYXMASHKLORD3 · LORDHKNEWYEAR4 · THANKUHKLORD4EVER5',
+      '방송 기념 라이브 쿠폰 10종 공개 — 기존 서버 5종 · 하칸 서버 5종 (쿠폰 코드는 쿠폰함에서 확인)',
       '모든 쿠폰 사용 기한: 2026-12-26(토) 23:59까지',
     ],
+    summarySource: 'curated',
     source: 'seed',
   },
   {
@@ -145,11 +144,12 @@ export const SEED_ALERTS: AlertItem[] = [
     timestamp: '2026-12-24T12:00:00+09:00',
     url: 'https://bbs.kakaogames.com/ko/1329429/notice/detail?id=8359',
     summary: [
-      "12/24 일상초월 쇼케이스 '도깨비전' 종합 안내 공개",
-      '일상초월 사전예약: 2027-01-05(화) 23:59까지',
-      "2027-01-06(수) 신규 서버 '금옥' 오픈 예정",
-      '상시 쿠폰 3종(도깨비의다짐 · 도깨비의약속 · 도깨비의마음) 사용 가능',
+      '1/6(수) 개선 4종: 도술 강화 통합(기존 재료 전량 반환), 비경 소탕 추가, 상점·재화 통폐합, 분신 소환(사냥 중 본체 다른 콘텐츠 가능)',
+      '1월 일상초월 업데이트: 실패 없는 초월·경지, 융합 도술 12종, 신규 지역 귀수사, 4vs4 결투장, 낚시·채집·요리 생활 콘텐츠, 혼례',
+      '2월~4월 로드맵: 2월 타바로 놀이터·흥부와 놀부·낙화의 전장 시즌2 / 3월 8인 카오스 레이드·로그라이크 던전 / 4월 배틀로얄·8개 문파 연합 대전',
+      "쇼케이스 보상 & 일정: 12/30 점검 전 우편 선물 수령, 1/5 23:59까지 사전예약(설빔 의복·룰렛), 1/6 신규 서버 '금옥' 오픈",
     ],
+    summarySource: 'curated',
     source: 'seed',
   },
   {

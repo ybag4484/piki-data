@@ -21,9 +21,11 @@ import argparse
 import json
 import logging
 import os
+import re
 import sys
 from dataclasses import asdict, dataclass, field
 from datetime import datetime, timedelta, timezone
+from difflib import SequenceMatcher
 from pathlib import Path
 from typing import Any
 
@@ -43,6 +45,408 @@ DEFAULT_DB_PATH = BACKEND_DIR / "data" / "piki.sqlite3"
 MAX_STATIC_ALERTS = 120
 MAX_STATIC_COUPONS = 200
 
+# ---------------------------------------------------------------------------
+# 요약 정제 (규칙 기반) + 선택형 무료 Gemini 요약 (urllib 만 사용 · 외부 패키지 없음)
+# ---------------------------------------------------------------------------
+MAX_SUMMARY_ITEMS = 4
+MAX_SUMMARY_LEN = 150
+DEFAULT_GEMINI_MODEL = "gemini-2.5-flash"
+GEMINI_ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+
+# 인사말 · 상투구 · 빈 요약으로 볼 문구
+SUMMARY_BOILERPLATE_RE = re.compile(
+    r"(안녕하세요|안녕하십니까|운영팀\s*입니다|운영팀입니다|감사합니다|감사드립니다|"
+    r"자세한\s*내용|아래에서\s*확인|아래에서\s*자세|확인하실\s*수\s*있|확인해\s*주|"
+    r"안내\s*드립니다|안내드립니다|말씀\s*드립니다|불편을\s*드려|사과의?\s*말씀|양해|"
+    r"감지된\s*새\s*글|공식\s*게시판에서|참고해\s*주|부탁드립니다|드리겠습니다|"
+    r"진행하고\s*있습니다|제공하기\s*위해|준비하였습니다|죄송함과|감사의\s*마음|기다려\s*주심|"
+    r"보상을\s*준비|노력하겠습니다|최선을\s*다하겠습니다)"
+)
+# 문장이 아니라 조사/연결어로 끊긴 단편 (예: "…파괴된 장비 복구가 가능한 Ctrl+Z 쿠폰이")
+_FRAGMENT_TAIL_RE = re.compile(
+    r"(이|가|은|는|을|를|의|과|와|도|에|에서|부터|까지|로|으로|이며|하며|하고|되어|인해|하여)\s*$"
+)
+# 문장 종결로 볼 수 있는 끝 (날짜·시간·숫자·닫는 괄호 포함)
+_SENTENCE_END_RE = re.compile(r"(다|요|음|함|됨|\)|\]|%|!|\?|…|\.|[0-9])\s*$")
+_DATE_TIME_HINT_RE = re.compile(r"(\d{1,2}\s*[/.월]|\d{1,2}:\d{2}|\d+\s*시|~\s*\d)")
+# 문장이 인사/자기소개로 끝나는 짧은 줄 (예: "다시, 낭만의 전장으로 RF 온라인 넥스트입니다.")
+SUMMARY_SELF_INTRO_END_RE = re.compile(r"(입니다|이오니|드립니다)\.?\s*$")
+# 쿠폰 코드 뭉치 (대문자+숫자 8자 이상, 글자·숫자 모두 포함) — 쿠폰함에만 두고 요약에서는 제거
+COUPON_CODE_TOKEN_RE = re.compile(r"(?<![A-Za-z0-9])(?=[A-Z0-9]*[A-Z])(?=[A-Z0-9]*[0-9])[A-Z0-9]{8,}(?![A-Za-z0-9])")
+_NON_WORD_RE = re.compile(r"[^0-9a-z가-힣]+")
+_BULLET_PREFIX_RE = re.compile(r"^[\s\-•·*▶■◇◈▶▷●○◦▪︎]+|^\d+[.)]\s*")
+_WS_RE = re.compile(r"\s+")
+
+# Gemini 요약 대상: 라이브/쇼케이스 · 점검 연장/업데이트/신규/로드맵 등 중요한 글만 (쿠폰 글은 제외)
+GEMINI_IMPORTANT_MAINT_KEYWORDS = ("연장", "업데이트", "로드맵", "신규")
+KIND_LABEL_FOR_PROMPT = {"maint": "점검", "live": "라이브/쇼케이스", "coupon": "쿠폰"}
+
+
+def _summary_as_lines(value: Any) -> list[str]:
+    """summary 값(list/str/None) → 줄 목록"""
+    if value is None:
+        return []
+    if isinstance(value, str):
+        return [part for part in re.split(r"[\r\n]+", value)]
+    if isinstance(value, (list, tuple)):
+        out: list[str] = []
+        for item in value:
+            if isinstance(item, str):
+                out.extend(re.split(r"[\r\n]+", item))
+            elif item is not None:
+                out.append(str(item))
+        return out
+    return [str(value)]
+
+
+def _has_summary_lines(value: Any) -> bool:
+    return any(len(_WS_RE.sub(" ", str(x)).strip()) >= 4 for x in _summary_as_lines(value))
+
+
+def _normalize_for_compare(text: str) -> str:
+    lowered = (text or "").lower()
+    lowered = re.sub(r"\[(완료|안내|공지|수정|이벤트|점검|당첨자\s*안내|노바)\]", " ", lowered)
+    return _NON_WORD_RE.sub("", lowered)
+
+
+def _is_title_repeat(line: str, title: str) -> bool:
+    """제목과 거의 같은 줄(반복)인지"""
+    a = _normalize_for_compare(line)
+    b = _normalize_for_compare(title)
+    if not a or not b:
+        return False
+    if len(a) >= 8 and (a in b or b in a):
+        return True
+    if min(len(a), len(b)) < 8:
+        return False
+    return SequenceMatcher(None, a, b).ratio() >= 0.72
+
+
+def _is_boilerplate_line(line: str) -> bool:
+    if SUMMARY_BOILERPLATE_RE.search(line):
+        return True
+    # 짧은 자기소개/인사 문장: "다시, 낭만의 전장으로 RF 온라인 넥스트입니다." / "리니지 클래식입니다."
+    if len(line) <= 60 and SUMMARY_SELF_INTRO_END_RE.search(line):
+        return True
+    # 게임명·영문 슬로건만 있는 줄 (예: "리니지M – UNBREAKABLE: 불굴의 의지")
+    latin = [c for c in line if ("A" <= c <= "Z") or ("a" <= c <= "z")]
+    upper = [c for c in latin if "A" <= c <= "Z"]
+    if len(upper) >= 6 and latin and (len(upper) / len(latin)) >= 0.75 and not _DATE_TIME_HINT_RE.search(line):
+        return True
+    # 문장이 아닌 조각 (날짜·시간 정보도 없는 짧은 단편)
+    stripped = line.strip()
+    if len(stripped) <= 80 and not _DATE_TIME_HINT_RE.search(stripped):
+        if _FRAGMENT_TAIL_RE.search(stripped) and not _SENTENCE_END_RE.search(stripped):
+            return True
+    return False
+
+
+def clean_summary_lines(
+    value: Any,
+    *,
+    title: str = "",
+    game: str = "",
+    kind: str = "",
+    max_items: int = MAX_SUMMARY_ITEMS,
+    max_len: int = MAX_SUMMARY_LEN,
+) -> list[str]:
+    """'내용 요약 보기'용 요약 줄을 규칙으로 정제합니다.
+
+    제거 대상
+      · 인사말·상투구 ("안녕하세요", "~운영팀입니다", "~입니다.", "자세한 내용은 아래에서…", "감지된 새 글" 등)
+      · 쿠폰 코드 뭉치 (대문자+숫자 8자 이상 코드 — 쿠폰함에만 표시)
+      · 제목을 거의 그대로 반복하는 줄
+      · 빈 줄 · 중복 줄 · 너무 짧은 줄
+    실질적인 핵심 문장이 하나도 남지 않으면 빈 목록([])을 돌려줍니다. (앱은 이때 '내용 요약 보기' 버튼을 숨김)
+    """
+    out: list[str] = []
+    seen: set[str] = set()
+    for raw in _summary_as_lines(value):
+        line = _WS_RE.sub(" ", str(raw)).strip(" \t\r\n·•-*")
+        line = _BULLET_PREFIX_RE.sub("", line).strip()
+        if len(line) < 4:
+            continue
+        if not re.search(r"[가-힣A-Za-z0-9]", line):
+            continue
+        if COUPON_CODE_TOKEN_RE.search(line):
+            # 쿠폰 코드가 들어간 줄은 요약에서 제외 (코드는 coupons/coupon.json → 앱 쿠폰함에만)
+            continue
+        if _is_boilerplate_line(line):
+            continue
+        if _is_title_repeat(line, title):
+            continue
+        if len(line) > max_len:
+            line = line[: max_len - 1].rstrip() + "…"
+        key = _normalize_for_compare(line)[:40]
+        if not key or key in seen:
+            continue
+        seen.add(key)
+        out.append(line)
+        if len(out) >= max_items:
+            break
+    return out
+
+
+def should_gemini_summarize(alert: dict[str, Any]) -> bool:
+    """Gemini 요약을 시도할 '중요 신규 글' 인지 (라이브/쇼케이스 · 점검 연장/업데이트/신규/로드맵)"""
+    kind = str(alert.get("kind") or "").strip().lower()
+    title = str(alert.get("title") or "")
+    if kind == "live":
+        return True
+    if kind == "maint":
+        return any(keyword in title for keyword in GEMINI_IMPORTANT_MAINT_KEYWORDS)
+    return False  # coupon 등은 Gemini 대상 아님 (쿠폰 코드는 쿠폰함에만)
+
+
+def _http_post_json(
+    url: str,
+    payload: dict[str, Any],
+    headers: dict[str, str],
+    timeout: float = 20.0,
+) -> dict[str, Any]:
+    """urllib.request 만으로 JSON POST (외부 패키지 없음). 테스트에서는 이 함수를 monkeypatch."""
+    import urllib.request
+
+    data = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+    req = urllib.request.Request(
+        url,
+        data=data,
+        headers={"Content-Type": "application/json; charset=utf-8", **headers},
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=timeout) as res:  # noqa: S310 (고정 https 주소)
+        raw = res.read().decode("utf-8", errors="replace")
+    parsed = json.loads(raw)
+    return parsed if isinstance(parsed, dict) else {}
+
+
+def extract_json_array(text: str | None) -> list[str] | None:
+    """Gemini 응답 텍스트에서 JSON 문자열 배열 추출 (```json 코드펜스 허용)"""
+    if not text:
+        return None
+    s = str(text).strip()
+    if s.startswith("```"):
+        s = re.sub(r"^```[a-zA-Z]*\s*", "", s)
+        s = re.sub(r"\s*```$", "", s).strip()
+    start = s.find("[")
+    end = s.rfind("]")
+    if start < 0 or end <= start:
+        return None
+    try:
+        parsed = json.loads(s[start : end + 1])
+    except Exception:
+        return None
+    if not isinstance(parsed, list):
+        return None
+    out: list[str] = []
+    for item in parsed:
+        if isinstance(item, (str, int, float)):
+            text_item = str(item).strip()
+            if len(text_item) >= 4:
+                out.append(text_item)
+    return out or None
+
+
+def build_gemini_prompt(alert: dict[str, Any], source_text: str) -> str:
+    kind = str(alert.get("kind") or "").strip().lower()
+    kind_label = KIND_LABEL_FOR_PROMPT.get(kind, kind or "공지")
+    game = str(alert.get("game") or "").strip()
+    title = str(alert.get("title") or "").strip()
+    return (
+        "너는 한국 게임 공지 요약 도우미다. 아래 공지(제목·본문 발췌)를 읽고, 유저가 실제로 알아야 할 핵심만 "
+        "한국어 불릿 3~4줄로 압축해 JSON 문자열 배열로만 답해라.\n\n"
+        "절대 규칙:\n"
+        "1) 인사말·상투구 금지: \"안녕하세요\", \"운영팀입니다\", \"~입니다\", \"감사합니다\", "
+        "\"자세한 내용은 아래에서 확인\", \"안내드립니다\", \"불편을 드려 죄송\" 같은 문장\n"
+        "2) 제목을 그대로 반복하지 마라\n"
+        "3) 쿠폰 코드(대문자+숫자 조합의 코드, 예: ABC123XYZ)는 절대 쓰지 마라 — 쿠폰 코드는 앱의 쿠폰함에 따로 "
+        "정리된다. 쿠폰 지급 사실만 필요하면 써도 된다.\n"
+        "4) 날짜·시간, 개선사항, 신규 콘텐츠, 로드맵, 보상 수령 기한처럼 유저가 실제로 써야 할 정보만\n"
+        "5) 각 줄 90자 이내, 최대 4줄. 설명·머리말 없이 JSON 배열만 출력. "
+        '예: ["1/6(수) 개선: ...", "1월 업데이트: ..."]\n\n'
+        f"게임: {game}\n종류: {kind_label}\n제목: {title}\n본문 발췌:\n{source_text[:1500]}"
+    )
+
+
+class GeminiSummarizer:
+    """선택형 무료 티어 Gemini API 요약기 (urllib.request 만 사용)
+
+    - `GEMINI_API_KEY` 가 있을 때만 생성/호출됩니다.
+    - 실패(HTTP 오류·할당량 초과·JSON 파싱 실패)는 None 을 돌려주고, 호출한 쪽이 규칙 정제로 폴백합니다.
+    """
+
+    def __init__(
+        self,
+        api_key: str,
+        model: str | None = None,
+        timeout: float = 20.0,
+        max_calls: int = 8,
+        post_json: Any = None,
+    ) -> None:
+        self.api_key = (api_key or "").strip()
+        self.model = (model or os.getenv("GEMINI_MODEL") or DEFAULT_GEMINI_MODEL).strip() or DEFAULT_GEMINI_MODEL
+        self.timeout = timeout
+        self.max_calls = max(0, int(max_calls))
+        self.calls = 0
+        self._post = post_json or _http_post_json
+
+    def enabled(self) -> bool:
+        return bool(self.api_key) and self.calls < self.max_calls
+
+    def summarize(self, alert: dict[str, Any], source_text: str) -> list[str] | None:
+        if not self.enabled():
+            return None
+        self.calls += 1
+        try:
+            url = GEMINI_ENDPOINT.format(model=self.model)
+            payload = {
+                "contents": [{"role": "user", "parts": [{"text": build_gemini_prompt(alert, source_text)}]}],
+                "generationConfig": {
+                    "temperature": 0.2,
+                    "maxOutputTokens": 512,
+                    "responseMimeType": "application/json",
+                },
+            }
+            res = self._post(url, payload, {"x-goog-api-key": self.api_key}, self.timeout)
+            candidates = (res or {}).get("candidates") or []
+            content = (candidates[0].get("content") if candidates and isinstance(candidates[0], dict) else None) or {}
+            parts = content.get("parts") or []
+            text = "\n".join(
+                str(part.get("text") or "") for part in parts if isinstance(part, dict)
+            )
+            return extract_json_array(text)
+        except Exception as exc:  # 할당량 초과 · 네트워크 · HTTP 4xx/5xx → 규칙 정제 폴백
+            log.warning("Gemini 요약 실패 (규칙 정제로 폴백): %s", exc)
+            return None
+
+
+def make_gemini_summarizer() -> GeminiSummarizer | None:
+    """환경변수 GEMINI_API_KEY 가 있으면 GeminiSummarizer, 없으면 None"""
+    api_key = os.getenv("GEMINI_API_KEY", "").strip()
+    if not api_key:
+        return None
+    try:
+        max_calls = int(os.getenv("GEMINI_MAX_CALLS", "8") or "8")
+    except ValueError:
+        max_calls = 8
+    try:
+        timeout = float(os.getenv("GEMINI_TIMEOUT", "20") or "20")
+    except ValueError:
+        timeout = 20.0
+    model = os.getenv("GEMINI_MODEL", "").strip() or DEFAULT_GEMINI_MODEL
+    return GeminiSummarizer(api_key, model=model, timeout=timeout, max_calls=max_calls)
+
+
+def refine_alert_summaries(
+    alerts: list[dict[str, Any]],
+    *,
+    prev_by_id: dict[str, dict[str, Any]] | None = None,
+    gemini: GeminiSummarizer | None = None,
+    max_items: int = MAX_SUMMARY_ITEMS,
+) -> dict[str, int]:
+    """알림 목록의 summary 를 정제합니다. (규칙 → 중요 신규 글만 선택적 Gemini)
+
+    캐시 재사용
+      · 이전 alerts.json 의 summarySource 가 `curated`(수동 큐레이션) 또는 `gemini` 이고 내용이 있으면
+        재요약하지 않고 그대로 재사용합니다.
+      · `curated` 는 절대 덮어쓰지 않습니다.
+    실패/한도 초과/키 없음
+      · Gemini 가 None/오류를 돌려주면 규칙 정제 결과를 유지합니다.
+      · 실질적인 핵심 줄이 없으면 summary=[] 로 비웁니다. (앱에서 '내용 요약 보기' 버튼 숨김)
+    """
+    stats = {
+        "curated": 0,
+        "cached_gemini": 0,
+        "gemini": 0,
+        "gemini_failed": 0,
+        "rules": 0,
+        "empty": 0,
+    }
+    prev_map = prev_by_id or {}
+    for alert in alerts:
+        if not isinstance(alert, dict):
+            continue
+        alert_id = str(alert.get("id") or "")
+        title = str(alert.get("title") or "")
+        game = str(alert.get("game") or "")
+        kind = str(alert.get("kind") or "")
+        own_source = str(alert.get("summarySource") or "")
+
+        # 0) 이미 이 알림 자체가 curated 로 표시돼 있으면 그대로 유지
+        if own_source == "curated" and _has_summary_lines(alert.get("summary")):
+            alert["summary"] = _summary_as_lines(alert.get("summary"))[:max_items]
+            alert["summarySource"] = "curated"
+            stats["curated"] += 1
+            continue
+
+        # 1) 이전 파일의 캐시(curated / gemini) 재사용
+        prev = prev_map.get(alert_id) if alert_id else None
+        if isinstance(prev, dict):
+            prev_source = str(prev.get("summarySource") or "")
+            prev_summary = prev.get("summary")
+            if prev_source == "curated" and _has_summary_lines(prev_summary):
+                alert["summary"] = _summary_as_lines(prev_summary)[:max_items]
+                alert["summarySource"] = "curated"
+                stats["curated"] += 1
+                continue
+            if prev_source == "gemini" and _has_summary_lines(prev_summary):
+                alert["summary"] = _summary_as_lines(prev_summary)[:max_items]
+                alert["summarySource"] = "gemini"
+                stats["cached_gemini"] += 1
+                continue
+
+        raw_lines = _summary_as_lines(alert.get("summary"))
+        had_summary = "summary" in alert or any(line.strip() for line in raw_lines)
+        cleaned = clean_summary_lines(raw_lines, title=title, game=game, kind=kind, max_items=max_items)
+
+        # 2) 선택형 Gemini 요약 (중요 신규 글 + 본문 재료가 있을 때만)
+        if gemini is not None and gemini.enabled() and should_gemini_summarize(alert):
+            source_parts = [*raw_lines, str(alert.get("detail") or "")]
+            source_text = "\n".join(part for part in source_parts if part and part.strip())
+            if len(source_text.strip()) >= 20:
+                ai_lines = gemini.summarize(alert, source_text)
+                ai_clean = clean_summary_lines(
+                    ai_lines or [], title=title, game=game, kind=kind, max_items=max_items
+                )
+                if ai_clean:
+                    alert["summary"] = ai_clean
+                    alert["summarySource"] = "gemini"
+                    stats["gemini"] += 1
+                    continue
+                stats["gemini_failed"] += 1
+
+        # 3) 규칙 정제 결과 (또는 빈 요약)
+        if cleaned:
+            alert["summary"] = cleaned
+            alert["summarySource"] = "rules"
+            stats["rules"] += 1
+        elif had_summary:
+            # 실질적인 핵심 줄이 남지 않으면 빈 목록 → 앱에서 '내용 요약 보기' 버튼 숨김
+            alert["summary"] = []
+            alert.pop("summarySource", None)
+            stats["empty"] += 1
+        else:
+            alert.pop("summarySource", None)
+            stats["empty"] += 1
+    return stats
+
+
+def clean_export_file(alerts_path: Path, gemini: GeminiSummarizer | None = None) -> dict[str, Any]:
+    """기존 public/alerts.json 을 다시 수집하지 않고 요약만 정제 (--clean-only)"""
+    doc = _read_json(alerts_path)
+    if not doc or not isinstance(doc.get("alerts"), list):
+        return {"ok": False, "reason": "alerts.json 없음 또는 형식 오류"}
+    alerts = [a for a in doc["alerts"] if isinstance(a, dict)]
+    prev_by_id = {str(a.get("id")): a for a in alerts if a.get("id") is not None}
+    before = json.dumps(alerts, ensure_ascii=False, sort_keys=True)
+    stats = refine_alert_summaries(alerts, prev_by_id=prev_by_id, gemini=gemini)
+    after = json.dumps(alerts, ensure_ascii=False, sort_keys=True)
+    changed = before != after
+    if changed:
+        doc["alerts"] = alerts
+        _write_json(alerts_path, doc)
+    return {"ok": True, "alerts": len(alerts), "changed": changed, "summaryStats": stats}
+
 
 def now_iso() -> str:
     return datetime.now(KST).isoformat(timespec="seconds")
@@ -60,6 +464,7 @@ class ScrapeResult:
     adapter_errors: list[str] = field(default_factory=list)
     per_game: list[dict[str, Any]] = field(default_factory=list)
     push: dict[str, Any] = field(default_factory=dict)
+    summary_stats: dict[str, Any] = field(default_factory=dict)
     exported: list[str] = field(default_factory=list)
 
     def to_dict(self) -> dict[str, Any]:
@@ -279,6 +684,30 @@ def export_static(
         descending=True,
         cap=MAX_STATIC_ALERTS,
     )
+    # 이번에 수집된 항목은 run_scrape 에서 이미 정제(Gemini 포함)했고,
+    # 예전 파일에서 그대로 남은 항목은 규칙 정제로 노이즈(인사말·쿠폰 코드·제목 반복)를 제거합니다.
+    scraped_ids = {
+        str(a.get("id")) for a in scraped_alerts if isinstance(a, dict) and a.get("id") is not None
+    }
+    for item in merged_alerts:
+        if not isinstance(item, dict) or str(item.get("id")) in scraped_ids:
+            continue
+        source = str(item.get("summarySource") or "")
+        if source in ("gemini", "curated") and _has_summary_lines(item.get("summary")):
+            continue  # 캐시 재사용 (curated 는 절대 덮어쓰지 않음)
+        if "summary" in item:
+            cleaned = clean_summary_lines(
+                item.get("summary"),
+                title=str(item.get("title") or ""),
+                game=str(item.get("game") or ""),
+                kind=str(item.get("kind") or ""),
+            )
+            if cleaned:
+                item["summary"] = cleaned
+                item["summarySource"] = "rules"
+            else:
+                item["summary"] = []
+                item.pop("summarySource", None)
     if merged_alerts != prev_list or not alerts_path.exists():
         _write_json(
             alerts_path,
@@ -351,6 +780,20 @@ def run_scrape(
     result.adapters_total = total
     result.alerts_found = len(scraped_alerts)
     result.per_game = per_game
+
+    # 요약 정제: 규칙 정제 → (중요 신규 글만 · GEMINI_API_KEY 있을 때) 무료 Gemini 요약 → 실패 시 규칙 폴백
+    # 이전 alerts.json 에 curated/gemini 요약이 있으면 재요약하지 않고 캐시 재사용
+    prev_by_id: dict[str, dict[str, Any]] = {}
+    if export_dir is not None and not dry_run:
+        prev_doc = _read_json(Path(export_dir) / "alerts.json") or {}
+        prev_items = prev_doc.get("alerts") if isinstance(prev_doc.get("alerts"), list) else []
+        for item in prev_items:
+            if isinstance(item, dict) and item.get("id") is not None:
+                prev_by_id[str(item["id"])] = item
+    gemini = make_gemini_summarizer() if not dry_run else None
+    result.summary_stats = refine_alert_summaries(
+        scraped_alerts, prev_by_id=prev_by_id or None, gemini=gemini
+    )
 
     scraped_coupons = coupons_from_alerts(scraped_alerts)
     result.coupons_found = len(scraped_coupons)
@@ -427,11 +870,24 @@ def main(argv: list[str] | None = None) -> int:
         help="쉼표로 구분한 게임 id 만 수집 (예: sol-enchant,roadnine,zeus)",
     )
     parser.add_argument(
+        "--clean-only",
+        action="store_true",
+        help="수집 없이 --export 폴더의 alerts.json 요약만 정제 (인사말·쿠폰 코드·제목 반복 제거 · curated/gemini 캐시 유지)",
+    )
+    parser.add_argument(
         "--list-games",
         action="store_true",
         help="games_registry.json 의 30개 게임과 상태를 출력하고 종료",
     )
     args = parser.parse_args(argv)
+
+    if args.clean_only:
+        logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+        export_path = Path(args.export)
+        gemini = make_gemini_summarizer() if os.getenv("GEMINI_API_KEY", "").strip() else None
+        out = clean_export_file(export_path / "alerts.json", gemini=gemini)
+        print(json.dumps(out, ensure_ascii=False, indent=2))
+        return 0 if out.get("ok") else 1
 
     if args.list_games:
         games = list_games()

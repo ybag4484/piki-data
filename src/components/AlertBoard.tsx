@@ -96,9 +96,10 @@ export function AlertBoard({
         ) : (
           <View style={{ gap: 6 }}>
             {filtered.map((alert, index) => {
+              // 실질적인 핵심 줄이 없으면(빈 배열·공백) '내용 요약 보기' 버튼을 숨김
               const hasSummary = Array.isArray(alert.summary)
-                ? alert.summary.length > 0
-                : Boolean(alert.summary);
+                ? alert.summary.some(line => String(line).trim().length > 0)
+                : typeof alert.summary === 'string' && alert.summary.trim().length > 0;
               const open = hasSummary && expandedSummaries.has(alert.id);
               return (
                 <React.Fragment key={alert.id}>

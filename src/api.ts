@@ -100,10 +100,16 @@ function normalizeAlert(raw: Partial<AlertItem>, index: number): AlertItem | nul
     time: String(raw.time ?? ''),
     timestamp: raw.timestamp ? String(raw.timestamp) : undefined,
     url: raw.url ? String(raw.url) : undefined,
-    summary: Array.isArray(raw.summary)
-      ? raw.summary.map(String)
-      : typeof raw.summary === 'string' && raw.summary.trim()
-        ? raw.summary
+    summary: (() => {
+      if (Array.isArray(raw.summary)) {
+        const lines = raw.summary.map(s => String(s).trim()).filter(s => s.length > 0);
+        return lines.length > 0 ? lines : undefined;
+      }
+      return typeof raw.summary === 'string' && raw.summary.trim() ? raw.summary.trim() : undefined;
+    })(),
+    summarySource:
+      raw.summarySource === 'gemini' || raw.summarySource === 'curated' || raw.summarySource === 'rules'
+        ? raw.summarySource
         : undefined,
     source: 'remote',
   };

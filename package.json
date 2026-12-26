@@ -2,7 +2,7 @@
   "name": "piki-ssalmeok-android",
   "version": "1.0.0",
   "private": true,
-  "description": "쌀먹비서 피키 — 게임 점검 · 라이브 요약 · 쿠폰 1시간 자동 알림 (Android / Google Play)",
+  "description": "쌀먹비서 피키 — 게임 점검 · 라이브 요약 · 쿠폰 10분 자동 알림 (Android / Google Play)",
   "main": "index.ts",
   "scripts": {
     "start": "expo start",

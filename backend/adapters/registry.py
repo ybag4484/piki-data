@@ -14,6 +14,7 @@ from typing import Any, Iterable
 
 from .base import ApiAdapter, fetch_json, fetch_text
 from .com2us import ZeusAdapter, ZeusBoard
+from .daum_cafe import DaumCafeAdapter, DaumCafeBoard
 from .html_board import HtmlBoardAdapter, HtmlPage, MaplelandAdapter
 from .kakaogames import KakaoGamesAdapter, KakaoNewsApiAdapter
 from .netmarble_forum import ForumMenu, NetmarbleForumAdapter
@@ -116,6 +117,17 @@ def build_adapter(entry: dict[str, Any], fetcher=None) -> ApiAdapter | None:
         if fetcher is not None:
             kwargs["fetcher"] = fetcher
         return MaplelandAdapter(**kwargs)
+
+    if platform == "daum_cafe":
+        cafe_path = cfg.pop("cafe_path", "")
+        boards = [
+            DaumCafeBoard(fldid=str(b["fldid"]), label=b.get("label", "다음카페 공식 공지"))
+            for b in cfg.pop("boards", [])
+        ]
+        kwargs = {**common, **cfg, "cafe_path": cafe_path, "boards": boards, "limit_per_source": limit}
+        if fetcher is not None:
+            kwargs["fetcher"] = fetcher
+        return DaumCafeAdapter(**kwargs)
 
     raise ValueError(f"알 수 없는 플랫폼: {platform}")
 

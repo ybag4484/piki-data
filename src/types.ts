@@ -73,23 +73,21 @@ export interface CouponItem {
   source?: 'seed' | 'remote' | 'manual';
 }
 
-/** 바로템 게임 디렉터리 데이터 */
-export interface BarotemGame {
+/** 자동 수집 지원 게임 디렉터리 (backend/games_registry.json 의 live/partial 게임에서 생성) */
+export interface SupportedGame {
+  /** 바로템 게임 ID */
   id: string;
   name: string;
   group: string;
+  status: 'live' | 'partial';
+  platform?: string | null;
+  note?: string;
 }
 
-export interface BarotemHotGame {
-  rank: number;
-  id: string;
-  name: string;
-}
-
-export interface BarotemData {
+export interface SupportedGamesData {
   fetchedAt: string;
-  hot: BarotemHotGame[];
-  games: BarotemGame[];
+  source?: string;
+  games: SupportedGame[];
 }
 
 /** 서버(또는 GitHub Pages 정적 JSON)에서 내려오는 묶음 응답 */

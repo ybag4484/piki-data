@@ -257,7 +257,7 @@ function AppInner() {
       name: trimmed,
       source:
         barotemId && isNumericId(barotemId)
-          ? '바로템 카테고리 · 공식 공지/방송/쿠폰'
+          ? '자동 수집 · 공식 공지/방송/쿠폰'
           : '공식 공지 · 방송 · 쿠폰',
       maint: true,
       live: true,
@@ -352,12 +352,12 @@ function AppInner() {
   const couponOn = games.filter(g => g.coupon).length;
   const unusedCoupons = coupons.filter(c => !c.used && !isCouponExpired(c)).length;
 
-  const badgeLabel = isApiConfigured && isSynced ? '1시간 자동 확인' : '기본 데이터';
+  const badgeLabel = isApiConfigured && isSynced ? '10분 자동 확인' : '기본 데이터';
   const syncNote = isApiConfigured
     ? lastSyncAt
       ? `서버 연결됨 · 마지막 동기화 ${formatSyncAgo(lastSyncAt)}`
       : '서버에서 최신 소식을 불러오는 중이에요…'
-    : '기본 데이터 표시 중 · 서버 주소(EXPO_PUBLIC_API_URL)를 설정하면 매시간 갱신된 소식을 받아와요.';
+    : '기본 데이터 표시 중 · 서버 주소(EXPO_PUBLIC_API_URL)를 설정하면 10분마다 갱신된 소식을 받아와요.';
 
   return (
     <View style={[styles.root, { backgroundColor: theme.ground, paddingTop: insets.top }]}>

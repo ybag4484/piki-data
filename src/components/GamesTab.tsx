@@ -9,18 +9,19 @@ import {
   View,
 } from 'react-native';
 
-import barotemRaw from '../data/barotemGames.json';
+import supportedRaw from '../data/supportedGames.json';
 import { RADIUS, useAppTheme } from '../theme';
-import type { BarotemData, GameConfig } from '../types';
+import type { GameConfig, SupportedGamesData } from '../types';
 import { barotemUrl, isNumericId, matchesGameQuery } from '../utils';
 import { Badge, Card, CardHead, Chip, EmptyBox, IconButton, PillButton, Toggle } from './ui';
 
-const BAROTEM = barotemRaw as unknown as BarotemData;
-const HOT_RANK_MAP = new Map<string, number>((BAROTEM.hot || []).map(h => [String(h.id), h.rank]));
+const DIRECTORY = supportedRaw as unknown as SupportedGamesData;
+const DIRECTORY_GAMES = DIRECTORY.games || [];
+const CHOSUNG_ORDER = ['ㄱ', 'ㄴ', 'ㄷ', 'ㄹ', 'ㅁ', 'ㅂ', 'ㅅ', 'ㅇ', 'ㅈ', 'ㅊ', 'ㅋ', 'ㅌ', 'ㅍ', 'ㅎ', '1~A'];
 const GROUP_ORDER = [
-  'HOT', '전체', 'ㄱ', 'ㄴ', 'ㄷ', 'ㄹ', 'ㅁ', 'ㅂ', 'ㅅ', 'ㅇ', 'ㅈ', 'ㅊ', 'ㅋ', 'ㅌ', 'ㅍ', 'ㅎ', '1~A',
+  '전체',
+  ...CHOSUNG_ORDER.filter(g => DIRECTORY_GAMES.some(item => item.group === g)),
 ];
-const PAGE_SIZE = 60;
 
 type ToggleField = 'maint' | 'live' | 'coupon';
 
@@ -86,8 +87,7 @@ export function GamesTab({
 }: GamesTabProps) {
   const theme = useAppTheme();
   const [query, setQuery] = useState('');
-  const [group, setGroup] = useState('HOT');
-  const [limit, setLimit] = useState(PAGE_SIZE);
+  const [group, setGroup] = useState('전체');
   const [expandedIds, setExpandedIds] = useState<Set<string>>(new Set());
   const [pendingDeleteId, setPendingDeleteId] = useState<string | null>(null);
   const searchRef = useRef<TextInputInstance>(null);
@@ -112,34 +112,25 @@ export function GamesTab({
     });
   };
 
-  // ----- 바로템 전체 게임 -----
+  // ----- 자동 수집 게임 (backend/games_registry.json 의 live/partial 20개) -----
   const source = useMemo(() => {
     const q = query.trim();
-    const toItem = (g: { id: string; name: string }) => ({
-      id: g.id,
-      name: g.name,
-      rank: HOT_RANK_MAP.get(String(g.id)),
-    });
     if (q) {
-      return (BAROTEM.games || []).filter(g => matchesGameQuery(g.name, q)).map(toItem);
-    }
-    if (group === 'HOT') {
-      return (BAROTEM.hot || []).map(h => ({ id: h.id, name: h.name, rank: h.rank }));
+      return DIRECTORY_GAMES.filter(g => matchesGameQuery(g.name, q));
     }
     if (group === '전체') {
-      return (BAROTEM.games || []).map(toItem);
+      return DIRECTORY_GAMES;
     }
-    return (BAROTEM.games || []).filter(g => g.group === group).map(toItem);
+    return DIRECTORY_GAMES.filter(g => g.group === group);
   }, [query, group]);
 
   const dirMeta = query.trim()
     ? `검색 결과 ${source.length}개`
-    : group === 'HOT'
-      ? `HOT ${source.length}개 · ${BAROTEM.fetchedAt} 기준`
-      : `${source.length}개 / 전체 ${(BAROTEM.games || []).length}개`;
+    : group === '전체'
+      ? `자동 수집 ${source.length}개 · 10분마다 확인`
+      : `${source.length}개 / 전체 ${DIRECTORY_GAMES.length}개`;
 
-  const shown = source.slice(0, limit);
-  const remain = source.length - shown.length;
+  const shown = source;
 
   const addByName = (rawName: string, barotemId?: string) => {
     const name = rawName.trim();
@@ -169,24 +160,13 @@ export function GamesTab({
   const submitSearch = () => {
     const q = query.trim();
     if (!q) return;
-    const exact = (BAROTEM.games || []).find(g => g.name.toLowerCase() === q.toLowerCase());
+    const exact = DIRECTORY_GAMES.find(g => g.name.toLowerCase() === q.toLowerCase());
     if (exact) {
       addByName(exact.name, exact.id);
       setQuery('');
-      setLimit(PAGE_SIZE);
+    } else if (source.length === 0) {
+      showToast('자동 수집 중인 게임 목록에 없는 게임이에요');
     }
-  };
-
-  const addCustom = () => {
-    const val = query.trim();
-    if (!val) {
-      showToast('게임 이름을 먼저 입력해 주세요');
-      searchRef.current?.focus();
-      return;
-    }
-    addByName(val);
-    setQuery('');
-    setLimit(PAGE_SIZE);
   };
 
   const selectedNames = useMemo(() => new Set(games.map(g => g.name.toLowerCase())), [games]);
@@ -201,7 +181,7 @@ export function GamesTab({
       <Card>
         <CardHead title="내 알림 게임" meta={`${games.length}개 선택됨 · 눌러서 세부 설정`} />
         {games.length === 0 ? (
-          <EmptyBox text="아직 선택된 게임이 없어요. 아래 바로템 전체 게임에서 탭해서 추가해 주세요." />
+          <EmptyBox text="아직 선택된 게임이 없어요. 아래 자동 수집 게임에서 탭해서 추가해 주세요." />
         ) : (
           <View style={{ gap: 6 }}>
             {games.map(g => {
@@ -298,9 +278,9 @@ export function GamesTab({
         )}
       </Card>
 
-      {/* ---------------- 바로템 전체 게임 ---------------- */}
+      {/* ---------------- 자동 수집 게임 ---------------- */}
       <Card>
-        <CardHead title="바로템 전체 게임" meta={dirMeta} />
+        <CardHead title="자동 수집 게임" meta={dirMeta} />
 
         <View style={styles.searchRow}>
           <TextInput
@@ -308,7 +288,6 @@ export function GamesTab({
             value={query}
             onChangeText={text => {
               setQuery(text);
-              setLimit(PAGE_SIZE);
             }}
             onSubmitEditing={submitSearch}
             returnKeyType="search"
@@ -321,7 +300,6 @@ export function GamesTab({
               { backgroundColor: theme.fill, color: theme.text },
             ]}
           />
-          <PillButton label="직접 추가" variant="ghost" onPress={addCustom} />
         </View>
 
         <ScrollView
@@ -330,18 +308,16 @@ export function GamesTab({
           contentContainerStyle={{ gap: 6, paddingBottom: 2 }}
         >
           {GROUP_ORDER.map(grp => {
-            const label = grp === 'HOT' ? 'HOT 10' : grp;
             const active = !query.trim() && group === grp;
             return (
               <Chip
                 key={grp}
-                label={label}
+                label={grp === '전체' ? `전체 ${DIRECTORY_GAMES.length}` : grp}
                 active={active}
                 small
                 onPress={() => {
                   setGroup(grp);
                   setQuery('');
-                  setLimit(PAGE_SIZE);
                 }}
               />
             );
@@ -349,7 +325,7 @@ export function GamesTab({
         </ScrollView>
 
         {shown.length === 0 ? (
-          <EmptyBox text="일치하는 게임이 없어요. 위 직접 추가 버튼으로 추가할 수 있어요." />
+          <EmptyBox text="일치하는 자동 수집 게임이 없어요. 10분마다 자동 확인되는 게임만 목록에 나와요." />
         ) : (
           <View style={{ gap: 6 }}>
             {shown.map(item => {
@@ -359,7 +335,7 @@ export function GamesTab({
               return (
                 <View key={`${item.id}-${item.name}`} style={[styles.dirRow, { backgroundColor: theme.fill }]}>
                   <View style={styles.dirInfo}>
-                    {item.rank ? <Badge label={`HOT ${item.rank}`} tone="amber" /> : null}
+                    {item.status === 'partial' ? <Badge label="일부 수집" tone="amber" /> : null}
                     <Text style={[styles.dirName, { color: theme.text }]} numberOfLines={1}>
                       {item.name}
                     </Text>
@@ -387,15 +363,6 @@ export function GamesTab({
             })}
           </View>
         )}
-
-        {remain > 0 ? (
-          <PillButton
-            label={`더 보기 (${remain}개 남음)`}
-            variant="ghost"
-            onPress={() => setLimit(prev => prev + PAGE_SIZE)}
-            style={{ height: 44 }}
-          />
-        ) : null}
       </Card>
 
       {/* ---------------- 푸시 알림 ---------------- */}

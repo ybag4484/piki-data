@@ -25,7 +25,7 @@ export function Header({
             쌀먹비서 피키
           </Text>
           <Text style={[styles.sub, { color: theme.quiet }]} numberOfLines={1}>
-            게임 점검 · 라이브 요약 · 쿠폰 1시간 자동 알림
+            게임 점검 · 라이브 요약 · 쿠폰 10분 자동 알림
           </Text>
         </View>
       </View>

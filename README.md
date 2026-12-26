@@ -1,9 +1,9 @@
 # 쌀먹비서 피키 (Android · Google Play)
 
-> **게임 점검 · 라이브 요약 · 쿠폰 1시간 자동 알림**
+> **게임 점검 · 라이브 요약 · 쿠폰 10분 자동 알림**
 
 여러 게임의 공식 공지에서 **점검(정기·임시·연장·시작/완료)**, **라이브 방송 요약**, **새 쿠폰 코드**를
-1시간마다 모아 알려 주는 Android 앱입니다. Expo(React Native + TypeScript)로 만들었고 Google Play 출시를 목표로 합니다.
+10분마다 모아 알려 주는 Android 앱입니다. Expo(React Native + TypeScript)로 만들었고 Google Play 출시를 목표로 합니다.
 
 | 항목 | 내용 |
 |---|---|
@@ -26,7 +26,7 @@
    - **다가오는 일정 메모** · 아래로 당겨 새로고침 · `지금 새로고침` 버튼
 2. **게임 관리 탭**
    - **내 알림 게임**: 한 줄 컴팩트 목록(게임명 + 작은 ON/OFF 알약 `점검 · 라이브 · 쿠폰`) → 줄을 탭하면 세부 스위치 3개 + 게임 삭제(확인 단계) 펼침
-   - **바로템 전체 게임 997개**: 실시간 검색(초성 검색 지원: `ㄹㄴㅈ` → 리니지), 초성 칩(`HOT 10`, `전체`, `ㄱ~ㅎ`, `1~A`), 60개씩 `더 보기`, 원탭 추가/빼기, 바로템 링크, 직접 추가
+   - **자동 수집 게임 20개**: 10분마다 자동 확인되는 게임 20개(`backend/games_registry.json` 의 `live`/`partial` 게임)만 표시 · 실시간 검색(초성 검색 지원: `ㄹㄴㅈ` → 리니지), 초성 칩(`전체`, `ㄱ~ㅎ`, `1~A`), 원탭 추가/빼기, 바로템 링크
    - **푸시 알림** 카드: 알림 권한 요청 + Expo Push Token 발급 + 서버 등록
 3. **쿠폰함 탭**
    - 쿠폰 직접 추가(게임 선택 · 코드 · 보상/마감 메모)
@@ -62,16 +62,16 @@ apps/piki-android/
 │   ├── api.ts                     # /api/* → 정적 *.json 폴백 클라이언트 · 기기 등록
 │   ├── notifications.ts           # expo-notifications 권한 · 채널 · Expo Push Token
 │   ├── data/
-│   │   ├── barotemGames.json      # 바로템 997개 게임 + HOT 10 (2026-12-26 기준)
+│   │   ├── supportedGames.json    # 자동 수집 지원 게임 20개 (backend/games_registry.json live/partial, 2026-12-26 기준)
 │   │   └── seedAlerts.ts          # 첫 실행용 검증 데이터 (개인정보 0)
 │   └── components/
 │       ├── Header.tsx · HeroCard.tsx · AlertBoard.tsx
 │       ├── GamesTab.tsx · CouponsTab.tsx · GuideModal.tsx
 │       ├── AdBanner.tsx           # Google AdMob 배너 (안전 폴백 포함)
 │       └── ui.tsx                 # Card · Badge · Chip · PillButton · Toggle 등
-├── backend/                       # FastAPI + SQLite + APScheduler + 스타터 어댑터 5종 + 테스트
-├── public/                        # GitHub Pages 정적 JSON (1시간마다 갱신 · .nojekyll)
-└── .github/workflows/hourly-scrape.yml  # 매시간 무료 스크래퍼 ($0 경로)
+├── backend/                       # FastAPI + SQLite + APScheduler + 플랫폼 어댑터(자동 수집 20개 게임) + 테스트
+├── public/                        # GitHub Pages 정적 JSON (10분마다 갱신 · .nojekyll)
+└── .github/workflows/hourly-scrape.yml  # 10분마다 무료 스크래퍼 ($0 경로)
 ```
 
 ---
@@ -115,24 +115,22 @@ npm run eas:production                    # AAB (Play Console 업로드용)
 
 ---
 
-## 알림 데이터 (1시간 자동 확인)
+## 알림 데이터 (10분 자동 확인)
 
-- **무료 경로 ($0/월)**: GitHub Actions(`.github/workflows/hourly-scrape.yml`)가 매시 `backend/scraper.py` 를 실행해
+- **무료 경로 ($0/월)**: GitHub Actions(`.github/workflows/hourly-scrape.yml`)가 10분마다(`*/10 * * * *`) `backend/scraper.py` 를 실행해
   `public/alerts.json` · `coupons.json` · `schedules.json` 을 갱신 → GitHub Pages 로 서빙 → 앱은 기본값 `https://ybag4484.github.io/piki-data` 로 읽음.
   (푸시 발송은 없음 — 앱을 열거나 새로고침할 때 최신 소식 반영. 정적 Pages 에는 기기 등록 서버가 없어 푸시 등록은 FastAPI 서버 경로에서만 동작)
 - **서버 경로**: `backend/` FastAPI + SQLite + APScheduler. `GET /api/alerts · /api/coupons · /api/schedules`,
-  `POST /api/devices/register`(푸시 토큰·알림 게임 등록). 새 소식이 발견되면 Expo Push API 로 푸시 발송.
-- 시작 어댑터 5종: SOL:enchant · 로드나인 · RF온라인 넥스트 · 제우스:오만의 신 · 도깨비의세계 (자세한 내용과 확장법은 `backend/README.md`)
-- ⚠️ **스타터 어댑터 한계**: 2026-12-26 확인 결과 5개 공식 게시판 모두 목록이 JavaScript 로 렌더링되어
-  단순 HTML 목록 파싱만으로는 0건입니다. 분류·병합·DB·푸시·정적 JSON 파이프라인은 검증되어 있고,
-  실제 수집을 켜려면 게시판별 공개 JSON API 연결이 필요합니다(단서와 확장 순서는 `backend/README.md`).
-  그 전까지 앱은 2026-12-26 검증 기준 초기 데이터로 정상 동작합니다.
+  `POST /api/devices/register`(푸시 토큰·알림 게임 등록). 새 소식이 발견되면 Expo Push API 로 푸시 발송(기본 10분 간격).
+- 자동 수집 대상 **20개 게임**(전부 `live`): 리니지M · 리니지 클래식 · 아이온2 · 컴투스프로야구V26 · 로드나인 · SOL:enchant (솔인챈트) · 도깨비의세계 · 제우스:오만의 신 · RF온라인 넥스트 · 메이플스토리 · 패스 오브 엑자일 2 (POE2) · 로스트아크 · 메이플랜드 · 던전앤파이터 · 월드 오브 워크래프트: 포에버 (와우 포에버) · 디아블로2 레저렉션 · 마비노기 · 오딘: 발할라 라이징 · 서든어택 · 리니지 (리마스터)
+  (플랫폼 어댑터·게임별 엔드포인트·확장법은 `backend/README.md`)
+- 게임 관리 탭의 `자동 수집 게임` 목록은 위 20개 게임을 `src/data/supportedGames.json` 으로 번들한 것이며, 10분마다 자동 확인되지 않는 게임은 목록에 나오지 않습니다.
 
 ---
 
 ## 데이터 · 권리 안내
 
-- `src/data/barotemGames.json`: 바로템 전체 게임 997개 + HOT 10 (2026-12-26 수집 기준, 오프라인 번들)
+- `src/data/supportedGames.json`: 자동 수집 지원 게임 20개 (2026-12-26 기준, `backend/games_registry.json` 에서 추출한 오프라인 번들)
 - `src/data/seedAlerts.ts` / `public/*.json`: 2026-12-26 공식 공지 확인 기준의 초기 데이터
 - **개인정보 없음**: 이 저장소의 어떤 파일에도 운영자/사용자의 이름·전화번호·이메일·생년월일 등 개인 데이터가 들어 있지 않습니다.
 - 각 게임명·상표는 해당 권리자의 자산이며, 본 앱은 게임사와 무관한 비공식 정보 알림 도우미입니다.

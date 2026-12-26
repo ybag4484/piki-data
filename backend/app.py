@@ -13,7 +13,8 @@
 
 환경변수:
     PIKI_DB_PATH          SQLite 파일 경로 (기본: backend/data/piki.sqlite3)
-    SCRAPE_INTERVAL_HOURS 매시간 스크래핑 주기 (기본 1)
+    SCRAPE_INTERVAL_MINUTES  스크래핑 주기(분, 기본 10)
+    SCRAPE_INTERVAL_HOURS    (구버전 호환) 시간 단위 주기 — 분 값이 없을 때만 사용
     DISABLE_SCHEDULER=1   내장 스케줄러 끄기 (테스트/외부 cron 사용 시)
     PUBLIC_DIR            정적 JSON 폴백 폴더 (기본: ../public)
 """
@@ -40,10 +41,26 @@ log = logging.getLogger("piki.api")
 
 DB_PATH = Path(os.getenv("PIKI_DB_PATH", str(BASE_DIR / "data" / "piki.sqlite3")))
 PUBLIC_DIR = Path(os.getenv("PUBLIC_DIR", str(BASE_DIR.parent / "public")))
-try:
-    SCRAPE_INTERVAL_HOURS = float(os.getenv("SCRAPE_INTERVAL_HOURS", "1"))
-except ValueError:
-    SCRAPE_INTERVAL_HOURS = 1.0
+
+
+def _scrape_interval_minutes() -> float:
+    """스크래핑 주기(분). SCRAPE_INTERVAL_MINUTES 우선, 없으면 옛 SCRAPE_INTERVAL_HOURS(시간) 사용."""
+    raw_minutes = os.getenv("SCRAPE_INTERVAL_MINUTES", "").strip()
+    if raw_minutes:
+        try:
+            return max(1.0, float(raw_minutes))
+        except ValueError:
+            pass
+    raw_hours = os.getenv("SCRAPE_INTERVAL_HOURS", "").strip()
+    if raw_hours:
+        try:
+            return max(1.0, float(raw_hours) * 60)
+        except ValueError:
+            pass
+    return 10.0
+
+
+SCRAPE_INTERVAL_MINUTES = _scrape_interval_minutes()
 SCHEDULER_DISABLED = os.getenv("DISABLE_SCHEDULER", "0").strip().lower() in {
     "1",
     "true",
@@ -82,14 +99,14 @@ def _start_scheduler():
     scheduler.add_job(
         _scheduled_scrape,
         "interval",
-        hours=SCRAPE_INTERVAL_HOURS,
-        id="hourly-scrape",
+        minutes=SCRAPE_INTERVAL_MINUTES,
+        id="scrape-interval",
         max_instances=1,
         coalesce=True,
         next_run_time=datetime.now(KST) + timedelta(seconds=10),
     )
     scheduler.start()
-    log.info("스크래퍼 스케줄러 시작: %.2f시간마다", SCRAPE_INTERVAL_HOURS)
+    log.info("스크래퍼 스케줄러 시작: %s분마다", SCRAPE_INTERVAL_MINUTES)
     return scheduler
 
 
@@ -108,7 +125,7 @@ async def lifespan(_app: FastAPI):
 app = FastAPI(
     title="쌀먹비서 피키 API",
     version="1.0.0",
-    description="게임 점검 · 라이브 요약 · 쿠폰 1시간 자동 알림 백엔드",
+    description="게임 점검 · 라이브 요약 · 쿠폰 10분 자동 알림 백엔드",
     lifespan=lifespan,
 )
 

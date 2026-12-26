@@ -2,7 +2,7 @@ name: Hourly scrape to public JSON + GitHub Pages
 
 on:
   schedule:
-    - cron: "17 * * * *"
+    - cron: "*/10 * * * *"
   workflow_dispatch:
   push:
     paths:

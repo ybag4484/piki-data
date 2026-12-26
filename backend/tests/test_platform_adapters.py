@@ -12,6 +12,11 @@ if str(BACKEND_DIR) not in sys.path:
 
 from adapters import registry as reg  # noqa: E402
 from adapters.com2us import ZeusAdapter, ZeusBoard  # noqa: E402
+from adapters.daum_cafe import (  # noqa: E402
+    DaumCafeAdapter,
+    DaumCafeBoard,
+    parse_daum_cafe_articles,
+)
 from adapters.html_board import (  # noqa: E402
     HtmlBoardAdapter,
     HtmlPage,
@@ -270,6 +275,66 @@ class JsonAdapterTests(unittest.TestCase):
         self.assertEqual(alerts[0].url, "https://poe2.kakaogames.com/kr/news/23618")
         self.assertEqual(alerts[0].kind, "maint")
 
+
+class DaumCafeTests(unittest.TestCase):
+    SAMPLE_HTML = """
+    <script>
+      var articles = [];
+      articles.push({
+        dataid: 2037,
+        fldid: "CT9G",
+        title: "12/23(수) 정기 점검 완료 안내",
+        viewCount: Number("2821"),
+        writerNickname: "CM토르",
+        articleElapsedTime: "26.12.23",
+        headCont: "공지사항",
+        bbsDepth: "000Wrzzzzzzzzzzzzzzzzzzzzzzzzz"
+      });
+      articles.push({
+        dataid: 2026,
+        fldid: "CT9G",
+        title: "오딘의 복구 쿠폰 3종 깜짝 추가 선물 안내",
+        viewCount: Number("12000"),
+        writerNickname: "CM토르",
+        articleElapsedTime: "26.12.16",
+        headCont: "공지사항"
+      });
+      articles.push({
+        dataid: 2039,
+        fldid: "CT9G",
+        title: "클래스 변경 시즌 16 안내",
+        articleElapsedTime: "26.12.23",
+        headCont: "공지사항"
+      });
+    </script>
+    """
+
+    def test_parse_daum_cafe_articles(self):
+        records = parse_daum_cafe_articles(self.SAMPLE_HTML, cafe_path="odin")
+        self.assertEqual(len(records), 3)
+        self.assertEqual(records[0].title, "12/23(수) 정기 점검 완료 안내")
+        self.assertEqual(records[0].url, "https://cafe.daum.net/odin/CT9G/2037")
+        self.assertEqual(records[0].published_at.year, 2026)
+        self.assertEqual(records[0].published_at.month, 12)
+        self.assertEqual(records[0].published_at.day, 23)
+
+    def test_daum_cafe_adapter_filters_actionable(self):
+        adapter = DaumCafeAdapter(
+            game_id="odin",
+            game_name="오딘: 발할라 라이징",
+            barotem_id="2958",
+            cafe_path="odin",
+            boards=[DaumCafeBoard("CT9G", "오딘 다음카페 공지사항")],
+            fetcher=lambda url, encoding=None: self.SAMPLE_HTML,
+        )
+        alerts, fetched = adapter.fetch_with_status()
+        self.assertTrue(fetched)
+        self.assertEqual({a.kind for a in alerts}, {"maint", "coupon"})
+        self.assertEqual(len(alerts), 2)
+        self.assertEqual(alerts[0].url, "https://cafe.daum.net/odin/CT9G/2037")
+        self.assertEqual(alerts[0].status, "완료")
+        self.assertEqual(alerts[0].barotem_id, "2958")
+        self.assertEqual(adapter.last_stats["notice"], 1)
 
 class HtmlBoardTests(unittest.TestCase):
     def setUp(self):

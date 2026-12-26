@@ -3,7 +3,7 @@
   "selection": {
     "rule": "바로템 HOT 10 전원 + 초기 5종(RF온라인 넥스트 포함) + 아이템매니아 2026-12-26 당일 거래순위 상위 24위 중 중복 제외 19종 = 30종",
     "sources": {
-      "barotem": "src/data/barotemGames.json HOT 10 (2026-12-26 수집분)",
+      "barotem": "바로템 HOT 10 (2026-12-26 수집분 — 1위 리니지M … 10위 천상비M2)",
       "itemmania": "https://www.itemmania.com/game-info/rank 거래순위 TOP 30 (2026. 12. 26.(토) 당일, '더보기' 확장해 30위까지 확인)"
     }
   },
@@ -451,18 +451,14 @@
       "rank_source": "아이템매니아",
       "barotem_hot_rank": null,
       "itemmania_rank": 18,
-      "platform": "kakaogames",
-      "official_url": "https://bbs.kakaogames.com/en/1139316/notice/list",
-      "endpoint": "https://web-api.kakaogame.com/supportreal/v2/notice?appId=1139316&country=KR&lang=en&market=googlePlay&type=notice&cnt=10",
-      "status": "partial",
-      "note": "카카오게임즈 글로벌 게시판(영문 공지) JSON만 확인 — 한국 서비스 공지는 별도(네이버 라운지/공식 사이트)",
+      "platform": "daum_cafe",
+      "official_url": "https://cafe.daum.net/odin/CT9G",
+      "endpoint": "https://m.cafe.daum.net/odin/CT9G (공지사항) + https://m.cafe.daum.net/odin/DEH7 (업데이트) — 모바일 HTML 내장 articles.push JSON",
+      "status": "live",
+      "note": "다음카페 공식 게임카페(오딘: 발할라 라이징) 공지사항·업데이트 게시판의 모바일 SSR HTML 내장 글 목록(articles.push) 파싱 — 한국어 공식 공지",
       "config": {
-        "app_id": "1139316",
-        "locale": "en",
-        "lang": "en",
-        "notice_country": "KR",
-        "include_notice": true,
-        "include_event": false
+        "cafe_path": "odin",
+        "boards": [{"fldid": "CT9G", "label": "오딘 다음카페 공지사항"}, {"fldid": "DEH7", "label": "오딘 다음카페 업데이트"}]
       }
     },
     {

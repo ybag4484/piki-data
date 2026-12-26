@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""쌀먹비서 피키 — 1시간 주기 공식 공지 스크래퍼.
+"""쌀먹비서 피키 — 10분 주기 공식 공지 스크래퍼.
 
 두 가지 방식으로 씁니다.
 
@@ -222,7 +222,7 @@ def export_static(
     """public/alerts.json · coupons.json · schedules.json 갱신 (기존 데이터와 병합)
 
     - 수집에 성공한 어댑터가 하나도 없고 기존 파일이 있으면 그대로 유지합니다.
-    - 내용이 실제로 바뀐 파일만 다시 씁니다(매시간 불필요한 커밋 방지).
+    - 내용이 실제로 바뀐 파일만 다시 씁니다(매 실행 불필요한 커밋 방지).
     - 반환값은 이번에 새로 쓴 파일 경로 목록입니다.
     """
     alerts_path = export_dir / "alerts.json"
@@ -364,7 +364,7 @@ def run_scrape(
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="쌀먹비서 피키 1시간 주기 공지 스크래퍼")
+    parser = argparse.ArgumentParser(description="쌀먹비서 피키 10분 주기 공지 스크래퍼")
     parser.add_argument(
         "--export",
         type=Path,

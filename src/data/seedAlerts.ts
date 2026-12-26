@@ -12,7 +12,7 @@ import type { AlertItem, CouponItem, GameConfig, ScheduleItem } from '../types';
 export const SEED_AS_OF = '2026-12-26T15:30:00+09:00';
 
 export const SEED_NOTICE =
-  '앱 첫 실행용 기본 데이터예요. 서버 또는 GitHub Pages에 연결하면 매시간 확인한 최신 소식으로 바뀌어요.';
+  '앱 첫 실행용 기본 데이터예요. 서버 또는 GitHub Pages에 연결하면 10분마다 확인한 최신 소식으로 바뀌어요.';
 
 /** 기본으로 켜져 있는 알림 게임 5종 (공식 확인처는 backend/adapters 참고) */
 export const DEFAULT_GAMES: GameConfig[] = [
@@ -126,7 +126,7 @@ export const SEED_ALERTS: AlertItem[] = [
     status: '진행 중',
     tone: 'amber',
     title: '홀리데이 페스티벌 진행 · 12/30 Ctrl+Z 쿠폰 예정',
-    detail: '홀리데이 페스티벌 ~2027-01-13 · 12/30(수) Ctrl+Z 쿠폰 공개 예정(글로벌 공지 기준)',
+    detail: '홀리데이 페스티벌 ~2027-01-13 · 12/30(수) Ctrl+Z 쿠폰 공개 예정',
     time: '12/26 기준',
     timestamp: '2026-12-26T10:00:00+09:00',
     url: 'https://forum.netmarble.com/rfonlinenext',
@@ -219,7 +219,7 @@ export const SEED_SCHEDULES: ScheduleItem[] = [
     status: '예정',
     tone: 'amber',
     title: 'Ctrl+Z 쿠폰 공개 예정',
-    detail: '12/30(수) Ctrl+Z 쿠폰 공개 예정 (글로벌 공지 기준)',
+    detail: '12/30(수) Ctrl+Z 쿠폰 공개 예정',
     time: '12/30(수)',
     at: '2026-12-30T00:00:00+09:00',
     url: 'https://forum.netmarble.com/rfonlinenext',

@@ -1,6 +1,6 @@
-# 쌀먹비서 피키 — 백엔드 & 무료 1시간 스크래퍼
+# 쌀먹비서 피키 — 백엔드 & 무료 10분 스크래퍼
 
-게임 점검 · 라이브 요약 · 쿠폰 소식을 **1시간마다** 공식 공지에서 긁어 모아 앱에 공급하는 경량 구성입니다.
+게임 점검 · 라이브 요약 · 쿠폰 소식을 **10분마다** 공식 공지에서 긁어 모아 앱에 공급하는 경량 구성입니다.
 두 가지 경로 중 하나(또는 혼합)를 고르면 됩니다.
 
 | 경로 | 비용 | 서버 | 푸시 알림 | 추천 상황 |
@@ -18,12 +18,12 @@ backend/
 ├── games_registry.json # 30게임 레지스트리: 랭킹 근거·공식 URL·엔드포인트·플랫폼·상태
 ├── db.py               # SQLite 래퍼 (stdlib sqlite3)
 ├── push.py             # Expo Push API 발송 + FCM HTTP v1 스텁(선택)
-├── adapters/           # 플랫폼별 공식 공지 어댑터 (netmarble_forum·stove·kakaogames·plaync·com2us·html_board·registry)
+├── adapters/           # 플랫폼별 공식 공지 어댑터 (netmarble_forum·stove·kakaogames·plaync·com2us·html_board·mapleland_rsc·daum_cafe·registry)
 ├── requirements.txt
 ├── Dockerfile
 ├── fly.toml            # Fly.io 배포 예시
 └── .env.example
-../.github/workflows/hourly-scrape.yml   # 경로 A: 매시간 무료 스크래퍼
+../.github/workflows/hourly-scrape.yml   # 경로 A: 10분마다 무료 스크래퍼
 ../public/                                 # 경로 A 산출물 (alerts.json · coupons.json · schedules.json)
 ```
 
@@ -31,7 +31,7 @@ backend/
 
 ## 경로 A — GitHub Actions 무료 스크래퍼 ($0/월)
 
-`.github/workflows/hourly-scrape.yml` 이 **매시 17분(UTC) = 한국 시간 매시 :17** 에 돌면서
+`.github/workflows/hourly-scrape.yml` 이 **10분마다(`cron: "*/10 * * * *"`, UTC 기준)** 돌면서
 `backend/scraper.py --export ../public` 을 실행해 `public/alerts.json` · `coupons.json` · `schedules.json` 을 갱신하고,
 (원하면) GitHub Pages 로 배포합니다.
 
@@ -84,7 +84,7 @@ backend/
 - **한계**: 정적 JSON 경로는 **푸시 발송 기능이 없습니다**. 새 소식은 앱을 열거나 새로고침할 때 반영됩니다.
   푸시도 자동으로 보내려면 아래 **경로 B(FastAPI 서버)** 의 `/api/devices/register` + `push.py` 를 사용하세요.
 - GitHub 의 `schedule` cron 은 서버 혼잡도에 따라 수 분~수십 분 지연될 수 있고, 60일간 저장소 활동이 없으면 자동 비활성화될 수 있습니다
-  (이 워크플로는 매시간 커밋을 시도하므로 보통 유지됩니다. 수동 `Run workflow` 로 되살리세요).
+  (이 워크플로는 매 실행마다 커밋을 시도하므로 보통 유지됩니다. 수동 `Run workflow` 로 되살리세요).
 - GitHub Actions 무료 한도(공개 저장소는 무제한, 비공개는 월 2,000분) 안에서 충분히 돌아갑니다(1회 약 1분 미만).
 
 ---
@@ -101,7 +101,8 @@ cp .env.example .env
 uvicorn app:app --host 0.0.0.0 --port 8080 --reload
 ```
 
-- 서버 시작 후 10초 뒤 첫 스크래핑 → 이후 `SCRAPE_INTERVAL_HOURS`(기본 1시간)마다 반복.
+- 서버 시작 후 10초 뒤 첫 스크래핑 → 이후 `SCRAPE_INTERVAL_MINUTES`(기본 10분)마다 반복.
+  (구버전 환경변수 `SCRAPE_INTERVAL_HOURS` 도 분으로 환산해 지원합니다.)
 - 테스트/개발 중에는 `DISABLE_SCHEDULER=1` 로 자동 실행을 끌 수 있습니다.
 - 수동 1회 실행(스크래핑 + 푸시):
 
@@ -118,7 +119,7 @@ python scraper.py --dry-run                          # 파일 안 쓰고 수집 
 | `PORT` | `8080` | 플랫폼이 주는 포트 (Docker CMD 에서 사용) |
 | `PIKI_DB_PATH` | `./data/piki.sqlite3` (Docker `/data/piki.sqlite3`) | SQLite 파일 경로 — 볼륨 마운트 권장 |
 | `PUBLIC_DIR` | `../public` | DB 가 비었을 때 읽을 정적 JSON 폴더 |
-| `SCRAPE_INTERVAL_HOURS` | `1` | 정기 스크래핑 주기 |
+| `SCRAPE_INTERVAL_MINUTES` | `10` | 정기 스크래핑 주기(분). 구버전 `SCRAPE_INTERVAL_HOURS`(시간)도 함께 지원 |
 | `DISABLE_SCHEDULER` | `0` | `1` 이면 내장 스케줄러 끔 |
 | `SCRAPE_TIMEOUT` | `15` | 게시판 요청 타임아웃(초) |
 | `SCRAPE_USER_AGENT` | (내장 UA) | 필요 시 교체 |
@@ -173,12 +174,13 @@ docker run -p 8080:8080 -v piki_data:/data -e PIKI_DB_PATH=/data/piki.sqlite3 pi
 |---|---|---|---|
 | `netmarble_forum` | `adapters/netmarble_forum.py` | `GET https://forum.netmarble.com/api/game/{gameCode}/official/forum/{forumId}/article/list?rows=15&start=0&viewType=pv&menuSeq={n}&sort=NEW` | SOL:enchant, RF온라인 넥스트 |
 | `stove` | `adapters/stove.py` | `GET https://api.onstove.com/cwms/v3.0/article_group/BOARD/{board_seq}/article/list?...` (cwms v3) | 로드나인 |
-| `kakaogames` | `adapters/kakaogames.py` | `GET https://web-api.kakaogame.com/supportreal/v2/notice?...` · `.../v2/event?...` | 도깨비의세계, 오딘(글로벌 게시판) |
+| `kakaogames` | `adapters/kakaogames.py` | `GET https://web-api.kakaogame.com/supportreal/v2/notice?...` · `.../v2/event?...` | 도깨비의세계 |
 | `kakao_news_api` | `adapters/kakaogames.py` | `GET https://poe2.kakaogames.com/internal-api/news?sort=new&limit=24&offset=0&include[]=relatedLanguages` | 패스 오브 엑자일 2 |
 | `com2us_zeus` | `adapters/com2us.py` | `GET https://zeus.com2us.com/api/posts?boardId={1,14}&page=1&pageSize=12&limit=12&sortBy=latest` | 제우스:오만의 신 |
 | `plaync` | `adapters/plaync.py` | `GET https://api-community.plaync.com/{service}/board/{board}/article/search/moreArticle?isVote=true&moreSize=18&moreDirection=BEFORE&previousArticleId=0` | 리니지M, 리니지 클래식, 아이온2, 리니지(리마스터) |
 | `html_board` | `adapters/html_board.py` | 공식 SSR HTML 목록 파싱 (게임별 셀렉터/정규식 config) | 컴투스프로야구V26, 메이플스토리, 로스트아크, 던전앤파이터, 와우 포에버, 디아블로2 레저렉션, 마비노기, 서든어택 |
 | `mapleland_rsc` | `adapters/html_board.py` | `GET https://maple.land/board/notices` (Next.js RSC 내장 posts JSON 파싱) | 메이플랜드 |
+| `daum_cafe` | `adapters/daum_cafe.py` | `GET https://m.cafe.daum.net/{cafe_path}/{fldid}` HTML 내장 `articles.push({...})` 글 목록 파싱 (공지사항 CT9G · 업데이트 DEH7) | 오딘: 발할라 라이징 |
 
 - 모든 요청은 로그인 없이 공개된 목록만 읽으며, 순차 요청 + `SCRAPE_MIN_REQUEST_INTERVAL`(기본 0.3초) 간격 + 타임아웃 + 브라우저 UA 를 적용합니다.
 - 실패한 게임은 로그만 남기고 건너뛰며, 한 게임이 실패해도 나머지 수집은 계속됩니다.
@@ -189,7 +191,7 @@ docker run -p 8080:8080 -v piki_data:/data -e PIKI_DB_PATH=/data/piki.sqlite3 pi
 
 ### 30게임 선정 근거 (2026-12-26 확인)
 
-- **바로템 HOT 10**: `src/data/barotemGames.json` 의 `hot` 목록 (1위 리니지M … 10위 천상비M2).
+- **바로템 HOT 10**: 2026-12-26 수집분 기준 (1위 리니지M … 10위 천상비M2).
 - **아이템매니아 거래순위**: `https://www.itemmania.com/game-info/rank` 의 `거래순위 TOP 30` 표(2026. 12. 26.(토) 당일, '더보기 (30위 까지)' 확장해 직접 확인).
 - **선정 규칙**: 바로템 HOT 10 전원 + 초기 5종(RF온라인 넥스트 포함) + 아이템매니아 당일 거래순위 상위 24위 중 중복 제외 19종 = **정확히 30종**.
   (HOT 10 중 아이템매니아 거래순위와 겹치는 5종: 리니지M·리니지 클래식·아이온2·도깨비의세계·제우스:오만의 신 → 둘 다 근거)
@@ -221,7 +223,7 @@ docker run -p 8080:8080 -v piki_data:/data -e PIKI_DB_PATH=/data/piki.sqlite3 pi
 | 21 | 디아블로2 레저렉션 | 3071 | 아이템매니아 14 | html_board | **live** |
 | 22 | 마비노기 | 3254 | 아이템매니아 16 | html_board | **live** |
 | 23 | 큐플레이 플러스 | 4189 | 아이템매니아 17 | — | pending |
-| 24 | 오딘: 발할라 라이징 | 2958 | 아이템매니아 18 | kakaogames | partial |
+| 24 | 오딘: 발할라 라이징 | 2958 | 아이템매니아 18 | daum_cafe | **live** |
 | 25 | 테일즈위버 | 3250 | 아이템매니아 19 | — | blocked |
 | 26 | 라그나로크 온라인 | 3747 | 아이템매니아 20 | — | blocked |
 | 27 | 서든어택 | 3189 | 아이템매니아 21 | html_board | **live** |
@@ -230,8 +232,9 @@ docker run -p 8080:8080 -v piki_data:/data -e PIKI_DB_PATH=/data/piki.sqlite3 pi
 | 30 | 메이플스토리 클래식월드(글로벌) | 4150 | 아이템매니아 24 | — | pending |
 
 상태 정의
-- **live** (19종): 공개 엔드포인트에서 HTTP 200 + 실제 공지 제목 ≥1건 파싱 확인. JSON API 10종(리니지M·리니지 클래식·아이온2·로드나인·SOL:enchant·도깨비의세계·제우스·RF온라인 넥스트·POE2·리니지) + SSR HTML/RSC 9종(컴투스프로야구V26·메이플스토리·로스트아크·메이플랜드·던전앤파이터·와우 포에버·디아블로2 레저렉션·마비노기·서든어택).
-- **partial** (1종): 오딘: 발할라 라이징 — 카카오게임즈 글로벌 게시판(`bbs.kakaogames.com/en/1139316`, 영문 공지) JSON 은 확인했으나 한국 서비스 공지는 별도(네이버 라운지/공식 사이트)로 확인되지 않음. 영문 제목은 한글 키워드 분류(`maint/live/coupon`)에 잡히지 않아 현재 알림 후보 0건.
+- **live** (20종): 공개 엔드포인트에서 HTTP 200 + 실제 공지 제목 ≥1건 파싱 확인. JSON API 10종(리니지M·리니지 클래식·아이온2·로드나인·SOL:enchant·도깨비의세계·제우스·RF온라인 넥스트·POE2·리니지(리마스터); plaync 4종 포함) + SSR HTML/RSC 10종(컴투스프로야구V26·메이플스토리·로스트아크·메이플랜드·던전앤파이터·와우 포에버·디아블로2 레저렉션·마비노기·서든어택·오딘 다음카페).
+  - **오딘: 발할라 라이징**은 다음카페 공식 게임카페(오딘: 발할라 라이징) 공지사항(`https://m.cafe.daum.net/odin/CT9G`)·업데이트(`https://m.cafe.daum.net/odin/DEH7`) 게시판의 모바일 SSR HTML 내장 글 목록을 파싱합니다(로그인·캡차 없이 200, 한국어 공지 제목·날짜·원문 링크 확인).
+- **partial** (0종): 없음.
 - **blocked** (4종): 공개 수집 경로가 막혀 있음.
   - 다크에덴R: 공식 사이트(`darkedenr.co.kr`)는 Next.js 랜딩 페이지만 있고 공지는 네이버 라운지(`game.naver.com/lounge/DARKEDEN_R/board`)로만 운영(라운지는 클라이언트 렌더링).
   - 천상비M2: 공식 홈페이지(`cheonsangbim2.sesisoft.com`)는 정적 소개 페이지, 공지는 네이버 라운지(`game.naver.com/lounge/cheonsangbim2`) 중심.
@@ -239,9 +242,9 @@ docker run -p 8080:8080 -v piki_data:/data -e PIKI_DB_PATH=/data/piki.sqlite3 pi
   - 라그나로크 온라인: `ro.gnjoy.com/news/notice/list.asp` 가 HTTP 403 + Cloudflare 챌린지("Just a moment...").
 - **pending** (6종): 공식 공지 게시판 경로/공개 API 미확인 — 옛날바람(메이플스토리 월드 내 월드), 거상(공식 도메인이 GoDaddy 파킹 페이지로 리다이렉트), 일랜시아 모바일(게임듀오 허브만 확인), 큐플레이 플러스, 마비노기 모바일(공식 사이트가 언어 리다이렉트/클라이언트 렌더링), 메이플스토리 클래식월드(글로벌)(MSW 내 월드).
 
-### 실측 결과 — 2026-12-26 16:46 KST `python3 scraper.py --dry-run`
+### 실측 결과 — 2026-12-26 21:35 KST `python3 scraper.py --dry-run`
 
-`adapters_ok 20 / 20`, `alerts_found 91`, 오류 0건 (활성 어댑터 20종 = live 19 + partial 1). 게임별 스캔 글 수 / 알림 후보 수 / 실제 제목 예시:
+`adapters_ok 20 / 20`, `alerts_found 101`, 오류 0건 (활성 어댑터 20종 = live 20 + partial 0). 게임별 스캔 글 수 / 알림 후보 수 / 실제 제목 예시:
 
 | 게임 | 스캔 | 후보 | 실제 제목 예시 (2026-12-26 조회) |
 |---|---|---|---|
@@ -249,25 +252,26 @@ docker run -p 8080:8080 -v piki_data:/data -e PIKI_DB_PATH=/data/piki.sqlite3 pi
 | 리니지 클래식 | 18 | 8 | [완료] 12월 25일(금) NPC 서버 임시 점검 안내 |
 | 아이온2 | 18 | 4 | [안내] 12/23(수) AION2 임시점검 안내 (완료) |
 | 컴투스프로야구V26 | 20 | 2 | [안내] V.5.08.00 업데이트 점검 안내 [12/16(수) 14:30 점검 조기 종료] |
-| 로드나인 | 41 | 11 | ‘로드나잇 온에어 11화’ 라이브 쿠폰 지급 안내 |
+| 로드나인 | 41 | 10 | ‘로드나잇 온에어 11화’ 라이브 쿠폰 지급 안내 |
 | SOL:enchant (솔인챈트) | 45 | 2 | [공지] 12월 23일(수) 업데이트 점검 안내 (점검 완료) |
 | 도깨비의세계 | 40 | 18 | 12월 24일(목) 일상초월 쇼케이스 ‘도깨비전’ 종합 안내 |
 | 제우스:오만의 신 | 31 | 1 | 12월 23일(수) 업데이트 점검 안내 (완료) |
 | RF온라인 넥스트 | 45 | 6 | 12월 30일(수) Ctrl+Z 쿠폰 지급 사전 안내 |
-| 메이플스토리 | 10 | 1 | [점검완료] 12/23(수) 메이플 옥션 서버점검 (16:00~16:10) |
+| 메이플스토리 | 10 | 2 | (수정) [점검중] 12/26(토) 챌린저스 월드 채널 점검 (20:40~21:40) |
 | 패스 오브 엑자일 2 (POE2) | 24 | 4 | 홈페이지 거래소 내 라이브 검색 활성화 오류 안내 · [완료] 12월 24일(목) 서비스 점검 안내 |
-| 로스트아크 | 19 | 9 | 12월 26일(토) 로스트아크 임시 점검 완료 안내 |
+| 로스트아크 | 19 | 9 | 12월 26일(토) 긴급 점검 완료 안내 |
 | 메이플랜드 | 20 | 5 | 2026년 12월 24일(목) 점검 예정 안내 |
 | 던전앤파이터 | 21 | 4 | 12/24(목) 정기점검 안내 |
 | 월드 오브 워크래프트: 포에버 | 5 | 0 | 월드 오브 워크래프트: 포에버 공격대가 문을 열었습니다! (실제 제목 파싱 확인, 키워드 해당 없음) |
 | 디아블로2 레저렉션 | 24 | 0 | 22일간의 공포의 밤 연말연시 이벤트 (실제 제목 파싱 확인, 키워드 해당 없음) |
 | 마비노기 | 22 | 3 | 12/24(목) 정기점검 미진행 안내 |
-| 오딘: 발할라 라이징 (partial) | 10 | 0 | Issue with Siege War Entry in the Asia Region (December 26, 2026) (영문, 키워드 해당 없음) |
+| 오딘: 발할라 라이징 | 40 | 10 | 12/23(수) 정기 점검 완료 안내 |
 | 서든어택 | 10 | 4 | 12/23(수) 서든어택 정기점검 안내(오전 7시) |
 | 리니지 (리마스터) | 18 | 6 | [완료] 12월 23일(수) 정기 점검 안내 |
 
 - `public/*.json` 과 `src/data/seedAlerts.ts`(초기 검증 데이터)는 이번 작업에서 덮어쓰지 않았습니다. `--dry-run` 은 파일을 쓰지 않습니다.
-- 0건 후보인 게임(와우 포에버·디아블로2 레저렉션·오딘 partial)은 실제 공지는 파싱되지만 그날 제목에 점검/라이브/쿠폰 키워드가 없었던 경우입니다.
+- 0건 후보인 게임(와우 포에버·디아블로2 레저렉션)은 실제 공지는 파싱되지만 그날 제목에 점검/라이브/쿠폰 키워드가 없었던 경우입니다.
+- 오딘은 `python3 scraper.py --games odin --dry-run` 단독 실행에서도 `fetched=true, scanned=40, candidates=10` (한국어 제목·`https://cafe.daum.net/odin/CT9G/{dataid}` 링크) 확인.
 
 ### 수집 실행과 `--games` 필터
 
@@ -302,8 +306,9 @@ python3 scraper.py --export ../public           # 정적 JSON 갱신 (기존과 
 }
 ```
 
-플랫폼 지원: `netmarble_forum`, `stove`, `kakaogames`, `kakao_news_api`, `com2us_zeus`, `plaync`, `html_board`, `mapleland_rsc`.
+플랫폼 지원: `netmarble_forum`, `stove`, `kakaogames`, `kakao_news_api`, `com2us_zeus`, `plaync`, `html_board`, `mapleland_rsc`, `daum_cafe`.
 SSR HTML 사이트는 `html_board` 의 `item_selector`/`link_regex`/`title_selector`/`date_selector`/`date_regex`/`onclick_regex`/`url_template` 설정만 맞추면 됩니다.
+다음카페 게시판은 `daum_cafe` 의 `cafe_path` + `boards: [{fldid, label}]` 설정만 맞추면 됩니다.
 
 **기존 `StarterAdapter`(정적 HTML 목록 파서)는 호환용으로 남아 있습니다** (`adapters/base.py`, 오프라인 테스트용).
 
@@ -346,7 +351,7 @@ SSR HTML 사이트는 `html_board` 의 `item_selector`/`link_regex`/`title_selec
 - 공개 공지·이벤트 게시판만 읽습니다(로그인·결제 페이지 접근 없음).
 - `devices` 테이블에는 푸시 토큰과 알림 게임 설정만 저장됩니다. 삭제 요청 시 해당 행을 지우면 끝입니다.
 - CORS 는 공개 읽기 데이터라 `*` 로 열려 있습니다. 쓰기 엔드포인트는 `/api/devices/register`(토큰 등록)뿐이며 인증 정보를 다루지 않습니다.
-- robots.txt·이용약관을 존중하고 요청 간격을 과도하게 줄이지 마세요(현재 게임당 1페이지 내외, 요청 간 0.3초 간격, 1시간 1회).
+- robots.txt·이용약관을 존중하고 요청 간격을 과도하게 줄이지 마세요(현재 게임당 1페이지 내외, 요청 간 0.3초 간격, 10분 1회).
   `SCRAPE_MIN_REQUEST_INTERVAL` 로 간격을 조절할 수 있습니다.
 
 ---

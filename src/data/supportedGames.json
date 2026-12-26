@@ -1,0 +1,166 @@
+{
+  "fetchedAt": "2026-12-26",
+  "source": "backend/games_registry.json — 자동 수집 대상(status live/partial)만 추출",
+  "games": [
+    {
+      "id": "1",
+      "name": "리니지M",
+      "group": "ㄹ",
+      "status": "live",
+      "platform": "plaync",
+      "note": "플레이nc 커뮤니티 JSON API (service=lineagem, board=notice)"
+    },
+    {
+      "id": "3931",
+      "name": "리니지 클래식",
+      "group": "ㄹ",
+      "status": "live",
+      "platform": "plaync",
+      "note": "플레이nc 커뮤니티 JSON API (service=linclassic, board=notice_ko)"
+    },
+    {
+      "id": "3839",
+      "name": "아이온2",
+      "group": "ㅇ",
+      "status": "live",
+      "platform": "plaync",
+      "note": "플레이nc 커뮤니티 JSON API (service=aion2, board=notice_ko)"
+    },
+    {
+      "id": "3683",
+      "name": "컴투스프로야구V26",
+      "group": "ㅋ",
+      "status": "live",
+      "platform": "html_board",
+      "note": "SSR HTML 파싱(제목·링크만 노출, 목록 날짜 없음)"
+    },
+    {
+      "id": "3484",
+      "name": "로드나인",
+      "group": "ㄹ",
+      "status": "live",
+      "platform": "stove",
+      "note": "STOVE cwms v3 JSON API — 게시판 128074 공지 / 128075 이벤트"
+    },
+    {
+      "id": "3967",
+      "name": "SOL:enchant (솔인챈트)",
+      "group": "1~A",
+      "status": "live",
+      "platform": "netmarble_forum",
+      "note": "넷마블 공식 포럼 JSON API — 메뉴 2 공지사항 / 3 업데이트 안내 / 8 진행중인 이벤트"
+    },
+    {
+      "id": "4112",
+      "name": "도깨비의세계",
+      "group": "ㄷ",
+      "status": "live",
+      "platform": "kakaogames",
+      "note": "카카오게임즈 공식 게시판 JSON API — 공지 + 이벤트"
+    },
+    {
+      "id": "4075",
+      "name": "제우스:오만의 신",
+      "group": "ㅈ",
+      "status": "live",
+      "platform": "com2us_zeus",
+      "note": "zeus.com2us.com Next.js 사이트가 호출하는 JSON API — boardId 1 공지사항 / 14 업데이트"
+    },
+    {
+      "id": "3614",
+      "name": "RF온라인 넥스트",
+      "group": "1~A",
+      "status": "live",
+      "platform": "netmarble_forum",
+      "note": "넷마블 공식 포럼 JSON API — 메뉴 3 공지사항 / 25 업데이트 / 15 진행 중 이벤트"
+    },
+    {
+      "id": "2867",
+      "name": "메이플스토리",
+      "group": "ㅁ",
+      "status": "live",
+      "platform": "html_board",
+      "note": "SSR HTML 파싱 (제목·링크·등록일)"
+    },
+    {
+      "id": "3580",
+      "name": "패스 오브 엑자일 2 (POE2)",
+      "group": "ㅍ",
+      "status": "live",
+      "platform": "kakao_news_api",
+      "note": "poe2.kakaogames.com 사이트가 실제로 호출하는 뉴스 JSON API (한국어 제목·작성시각)"
+    },
+    {
+      "id": "2973",
+      "name": "로스트아크",
+      "group": "ㄹ",
+      "status": "live",
+      "platform": "html_board",
+      "note": "SSR HTML 파싱 (제목·링크·등록일). STOVE 커뮤니티 게시판이 아닌 로스트아크 공식 홈페이지 공지"
+    },
+    {
+      "id": "4038",
+      "name": "메이플랜드",
+      "group": "ㅁ",
+      "status": "live",
+      "platform": "mapleland_rsc",
+      "note": "공식 홈페이지 HTML 안의 Next.js RSC 페이로드에서 공지 목록 파싱"
+    },
+    {
+      "id": "3121",
+      "name": "던전앤파이터",
+      "group": "ㄷ",
+      "status": "live",
+      "platform": "html_board",
+      "note": "SSR HTML 파싱 (제목·링크·등록일)"
+    },
+    {
+      "id": "4110",
+      "name": "월드 오브 워크래프트: 포에버 (와우 포에버)",
+      "group": "ㅇ",
+      "status": "live",
+      "platform": "html_board",
+      "note": "SSR HTML 파싱 (블리자드 와우 한국 새소식 타일)"
+    },
+    {
+      "id": "3071",
+      "name": "디아블로2 레저렉션",
+      "group": "ㄷ",
+      "status": "live",
+      "platform": "html_board",
+      "note": "SSR HTML 파싱 (블리자드 디아블로 II: 레저렉션 뉴스 피드)"
+    },
+    {
+      "id": "3254",
+      "name": "마비노기",
+      "group": "ㅁ",
+      "status": "live",
+      "platform": "html_board",
+      "note": "SSR HTML 파싱 (EUC-KR 인코딩, 제목·링크·등록일)"
+    },
+    {
+      "id": "2958",
+      "name": "오딘: 발할라 라이징",
+      "group": "ㅇ",
+      "status": "live",
+      "platform": "daum_cafe",
+      "note": "다음카페 공식 게임카페(오딘: 발할라 라이징) 공지사항·업데이트 게시판의 모바일 SSR HTML 내장 글 목록(articles.push) 파싱 — 한국어 공식 공지"
+    },
+    {
+      "id": "3189",
+      "name": "서든어택",
+      "group": "ㅅ",
+      "status": "live",
+      "platform": "html_board",
+      "note": "넥슨 공지센터 SSR HTML 파싱 (행 onclick goView(sn) → NoticeView?sn=)"
+    },
+    {
+      "id": "2413",
+      "name": "리니지 (리마스터)",
+      "group": "ㄹ",
+      "status": "live",
+      "platform": "plaync",
+      "note": "플레이nc 커뮤니티 JSON API (service=lineage1, board=notice)"
+    }
+  ]
+}

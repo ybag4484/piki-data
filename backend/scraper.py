@@ -23,6 +23,7 @@ import logging
 import os
 import re
 import sys
+import urllib.request
 from dataclasses import asdict, dataclass, field
 from datetime import datetime, timedelta, timezone
 from difflib import SequenceMatcher

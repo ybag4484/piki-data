@@ -12,7 +12,7 @@
 | 플랫폼 | Android 우선 (Google Play) · iOS 설정은 예비 |
 | 프레임워크 | Expo SDK 58 · React Native 0.88 · React 19 · TypeScript (strict) |
 | 디자인 | 집중 잘 되는 무채색·차콜 + 황금 쌀알(앰버) 포인트 · 라이트/다크 자동 |
-| 수익화 | Google AdMob 하단 배너 (개발 빌드는 Google 테스트 ID, 배포 전 실제 ID 교체) |
+| 수익화 | Google AdMob 하단 배너 · 목록 사이 슬림 배너(인피드) · 보상형 광고 (개발 빌드는 테스트 ID, 전면·앱오프닝 광고 없음) |
 | 백엔드 | 무료 $0 경로(GitHub Actions + Pages 정적 JSON) 또는 FastAPI + SQLite + 푸시 |
 
 ---
@@ -31,9 +31,22 @@
 3. **쿠폰함 탭**
    - 쿠폰 직접 추가(게임 선택 · 코드 · 보상/마감 메모)
    - 미사용 우선 정렬, 마감 지남 표시, **코드/복사 버튼 탭 → 네이티브 클립보드 복사(`expo-clipboard`)**, 사용 완료 체크, 삭제
-4. **사용 설명(`?`) 모달**: 헤더 `?` 버튼(옆의 `+` 는 게임 관리 탭 검색으로 이동) → 4단계 가이드
-5. **하단 AdMob 배너**: `src/components/AdBanner.tsx` — 개발 빌드 자동 테스트 배너, 프로덕션은 `EXPO_PUBLIC_ADMOB_BANNER_ID`, 미설정/미지원 런타임은 안전한 노옵스
-6. **로컬 저장**: `AsyncStorage` (게임 설정 · 쿠폰함 · 원격 알림 캐시 · 푸시 토큰/메타) — 원격 동기화를 꺼도(`EXPO_PUBLIC_API_URL=off`) 내장 seed 데이터로 동작
+4. **`가짜 AI` 탭 (4번째 탭 · 쌀먹 Q&A 커뮤니티)**
+   - 상단 탭 바: `알림판` | `게임 관리` | `쿠폰함` | `가짜 AI` (4개 균등 너비)
+   - 눈팅은 로그인 없이, 질문·답변·좋아요·신고할 때만 **Google 로그인 → 이용약관 동의 → 중복 불가 닉네임 설정**
+   - `EXPO_PUBLIC_FIREBASE_*` 가 없으면 **미리보기 모드**(기기 로컬 AsyncStorage)로 모든 흐름이 동일하게 동작 · 설정하면 Firebase Auth + Cloud Firestore 실서비스 ([FIREBASE_SETUP.md](./FIREBASE_SETUP.md))
+   - `피키 가이드` 공식 FAQ 시드 20건(참새 아이콘 + `피키 가이드` 배지) · 답변 좋아요 1개 = +1P(자기 답변/중복 불가)
+   - 랭킹·칭호(`쌀알` 0~9P · `참새` 10~29P · `황금부리` 30~99P · `쌀먹도사` 100P+) · 신고 5개 카테고리(3회 누적 자동 숨김) · 사용자 차단
+   - 쿨타임 **질문 1시간 · 답변 1시간(3600초)** — 카운트다운 표시, 보상형 광고로 즉시 초기화(질문/답변 각 하루 3회)
+   - 첫 가이드 미션 5개(로그인 · 게임 추가 · 질문 · 답변 · 쿠폰 복사) 각 1회 +2P, 총 +10P
+5. **⚙️ 설정 모달 (헤더 `⚙️ 설정` 버튼)**
+   - 푸시 알림 전체 ON/OFF + 종류별(점검 · 라이브 · 쿠폰) ON/OFF → FCM 토픽 `piki_{gameId}_{kind}` 구독/해제와 연동
+   - 방해금지 시간(기본 01:00~08:00, 30분 단위 조절) · 문의하기·게임 추가 요청 · 개인정보처리방침 · 앱 버전 · 캐시 초기화/즉시 새로고침
+   - **게임 슬롯**: 5개까지 무료로 바로 추가, 6번째 게임부터는 게임 1개를 추가할 때마다 **보상형 광고 1회** 시청 후 추가
+6. **사용 설명(`?`) 모달** → 단계별 가이드
+7. **광고**: 하단 고정 배너(`AdBanner`) + 알림판·가짜 AI 리스트 6~7번째 뒤 슬림 1줄 배너(`InlineBannerAd`) + 보상형 광고(`rewardedAd.ts`, Expo Go는 시뮬레이션 모달) — Expo Go는 `RNGoogleMobileAdsModule` 체크로 크래시 없이 안전 폴백. 전면광고·앱오프닝 광고 없음
+8. **0원 FCM 토픽 푸시**: 앱 `src/services/push.ts`(Expo Go 로컬 상태 · APK/개발 빌드 실제 구독) + 백엔드 `backend/fcm_push.py`(FCM HTTP v1, `FCM_SERVICE_ACCOUNT_JSON` 없으면 skip) + 워크플로 cron `*/10 * * * *`
+9. **로컬 저장**: `AsyncStorage` (게임 설정 · 쿠폰함 · 설정 · 푸시 구독 상태 · 원격 알림 캐시 · 커뮤니티 미리보기 데이터) — 원격 동기화를 꺼도(`EXPO_PUBLIC_API_URL=off`) 내장 seed 데이터로 동작
 
 ---
 
@@ -48,7 +61,9 @@ apps/piki-android/
 ├── package.json · tsconfig.json · expo-env.d.ts · .env.example · .gitignore
 ├── README.md                      # ← 이 문서
 ├── GOOGLE_PLAY_LAUNCH.md          # 출시 체크리스트 · AdMob 설정/수익화/데이터 보안 안내
-├── privacy-policy.html            # 개인정보처리방침 초안 (AdMob·광고 ID 고지 포함)
+├── privacy-policy.html            # 개인정보처리방침 초안 (Google 로그인·커뮤니티·FCM·AdMob 고지 포함)
+├── FIREBASE_SETUP.md              # Firebase 무료 Spark 프로젝트로 가짜 AI 커뮤니티·FCM 연결하기
+├── firestore.rules                # Firestore 보안 규칙 (닉네임 유일성·1인 1좋아요·신고·쿨타임·미션)
 ├── assets/
 │   ├── icon.png                   # 1024×1024 앱 아이콘 (헤더 참새 마크로도 사용)
 │   ├── adaptive-icon.png          # 1024×1024 Android 적응형 아이콘 앞면
@@ -67,7 +82,8 @@ apps/piki-android/
 │   └── components/
 │       ├── Header.tsx · HeroCard.tsx · AlertBoard.tsx
 │       ├── GamesTab.tsx · CouponsTab.tsx · GuideModal.tsx
-│       ├── AdBanner.tsx           # Google AdMob 배너 (안전 폴백 포함)
+│       ├── AdBanner.tsx · InlineBannerAd.tsx · RewardedAdModal.tsx · GameSlotGateModal.tsx
+│       ├── SettingsModal.tsx · CommunityTab.tsx · community/CommunityModals.tsx
 │       └── ui.tsx                 # Card · Badge · Chip · PillButton · Toggle 등
 ├── backend/                       # FastAPI + SQLite + APScheduler + 플랫폼 어댑터(자동 수집 20개 게임) + 테스트
 ├── public/                        # GitHub Pages 정적 JSON (10분마다 갱신 · .nojekyll)
@@ -86,6 +102,8 @@ npm run typecheck            # TypeScript 검사
 ```
 
 > **기본 데이터 주소 내장**: 따로 설정하지 않아도 `https://ybag4484.github.io/piki-data` 의 라이브 JSON을 읽습니다.
+> **Firebase 없이도 미리보기 가능**: `가짜 AI` 탭은 Firebase 환경변수가 없으면 기기 로컬 미리보기 모드로 동작합니다.
+> 실제 Google 로그인·Firestore·FCM 푸시 연결은 **[FIREBASE_SETUP.md](./FIREBASE_SETUP.md)** 를 보세요.
 > `.env` 는 AdMob 배너 ID처럼 다른 값을 바꿀 때만 `cp .env.example .env` 로 만들면 됩니다.
 
 ### APK / AAB 빌드
@@ -108,7 +126,11 @@ npm run eas:production                    # AAB (Play Console 업로드용)
 |---|---|---|
 | `EXPO_PUBLIC_API_URL` | `https://ybag4484.github.io/piki-data` | 데이터 주소. 비우거나 `.env` 없이 실행해도 이 라이브 GitHub Pages 주소 사용. 다른 FastAPI 서버 주소로 바꾸거나 `off` 로 원격 동기화를 끌 수 있음 (그때는 내장 seed 데이터만) |
 | `EXPO_PUBLIC_EAS_PROJECT_ID` | (없음) | `eas init` 이 `app.json` 에 쓴 projectId 대체용 (푸시 토큰 발급) |
-| `EXPO_PUBLIC_ADMOB_BANNER_ID` | (없음) | 프로덕션 배너 광고 단위 ID. 비우면 프로덕션에서 배너 미표시 |
+| `EXPO_PUBLIC_ADMOB_BANNER_ID` | (없음) | 프로덕션 하단 배너 광고 단위 ID. 비우면 프로덕션에서 배너 미표시 |
+| `EXPO_PUBLIC_ADMOB_REWARDED_ID` | 테스트 Rewarded ID | 보상형 광고 단위 ID (쿨타임 초기화 하루 3회 · 게임 슬롯 6번째부터) |
+| `EXPO_PUBLIC_ADMOB_NATIVE_ID` | 테스트 배너 ID | 목록 사이 슬림 배너(인피드) 광고 단위 ID |
+| `EXPO_PUBLIC_FIREBASE_API_KEY` · `EXPO_PUBLIC_FIREBASE_PROJECT_ID` · `EXPO_PUBLIC_FIREBASE_APP_ID` 외 | (없음) | `가짜 AI` 커뮤니티 Firebase 실서비스 설정. 비우면 미리보기(로컬) 모드 — [FIREBASE_SETUP.md](./FIREBASE_SETUP.md) |
+| `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID` · `EXPO_PUBLIC_GOOGLE_ANDROID_CLIENT_ID` | (없음) | Google 로그인 OAuth 클라이언트 ID |
 
 > `EXPO_PUBLIC_*` 값은 빌드 시 앱 번들에 인라인됩니다. 바꾸면 **다시 빌드**해야 반영됩니다.
 > 비밀값(서비스 계정 JSON, API 키)은 여기에 넣지 마세요.

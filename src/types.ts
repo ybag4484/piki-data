@@ -3,9 +3,24 @@
  */
 
 export type AlertKind = 'maint' | 'live' | 'coupon';
+export type PushKind = 'maint' | 'live' | 'coupon';
 export type AlertTone = 'green' | 'amber' | 'red' | 'neutral';
 export type AlertFilter = 'all' | AlertKind;
-export type TabKey = 'board' | 'games' | 'coupons';
+export type TabKey = 'board' | 'games' | 'coupons' | 'community';
+
+/** 설정 모달 — 푸시 알림 · 방해금지 시간 */
+export interface PushSettings {
+  /** 푸시 알림 전체 ON/OFF */
+  pushEnabled: boolean;
+  /** 종류별 푸시 ON/OFF (점검 · 라이브 · 쿠폰) */
+  kinds: Record<PushKind, boolean>;
+  /** 방해금지(조용한) 시간 ON/OFF */
+  quietEnabled: boolean;
+  /** HH:MM (24시간제) */
+  quietStart: string;
+  /** HH:MM (24시간제) */
+  quietEnd: string;
+}
 
 /** 알림판 한 줄 (점검 · 라이브 방송 · 쿠폰 소식) */
 export interface AlertItem {

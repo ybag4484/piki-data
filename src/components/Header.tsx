@@ -1,17 +1,17 @@
 import React from 'react';
-import { Image, StyleSheet, Text, View } from 'react-native';
+import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { useAppTheme } from '../theme';
+import { RADIUS, useAppTheme } from '../theme';
 import { IconButton } from './ui';
 
 const BRAND_ICON = require('../../assets/icon.png');
 
 export function Header({
   onOpenGuide,
-  onPressAdd,
+  onOpenSettings,
 }: {
   onOpenGuide: () => void;
-  onPressAdd: () => void;
+  onOpenSettings: () => void;
 }) {
   const theme = useAppTheme();
   return (
@@ -31,7 +31,20 @@ export function Header({
       </View>
       <View style={styles.actions}>
         <IconButton glyph="?" onPress={onOpenGuide} accessibilityLabel="사용 설명" />
-        <IconButton glyph="+" onPress={onPressAdd} accessibilityLabel="게임 추가" />
+        <Pressable
+          onPress={onOpenSettings}
+          accessibilityRole="button"
+          accessibilityLabel="설정"
+          hitSlop={6}
+          style={({ pressed }) => [
+            styles.settingsBtn,
+            { backgroundColor: theme.card, opacity: pressed ? 0.72 : 1 },
+          ]}
+        >
+          <Text style={[styles.settingsText, { color: theme.text }]} numberOfLines={1}>
+            ⚙️ 설정
+          </Text>
+        </Pressable>
       </View>
     </View>
   );
@@ -86,5 +99,16 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 8,
     flexShrink: 0,
+  },
+  settingsBtn: {
+    height: 44,
+    paddingHorizontal: 12,
+    borderRadius: RADIUS.pill,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  settingsText: {
+    fontSize: 13,
+    fontWeight: '700',
   },
 });

@@ -33,6 +33,8 @@ jobs:
         working-directory: backend
         env:
           SCRAPE_TIMEOUT: "15"
+          # 0원 FCM 토픽 푸시 (선택) — GitHub Secret 에 없으면 자동 skip
+          FCM_SERVICE_ACCOUNT_JSON: ${{ secrets.FCM_SERVICE_ACCOUNT_JSON }}
         run: python scraper.py --export ../public
       - name: Commit updated public JSON
         run: |

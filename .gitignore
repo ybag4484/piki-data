@@ -37,3 +37,6 @@ backend/data/
 .vscode/
 .idea/
 *.log
+
+# FCM 푸시 중복 발송 방지 캐시 (러너 로컬)
+.fcm_sent_cache.json

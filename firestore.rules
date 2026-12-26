@@ -1,0 +1,267 @@
+rules_version = '2';
+
+// ============================================================================
+// 쌀먹비서 피키 — `가짜 AI` 커뮤니티 Cloud Firestore 보안 규칙
+// Firebase 콘솔 → Firestore Database → 규칙 탭에 이 파일 전체를 붙여 넣고 게시하세요.
+// (또는 `firebase deploy --only firestore:rules` — FIREBASE_SETUP.md 참고)
+//
+// 핵심 규칙
+//  · 읽기(눈팅)는 로그인 없이 가능, 쓰기는 Google 로그인(uid) 필수
+//  · 닉네임 유일성: nicknames/{소문자 닉네임} 문서가 이미 있으면 생성 실패 = 중복 불가
+//  · 1인 1좋아요: likes/{uid}_{answerId} 문서 id 고정 → 같은 답변에 두 번 만들 수 없음
+//  · 자기 답변 좋아요 금지, 자기 글 신고 금지
+//  · 신고 카테고리 5종 검증, 신고 3회 누적 시 hidden=true 로 자동 숨김
+//  · 쿨타임 서버 검증: 질문 1시간(3,600,000ms) · 답변 1시간(3,600,000ms)
+//  · 첫 가이드 미션 1회 지급: 미션 완료 수 × 2P 만큼만 포인트 증가 허용
+//  · 본인 글만 수정/삭제 (제목·본문·답변 내용)
+// ============================================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ------------------------------------------------------------------
+    // 공용 헬퍼
+    // ------------------------------------------------------------------
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isSelf(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    function userDoc(uid) {
+      return get(/databases/$(database)/documents/users/$(uid)).data;
+    }
+
+    function validNickname(nickname) {
+      return nickname is string
+        && nickname.size() >= 2
+        && nickname.size() <= 12
+        && nickname.matches('^[가-힣a-zA-Z0-9_]+$')
+        && !(nickname.lower() in [
+          '피키 가이드', '피키가이드', 'pikiguide', '피키', '운영자', '관리자', 'admin', 'administrator', 'system', 'piki'
+        ]);
+    }
+
+    function validReportCategory(category) {
+      return category in [
+        '스팸·도배',
+        '욕설·비방',
+        '허위정보·사기유도',
+        '광고·외부링크',
+        '기타'
+      ];
+    }
+
+    // 질문(1시간) · 답변(1시간) 쿨타임 검증
+    // - 마지막 작성 시각(lastQuestionAtMs / lastAnswerAtMs)과 createdAtMs 차이가 3,600,000ms 이상이어야 함
+    // - 미래 시각으로 createdAtMs 를 위조할 수 없도록 현재 시각 + 60초 이내만 허용
+    function cooldownOk(uid, lastField, cooldownMs) {
+      return request.resource.data.createdAtMs is number
+        && request.resource.data.createdAtMs <= request.time.toMillis() + 60000
+        && request.resource.data.createdAtMs - userDoc(uid).get(lastField, 0) >= cooldownMs;
+    }
+
+    function questionCooldownOk(uid) {
+      return cooldownOk(uid, 'lastQuestionAtMs', 3600000); // 1시간
+    }
+
+    function answerCooldownOk(uid) {
+      return cooldownOk(uid, 'lastAnswerAtMs', 3600000); // 1시간
+    }
+
+    // 신고 누적 업데이트 검증: reportCount +1, hidden == (3회 이상)
+    function moderationUpdateOk() {
+      return signedIn()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['reportCount', 'hidden'])
+        && request.resource.data.reportCount == resource.data.get('reportCount', 0) + 1
+        && request.resource.data.hidden == (request.resource.data.reportCount >= 3)
+        && request.resource.data.get('authorUid', '') != request.auth.uid;
+    }
+
+    // 새로 완료된 미션 개수 (각 미션은 1회만, 완료 1개당 +2P)
+    function newMission(prevMissions, nextMissions, key) {
+      return (nextMissions.get(key, false) == true && prevMissions.get(key, false) != true) ? 1 : 0;
+    }
+
+    function newMissionCount(prevMissions, nextMissions) {
+      return newMission(prevMissions, nextMissions, 'login')
+        + newMission(prevMissions, nextMissions, 'add_game')
+        + newMission(prevMissions, nextMissions, 'ask_question')
+        + newMission(prevMissions, nextMissions, 'post_answer')
+        + newMission(prevMissions, nextMissions, 'copy_coupon');
+    }
+
+    // ------------------------------------------------------------------
+    // users/{uid} — 공개 프로필(닉네임 · 포인트 · 칭호용). 이메일은 저장하지 않음.
+    // ------------------------------------------------------------------
+    match /users/{uid} {
+      allow read: if true;
+
+      allow create: if isSelf(uid)
+        && (request.resource.data.get('nickname', null) == null
+            || validNickname(request.resource.data.nickname))
+        && request.resource.data.get('points', 0) == 0;
+
+      allow update: if
+        // ① 본인: 닉네임(최초 1회) · 미션 · 방해 없음 · 쿨타임 초기화(0) · 미션 보상(+2P/개)
+        (isSelf(uid)
+          && request.resource.data.diff(resource.data)
+               .affectedKeys()
+               .hasOnly(['nickname', 'missions', 'points', 'termsAcceptedAtMs', 'lastQuestionAtMs', 'lastAnswerAtMs', 'updatedAtMs'])
+          && (resource.data.get('nickname', null) == null
+              || request.resource.data.get('nickname', null) == resource.data.get('nickname', null))
+          && (request.resource.data.get('nickname', null) == null
+              || validNickname(request.resource.data.nickname))
+          && request.resource.data.get('points', 0) >= resource.data.get('points', 0)
+          && request.resource.data.get('points', 0) - resource.data.get('points', 0)
+               <= newMissionCount(resource.data.get('missions', {}), request.resource.data.get('missions', {})) * 2
+          && (request.resource.data.get('lastQuestionAtMs', 0) <= request.time.toMillis() + 60000)
+          && (request.resource.data.get('lastAnswerAtMs', 0) <= request.time.toMillis() + 60000))
+        // ② 다른 사용자의 좋아요 +1P / 좋아요 취소 -1P (likes 문서 1인 1개로 중복 제한)
+        || (signedIn()
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['points'])
+          && (request.resource.data.points == resource.data.points + 1
+              || (request.resource.data.points == resource.data.points - 1 && resource.data.points > 0)));
+
+      allow delete: if isSelf(uid);
+
+      // 차단 목록 — 본인만 읽고 씀
+      match /blocks/{blockedUid} {
+        allow read, write: if isSelf(uid);
+      }
+    }
+
+    // ------------------------------------------------------------------
+    // nicknames/{nicknameLower} — 닉네임 유일성 (문서 id = 소문자 닉네임)
+    //  · 이미 문서가 있으면 create 실패 → 중복 닉네임 불가
+    //  · update/delete 불가 → 한 번 정한 닉네임은 사실상 고정
+    // ------------------------------------------------------------------
+    match /nicknames/{nicknameLower} {
+      allow read: if true;
+
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && validNickname(request.resource.data.nickname)
+        && nicknameLower == request.resource.data.nickname.lower();
+
+      // 본인이 이미 만든 같은 문서를 그대로 다시 쓰는 경우만 허용 (내용 변경 불가)
+      allow update: if signedIn()
+        && resource.data.uid == request.auth.uid
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.nickname == resource.data.nickname;
+
+      allow delete: if false;
+    }
+
+    // ------------------------------------------------------------------
+    // questions/{questionId}
+    // ------------------------------------------------------------------
+    match /questions/{questionId} {
+      allow read: if true;
+
+      allow create: if isSelf(request.resource.data.authorUid)
+        && request.resource.data.title is string
+        && request.resource.data.title.size() >= 2
+        && request.resource.data.title.size() <= 80
+        && request.resource.data.body is string
+        && request.resource.data.body.size() >= 2
+        && request.resource.data.body.size() <= 1000
+        && request.resource.data.reportCount == 0
+        && request.resource.data.hidden == false
+        && questionCooldownOk(request.auth.uid); // 질문 1시간 쿨타임
+
+      allow update: if
+        // ① 작성자 본인: 제목·본문 수정만
+        (isSelf(resource.data.authorUid)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['title', 'body', 'updatedAtMs'])
+          && request.resource.data.title.size() >= 2 && request.resource.data.title.size() <= 80
+          && request.resource.data.body.size() >= 2 && request.resource.data.body.size() <= 1000)
+        // ② 답변 작성 시 answerCount +1
+        || (signedIn()
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['answerCount'])
+          && request.resource.data.answerCount == resource.data.get('answerCount', 0) + 1)
+        // ③ 신고 누적(3회 자동 숨김)
+        || moderationUpdateOk();
+
+      allow delete: if isSelf(resource.data.authorUid);
+
+      // ----------------------------------------------------------------
+      // questions/{questionId}/answers/{answerId}
+      // ----------------------------------------------------------------
+      match /answers/{answerId} {
+        allow read: if true;
+
+        allow create: if isSelf(request.resource.data.authorUid)
+          && request.resource.data.body is string
+          && request.resource.data.body.size() >= 2
+          && request.resource.data.body.size() <= 1000
+          && request.resource.data.likeCount == 0
+          && request.resource.data.reportCount == 0
+          && request.resource.data.hidden == false
+          && answerCooldownOk(request.auth.uid); // 답변 1시간 쿨타임
+
+        allow update: if
+          // ① 작성자 본인: 내용 수정만
+          (isSelf(resource.data.authorUid)
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['body', 'updatedAtMs'])
+            && request.resource.data.body.size() >= 2 && request.resource.data.body.size() <= 1000)
+          // ② 좋아요 +1 (자기 답변 좋아요 금지 · likes/{uid}_{answerId} 1인 1개)
+          || (signedIn()
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likeCount'])
+            && request.resource.data.likeCount == resource.data.get('likeCount', 0) + 1
+            && resource.data.authorUid != request.auth.uid)
+          // ③ 좋아요 취소 -1
+          || (signedIn()
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likeCount'])
+            && request.resource.data.likeCount == resource.data.get('likeCount', 0) - 1
+            && resource.data.get('likeCount', 0) > 0
+            && resource.data.authorUid != request.auth.uid)
+          // ④ 신고 누적(3회 자동 숨김)
+          || moderationUpdateOk();
+
+        allow delete: if isSelf(resource.data.authorUid);
+      }
+    }
+
+    // ------------------------------------------------------------------
+    // likes/{uid}_{answerId} — 1인 1좋아요 (문서 id 가 고정돼 중복 불가)
+    // ------------------------------------------------------------------
+    match /likes/{likeId} {
+      allow read: if signedIn();
+
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && likeId == request.auth.uid + '_' + request.resource.data.answerId
+        && request.resource.data.authorUid != request.auth.uid; // 자기 답변 좋아요 금지
+
+      allow delete: if signedIn() && resource.data.uid == request.auth.uid;
+
+      allow update: if false;
+    }
+
+    // ------------------------------------------------------------------
+    // reports/{targetType}_{targetId}_{reporterUid} — 신고 기록
+    //  · 카테고리 5종 검증, 자기 글 신고 금지, 같은 글 1인 1신고(문서 id 고정)
+    //  · 읽기/수정/삭제는 클라이언트 불가 (관리자 스크립트 backend/moderate_reports.py 는 서비스 계정)
+    // ------------------------------------------------------------------
+    match /reports/{reportId} {
+      allow read: if false;
+
+      allow create: if signedIn()
+        && request.resource.data.reporterUid == request.auth.uid
+        && validReportCategory(request.resource.data.category)
+        && request.resource.data.targetType in ['question', 'answer']
+        && request.resource.data.targetAuthorUid != request.auth.uid
+        && reportId == request.resource.data.targetType + '_' + request.resource.data.targetId + '_' + request.auth.uid;
+
+      allow update, delete: if false;
+    }
+
+    // 그 외 모든 경로는 기본 거부
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

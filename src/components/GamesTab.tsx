@@ -33,7 +33,8 @@ const TOGGLE_ROWS: Array<{ field: ToggleField; label: string; hint: string }> = 
 
 interface GamesTabProps {
   games: GameConfig[];
-  onAddGame: (name: string, barotemId?: string) => void;
+  /** true = 바로 추가됨 / false = 중복이거나 보상형 광고 안내 대기(6번째 이후) */
+  onAddGame: (name: string, barotemId?: string) => boolean;
   onRemoveGame: (id: string) => void;
   onToggleGame: (id: string, field: ToggleField) => void;
   focusSearchKey: number;
@@ -139,8 +140,9 @@ export function GamesTab({
       showToast('이미 추가된 게임이에요');
       return;
     }
-    onAddGame(name, barotemId);
-    showToast(`${name} 추가했어요`);
+    const added = onAddGame(name, barotemId);
+    if (added) showToast(`${name} 추가했어요`);
+    // false 인 경우: App 이 6번째 이후 슬롯 안내(보상형 광고) 모달을 띄웁니다.
   };
 
   const toggleDirectoryItem = (item: { id: string; name: string }) => {

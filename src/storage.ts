@@ -150,6 +150,17 @@ export function getSeedSchedules(): ScheduleItem[] {
   return SEED_SCHEDULES.map(s => ({ ...s }));
 }
 
+/** 원격 알림·일정 캐시만 비우기 (게임 설정 · 쿠폰함 · 설정은 유지) */
+export async function clearRemoteCache(): Promise<void> {
+  await removeKey(KEYS.alertsCache);
+  await removeKey(KEYS.schedulesCache);
+  const prev = await loadMeta();
+  const next: StoredMeta = { ...prev };
+  delete next.lastSyncAt;
+  delete next.lastRemoteGeneratedAt;
+  await writeJson(KEYS.meta, next);
+}
+
 /** 디버그/설정 초기화용 — 저장된 모든 앱 데이터 삭제 */
 export async function resetAllLocalData(): Promise<void> {
   for (const key of Object.values(KEYS)) {

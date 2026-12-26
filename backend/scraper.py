@@ -168,6 +168,39 @@ def _write_json(path: Path, payload: dict[str, Any]) -> None:
     path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+def existing_alert_ids(alerts_path: Path) -> set[str] | None:
+    """이전에 공개된 alerts.json 에 있던 알림 id 집합. 파일이 없으면 None(기준선 없음) """
+    data = _read_json(alerts_path)
+    if not data or not isinstance(data.get("alerts"), list):
+        return None
+    out: set[str] = set()
+    for item in data["alerts"]:
+        if isinstance(item, dict) and item.get("id") is not None:
+            out.add(str(item["id"]))
+    return out
+
+
+def notify_fcm_new_alerts(
+    new_alerts: list[dict],
+    export_dir: Path,
+) -> dict[str, Any]:
+    """새로 추가된 알림만 0원 FCM 토픽(piki_{gameId}_{kind})으로 푸시.
+
+    - FCM_SERVICE_ACCOUNT_JSON 이 없으면 안전하게 skip (스크래퍼는 계속 정상 종료)
+    - 어떤 오류가 나도 예외를 올리지 않고 결과 dict 로 돌려줍니다.
+    """
+    if not new_alerts:
+        return {"skipped": True, "sent": 0, "reason": "no_new_alerts"}
+    try:
+        from fcm_push import notify_new_alerts_topics
+
+        cache_path = export_dir.parent / ".fcm_sent_cache.json"
+        return notify_new_alerts_topics(new_alerts, cache_path=cache_path)
+    except Exception as exc:  # 푸시 실패가 수집/배포를 막지 않도록
+        log.warning("FCM 푸시 발송 중 오류: %s", exc)
+        return {"ok": False, "sent": 0, "error": str(exc)}
+
+
 def _merge_by_id(
     existing: list[dict],
     incoming: list[dict],
@@ -350,15 +383,24 @@ def run_scrape(
         finally:
             database.close()
 
-    # 2) 정적 JSON (GitHub Actions / GitHub Pages $0 경로)
+    # 2) 정적 JSON (GitHub Actions / GitHub Pages $0 경로) + 새 알림 FCM 토픽 푸시
     if export_dir is not None and not dry_run:
+        export_path = Path(export_dir)
+        # 푸시 전에 이전 공개 목록과 비교해야 "새 알림"을 알 수 있음
+        prev_ids = existing_alert_ids(export_path / "alerts.json")
         result.exported = export_static(
-            Path(export_dir),
+            export_path,
             scraped_alerts,
             scraped_coupons,
             checked_at,
             success=ok_count > 0,
         )
+        if send_push and ok_count > 0 and prev_ids is not None:
+            newly_added = [
+                a for a in scraped_alerts if str(a.get("id")) not in prev_ids
+            ]
+            if newly_added:
+                result.push = notify_fcm_new_alerts(newly_added, export_path)
 
     return result
 

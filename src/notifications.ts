@@ -17,15 +17,44 @@ import type { PushRegistrationResult } from './types';
 
 export const ALERT_CHANNEL_ID = 'alerts';
 
+/**
+ * 방해금지 시간 판정 함수 (설정 모달의 방해금지 시간과 연동)
+ * - 앱이 켜져 있을 때 도착한 알림(포그라운드 표시)은 이 함수가 true 를 돌려주면
+ *   배너·소리·목록 표시를 모두 조용히 건너뜁니다.
+ */
+let quietHoursChecker: (() => boolean) | null = null;
+
+export function setQuietHoursChecker(checker: (() => boolean) | null): void {
+  quietHoursChecker = checker;
+}
+
+export function isQuietNow(): boolean {
+  try {
+    return quietHoursChecker ? quietHoursChecker() : false;
+  } catch {
+    return false;
+  }
+}
+
 export function configureNotifications(): void {
   try {
     Notifications.setNotificationHandler({
-      handleNotification: async () => ({
-        shouldShowBanner: true,
-        shouldShowList: true,
-        shouldPlaySound: true,
-        shouldSetBadge: false,
-      }),
+      handleNotification: async () => {
+        if (isQuietNow()) {
+          return {
+            shouldShowBanner: false,
+            shouldShowList: false,
+            shouldPlaySound: false,
+            shouldSetBadge: false,
+          };
+        }
+        return {
+          shouldShowBanner: true,
+          shouldShowList: true,
+          shouldPlaySound: true,
+          shouldSetBadge: false,
+        };
+      },
     });
   } catch {
     // 웹/미지원 환경에서는 무시
@@ -55,6 +84,32 @@ export function getEasProjectId(): string | null {
   return typeof id === 'string' && id.trim().length > 0 ? id.trim() : null;
 }
 
+/** 알림 권한 요청만 따로 확인 (FCM 토픽 푸시에서도 공용으로 사용) */
+export async function ensureNotificationPermission(): Promise<{ granted: boolean; message: string }> {
+  try {
+    if (Platform.OS === 'web') {
+      return { granted: false, message: '웹에서는 푸시 알림을 지원하지 않아요.' };
+    }
+    await ensureAndroidChannel();
+    const existing = await Notifications.getPermissionsAsync();
+    let status: string = existing.status;
+    if (status !== 'granted') {
+      const requested = await Notifications.requestPermissionsAsync();
+      status = requested.status;
+    }
+    if (status !== 'granted') {
+      return {
+        granted: false,
+        message: '알림 권한이 필요해요. 기기 설정에서 쌀먹비서 피키 알림을 허용해 주세요.',
+      };
+    }
+    return { granted: true, message: '알림 권한이 허용됐어요.' };
+  } catch (err) {
+    const detail = err instanceof Error ? err.message : String(err);
+    return { granted: false, message: `알림 권한을 확인하지 못했어요: ${detail}` };
+  }
+}
+
 /** 알림 권한 요청 + Expo Push Token 발급 */
 export async function registerForPushNotificationsAsync(): Promise<PushRegistrationResult> {
   try {
@@ -69,20 +124,9 @@ export async function registerForPushNotificationsAsync(): Promise<PushRegistrat
       };
     }
 
-    await ensureAndroidChannel();
-
-    const existing = await Notifications.getPermissionsAsync();
-    let status: string = existing.status;
-    if (status !== 'granted') {
-      const requested = await Notifications.requestPermissionsAsync();
-      status = requested.status;
-    }
-    if (status !== 'granted') {
-      return {
-        ok: false,
-        token: null,
-        message: '알림 권한이 필요해요. 기기 설정에서 쌀먹비서 피키 알림을 허용해 주세요.',
-      };
+    const permission = await ensureNotificationPermission();
+    if (!permission.granted) {
+      return { ok: false, token: null, message: permission.message };
     }
 
     const projectId = getEasProjectId();

@@ -98,13 +98,28 @@ EXPO_PUBLIC_ADMOB_BANNER_ID=ca-app-pub-XXXXXXXXXXXXXXXX/YYYYYYYYYY
 앱에는 **하단 고정 배너 광고**가 이미 붙어 있습니다: `App.tsx` → `<AdBanner bottomInset={insets.bottom} />`
 (`src/components/AdBanner.tsx`). Android 시스템 내비게이션 영역(안전 여백) **위**에 배치되어 버튼·탭을 가리지 않습니다.
 
+추가로 **목록 사이 슬림 1줄 배너(인피드)** 와 **보상형 광고**가 들어 있습니다. **전면광고·앱오프닝 광고는 넣지 않았습니다.**
+
+| 광고 | 위치 · 동작 | 코드 |
+|---|---|---|
+| 하단 배너 | 화면 하단 고정 (`EXPO_PUBLIC_ADMOB_BANNER_ID`) | `src/components/AdBanner.tsx` |
+| 목록 사이 슬림 배너(인피드) | 알림판 · 가짜 AI 리스트 6~7번째 항목 뒤에 1개, 높이 약 56px 1줄 (`EXPO_PUBLIC_ADMOB_NATIVE_ID`, 기본 Google 테스트 배너 ID) | `src/components/InlineBannerAd.tsx` |
+| 보상형 광고 | ① 가짜 AI 질문/답변 쿨타임 초기화(각 하루 3회) ② 게임 슬롯 6번째부터 게임 1개 추가마다 1회 (`EXPO_PUBLIC_ADMOB_REWARDED_ID`, 기본 Google 테스트 Rewarded ID) | `src/services/rewardedAd.ts` · `src/components/RewardedAdModal.tsx` · `src/components/GameSlotGateModal.tsx` |
+
+- 보상형 광고는 **이용자가 버튼을 눌렀을 때만** 시청하며, Expo Go 미리보기에서는 크래시 없이 시뮬레이션 모달로 같은 흐름을 검증합니다. (`RNGoogleMobileAdsModule` 네이티브 모듈 유무를 먼저 확인 — `src/services/adsModule.ts`)
+- 게임 슬롯: **5개까지 무료**, 6번째 게임부터는 게임 1개를 추가할 때마다 보상형 광고 1회 시청 후 슬롯이 늘어납니다.
+- AdMob 광고 단위를 형식별로 만들 때: **배너**(하단용), **배너**(인피드 슬림용 — 또는 네이티브), **보상형**(쿨타임 초기화·게임 슬롯용) 각각 발급해 `.env` 에 넣으세요.
+
 ### 3-1. 지금 들어 있는 값 (테스트용 — 배포 전 반드시 교체)
 
 | 위치 | 현재 값 | 의미 |
 |---|---|---|
 | `app.json` → `plugins` → `react-native-google-mobile-ads` → `androidAppId` | `ca-app-pub-3940256099942544~3347511713` | **Google 공식 Android 테스트 App ID** |
-| `src/components/AdBanner.tsx` → `__DEV__` 일 때 | `TestIds.BANNER` (`ca-app-pub-3940256099942544/6300978111`) | **Google 공식 테스트 배너 단위 ID** |
-| `.env` → `EXPO_PUBLIC_ADMOB_BANNER_ID` | (비어 있음) | 프로덕션 빌드에서 쓸 **실제 배너 단위 ID** |
+| `src/services/adsModule.ts` → `__DEV__` 일 때 | `TestIds.BANNER` (`ca-app-pub-3940256099942544/6300978111`) | **Google 공식 테스트 배너 단위 ID** (하단 · 인피드 공용) |
+| `src/services/adsModule.ts` → 보상형 기본값 | `TestIds.REWARDED` (`ca-app-pub-3940256099942544/5224354917`) | **Google 공식 테스트 Rewarded 단위 ID** |
+| `.env` → `EXPO_PUBLIC_ADMOB_BANNER_ID` | (비어 있음) | 프로덕션 빌드에서 쓸 **실제 하단 배너 단위 ID** |
+| `.env` → `EXPO_PUBLIC_ADMOB_REWARDED_ID` | (비어 있음) | 실제 **보상형** 광고 단위 ID (비우면 테스트 ID) |
+| `.env` → `EXPO_PUBLIC_ADMOB_NATIVE_ID` | (비어 있음) | 실제 **인피드 슬림 배너** 광고 단위 ID (비우면 테스트 배너 ID) |
 
 - **개발 빌드(`__DEV__`)**: 항상 Google 테스트 배너가 뜹니다. 클릭해도 수익 0, 계정 정지 위험 없음.
 - **프로덕션 빌드**: `EXPO_PUBLIC_ADMOB_BANNER_ID` 가 비어 있으면 배너를 아예 표시하지 않습니다(앱은 정상 동작, 노옵스).
@@ -139,7 +154,8 @@ EXPO_PUBLIC_ADMOB_BANNER_ID=ca-app-pub-XXXXXXXXXXXXXXXX/YYYYYYYYYY
 
 > 데이터 보안 양식은 **실제로 동작하는 앱(광고 SDK 포함) 기준**으로 답해야 합니다.
 > AdMob 공식 “데이터 보안 양식 가이드”와 대조해 최종 확정하세요. `privacy-policy.html` 에는 AdMob·광고 ID 고지가 이미 들어가 있습니다.
-> 앱은 회원가입·로그인이 없으므로 ‘계정 생성’ 항목은 **아니요** 입니다.
+> 앱 기본 기능은 회원가입이 없지만 `가짜 AI` 커뮤니티에서 **선택적 Google 로그인**(이메일·UID)과 닉네임을 쓰므로, 데이터 보안 양식의 ‘계정 생성’은 **예**로 답하고(또는 로그인 없이 쓰는 핵심 기능 기준으로 Play Console 안내에 따라 판단) 커뮤니티 글·신고 기록 수집 항목을 함께 신고하세요. 계정·데이터 삭제 안내는 `privacy-policy.html` 5-1장에 있습니다.
+> 앱에는 **보상형 광고**(이용자가 버튼을 눌러 시청)와 **목록 사이 슬림 배너(인피드)** 외에 전면광고·앱오프닝 광고는 없습니다. 보상형·인피드 광고도 AdMob ‘광고 포함 = 예’ 신고에 포함됩니다.
 
 ### 3-4. `app-ads.txt` (광고주 검증 · 수익 안정화)
 

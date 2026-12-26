@@ -4,6 +4,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { RADIUS, useAppTheme } from '../theme';
 import type { AlertFilter, AlertItem, AlertKind, GameConfig, ScheduleItem } from '../types';
 import { isValidHttpUrl, kindLabel, sortAlerts, sortSchedules } from '../utils';
+import { InlineBannerAd } from './InlineBannerAd';
 import { Badge, Card, CardHead, Chip, EmptyBox, PillButton } from './ui';
 
 interface AlertBoardProps {
@@ -94,12 +95,13 @@ export function AlertBoard({
           <EmptyBox text="이 분류에 기록된 알림이 아직 없어요. 새 점검·라이브·쿠폰이 뜨면 여기에 쌓여요." />
         ) : (
           <View style={{ gap: 6 }}>
-            {filtered.map(alert => {
+            {filtered.map((alert, index) => {
               const hasSummary = Array.isArray(alert.summary)
                 ? alert.summary.length > 0
                 : Boolean(alert.summary);
               const open = hasSummary && expandedSummaries.has(alert.id);
               return (
+                <React.Fragment key={alert.id}>
                 <View
                   key={alert.id}
                   style={[styles.row, { backgroundColor: theme.fill }]}
@@ -165,6 +167,9 @@ export function AlertBoard({
                     </View>
                   ) : null}
                 </View>
+                {/* 리스트 6번째 항목 뒤에만 슬림 1줄 배너 광고 1개 */}
+                {index === 5 ? <InlineBannerAd /> : null}
+                </React.Fragment>
               );
             })}
           </View>

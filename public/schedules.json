@@ -1,0 +1,85 @@
+{
+  "generatedAt": "2026-12-26T15:30:00+09:00",
+  "lastCheckedAt": "2026-12-26T15:30:00+09:00",
+  "source": "seed",
+  "schedules": [
+    {
+      "id": "sol-20261230-maint",
+      "game": "SOL:enchant (솔인챈트)",
+      "barotemId": "3967",
+      "kind": "maint",
+      "status": "예정",
+      "tone": "amber",
+      "title": "다음 정기점검 · 인터 월드 매칭 종료",
+      "detail": "2026년 12월 30일(수) 정기점검 예정 · 눈꽃 들판 이벤트, 하늘섬/신의 탑 나인코어 드롭 종료",
+      "time": "12/30(수)",
+      "at": "2026-12-30T06:00:00+09:00",
+      "url": "https://forum.netmarble.com/sol/view/3/12701"
+    },
+    {
+      "id": "rf-20261230-coupon",
+      "game": "RF온라인 넥스트",
+      "barotemId": "3614",
+      "kind": "coupon",
+      "status": "예정",
+      "tone": "amber",
+      "title": "Ctrl+Z 쿠폰 공개 예정",
+      "detail": "12/30(수) Ctrl+Z 쿠폰 공개 예정 (글로벌 공지 기준)",
+      "time": "12/30(수)",
+      "at": "2026-12-30T00:00:00+09:00",
+      "url": "https://forum.netmarble.com/rfonlinenext"
+    },
+    {
+      "id": "dk-20270105-prereg",
+      "game": "도깨비의세계",
+      "barotemId": "4112",
+      "kind": "coupon",
+      "status": "예정",
+      "tone": "amber",
+      "title": "일상초월 사전예약 마감",
+      "detail": "일상초월 사전예약 ~2027-01-05(화) 23:59",
+      "time": "2027-01-05 23:59",
+      "at": "2027-01-05T23:59:00+09:00",
+      "url": "https://bbs.kakaogames.com/ko/1329429/event/list"
+    },
+    {
+      "id": "dk-20270106-server",
+      "game": "도깨비의세계",
+      "barotemId": "4112",
+      "kind": "maint",
+      "status": "예정",
+      "tone": "amber",
+      "title": "신규 서버 '금옥' 오픈 예정",
+      "detail": "2027-01-06(수) 신규 서버 '금옥' 오픈 예정",
+      "time": "2027-01-06(수)",
+      "at": "2027-01-06T00:00:00+09:00",
+      "url": "https://bbs.kakaogames.com/ko/1329429/notice/detail?id=8359"
+    },
+    {
+      "id": "l9-20270106-maint",
+      "game": "로드나인",
+      "barotemId": "3484",
+      "kind": "maint",
+      "status": "예정",
+      "tone": "amber",
+      "title": "1차 업데이트 점검 예정",
+      "detail": "2027-01-06(수) 1차 업데이트 점검, 2027-01-20(수) 2차 업데이트 점검 예정",
+      "time": "2027-01-06(수)",
+      "at": "2027-01-06T06:00:00+09:00",
+      "url": "https://page.onstove.com/l9/global/list/128074"
+    },
+    {
+      "id": "rf-20270113-festival",
+      "game": "RF온라인 넥스트",
+      "barotemId": "3614",
+      "kind": "coupon",
+      "status": "예정",
+      "tone": "amber",
+      "title": "홀리데이 페스티벌 종료",
+      "detail": "홀리데이 페스티벌 ~2027-01-13",
+      "time": "2027-01-13(수)",
+      "at": "2027-01-13T23:59:00+09:00",
+      "url": "https://forum.netmarble.com/rfonlinenext"
+    }
+  ]
+}

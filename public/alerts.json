@@ -1,0 +1,131 @@
+{
+  "generatedAt": "2026-12-26T15:30:00+09:00",
+  "lastCheckedAt": "2026-12-26T15:30:00+09:00",
+  "source": "seed",
+  "alerts": [
+    {
+      "id": "sol-20261223-done",
+      "game": "SOL:enchant (솔인챈트)",
+      "barotemId": "3967",
+      "kind": "maint",
+      "status": "완료",
+      "tone": "green",
+      "title": "12월 23일(수) 업데이트 점검 완료",
+      "detail": "06:50~09:00 · 불안정한 나인 코어 드롭 지역 변경, 크리스마스 '눈꽃 들판' 이벤트 오픈",
+      "time": "12/23 09:00",
+      "timestamp": "2026-12-23T09:00:00+09:00",
+      "url": "https://forum.netmarble.com/sol/view/3/12701",
+      "source": "seed"
+    },
+    {
+      "id": "dk-20261226-coupon",
+      "game": "도깨비의세계",
+      "barotemId": "4112",
+      "kind": "coupon",
+      "status": "상시",
+      "tone": "green",
+      "title": "상시 쿠폰 3종 공개",
+      "detail": "도깨비의다짐 · 도깨비의약속 · 도깨비의마음 (기한 없음)",
+      "time": "12/26 기준",
+      "timestamp": "2026-12-26T10:00:00+09:00",
+      "url": "https://bbs.kakaogames.com/ko/1329429/event/list",
+      "source": "seed"
+    },
+    {
+      "id": "l9-20261226-onair11",
+      "game": "로드나인",
+      "barotemId": "3484",
+      "kind": "live",
+      "status": "요약",
+      "tone": "amber",
+      "title": "로드나잇 온에어 11화 · 라이브 쿠폰 10종 공개",
+      "detail": "기존 서버 5종 · 하칸 서버 5종 · 사용 기한 2026-12-26 23:59",
+      "time": "12/26 23:59 마감",
+      "timestamp": "2026-12-26T10:00:00+09:00",
+      "url": "https://page.onstove.com/L9/global/list/128075",
+      "summary": [
+        "로드나잇 온에어 11화 방송 기념 공개 쿠폰 10종",
+        "기존 서버 5종: LNONAIRNOW1 · LORDTOGETHER2 · MERRYXMASLORD3 · LORDNEWYEAR4 · THANKULORD4EVER5",
+        "하칸 서버 5종: LNHKONAIRNOW1 · HKLORDTOGETHER2 · MERRYXMASHKLORD3 · LORDHKNEWYEAR4 · THANKUHKLORD4EVER5",
+        "모든 쿠폰 사용 기한: 2026-12-26(토) 23:59까지"
+      ],
+      "source": "seed"
+    },
+    {
+      "id": "rf-20261226-holiday",
+      "game": "RF온라인 넥스트",
+      "barotemId": "3614",
+      "kind": "coupon",
+      "status": "진행 중",
+      "tone": "amber",
+      "title": "홀리데이 페스티벌 진행 · 12/30 Ctrl+Z 쿠폰 예정",
+      "detail": "홀리데이 페스티벌 ~2027-01-13 · 12/30(수) Ctrl+Z 쿠폰 공개 예정(글로벌 공지 기준)",
+      "time": "12/26 기준",
+      "timestamp": "2026-12-26T10:00:00+09:00",
+      "url": "https://forum.netmarble.com/rfonlinenext",
+      "source": "seed"
+    },
+    {
+      "id": "dk-20261224-showcase",
+      "game": "도깨비의세계",
+      "barotemId": "4112",
+      "kind": "live",
+      "status": "요약",
+      "tone": "amber",
+      "title": "12/24 일상초월 쇼케이스 '도깨비전' 종합 안내",
+      "detail": "사전예약 ~2027-01-05 23:59 · 2027-01-06 신규 서버 금옥 오픈 예정",
+      "time": "12/24",
+      "timestamp": "2026-12-24T12:00:00+09:00",
+      "url": "https://bbs.kakaogames.com/ko/1329429/notice/detail?id=8359",
+      "summary": [
+        "12/24 일상초월 쇼케이스 '도깨비전' 종합 안내 공개",
+        "일상초월 사전예약: 2027-01-05(화) 23:59까지",
+        "2027-01-06(수) 신규 서버 '금옥' 오픈 예정",
+        "상시 쿠폰 3종(도깨비의다짐 · 도깨비의약속 · 도깨비의마음) 사용 가능"
+      ],
+      "source": "seed"
+    },
+    {
+      "id": "sol-20261225-coupon",
+      "game": "SOL:enchant (솔인챈트)",
+      "barotemId": "3967",
+      "kind": "coupon",
+      "status": "접속 보상",
+      "tone": "neutral",
+      "title": "공개 쿠폰 없음 · 크리스마스 우편 보상",
+      "detail": "쿠폰 코드 대신 12/24~12/25 직접 접속 시 우편 지급 (무접속 모드 미지급)",
+      "time": "12/25 기준",
+      "timestamp": "2026-12-25T09:00:00+09:00",
+      "url": "https://forum.netmarble.com/sol/view/8/12725",
+      "source": "seed"
+    },
+    {
+      "id": "zeus-20261223-done",
+      "game": "제우스:오만의 신",
+      "barotemId": "4075",
+      "kind": "maint",
+      "status": "완료",
+      "tone": "green",
+      "title": "12월 23일(수) 업데이트 점검 완료",
+      "detail": "업데이트 점검 완료",
+      "time": "12/23",
+      "timestamp": "2026-12-23T12:00:00+09:00",
+      "url": "https://zeus.com2us.com/news/notice",
+      "source": "seed"
+    },
+    {
+      "id": "l9-20261223-maint",
+      "game": "로드나인",
+      "barotemId": "3484",
+      "kind": "maint",
+      "status": "완료",
+      "tone": "green",
+      "title": "12월 23일(수) 임시 점검 완료",
+      "detail": "10:00~12:00 임시 점검",
+      "time": "12/23 12:00",
+      "timestamp": "2026-12-23T12:00:00+09:00",
+      "url": "https://page.onstove.com/l9/global/list/128074",
+      "source": "seed"
+    }
+  ]
+}

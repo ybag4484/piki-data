@@ -1,0 +1,51 @@
+{
+  "expo": {
+    "name": "쌀먹비서 피키",
+    "slug": "piki-ssalmeok",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "scheme": "pikissalmeok",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "bundleIdentifier": "com.piki.ssalmeok",
+      "supportsTablet": false
+    },
+    "android": {
+      "package": "com.piki.ssalmeok",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#F7F3E8"
+      }
+    },
+    "plugins": [
+      [
+        "expo-notifications",
+        {
+          "color": "#D98F0B",
+          "defaultChannel": "alerts"
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/icon.png",
+          "imageWidth": 180,
+          "resizeMode": "contain",
+          "backgroundColor": "#101114",
+          "dark": {
+            "backgroundColor": "#101114"
+          }
+        }
+      ],
+      [
+        "react-native-google-mobile-ads",
+        {
+          "androidAppId": "ca-app-pub-3940256099942544~3347511713",
+          "iosAppId": "ca-app-pub-3940256099942544~1458002511"
+        }
+      ]
+    ]
+  }
+}

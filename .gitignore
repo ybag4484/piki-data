@@ -1,0 +1,39 @@
+# dependencies
+node_modules/
+
+# Expo
+.expo/
+dist/
+web-build/
+
+# Native builds (EAS builds on its servers — do not commit local native folders)
+android/
+ios/
+*.orig.*
+
+# secrets / local env — 절대 커밋하지 마세요
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+*.p8
+*.p12
+*.key
+*.mobileprovision
+play-service-account.json
+
+# Python backend
+backend/.venv/
+backend/venv/
+__pycache__/
+*.py[cod]
+backend/*.db
+backend/*.sqlite3
+backend/data/
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/
+*.log

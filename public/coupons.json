@@ -1,0 +1,134 @@
+{
+  "generatedAt": "2026-12-26T15:30:00+09:00",
+  "lastCheckedAt": "2026-12-26T15:30:00+09:00",
+  "source": "seed",
+  "coupons": [
+    {
+      "id": "seed-dk-1",
+      "game": "도깨비의세계",
+      "code": "도깨비의다짐",
+      "reward": "상시 쿠폰 · 기한 없음",
+      "used": false,
+      "createdAt": "2026-12-26T10:00:00+09:00",
+      "source": "seed"
+    },
+    {
+      "id": "seed-dk-2",
+      "game": "도깨비의세계",
+      "code": "도깨비의약속",
+      "reward": "상시 쿠폰 · 기한 없음",
+      "used": false,
+      "createdAt": "2026-12-26T10:00:00+09:00",
+      "source": "seed"
+    },
+    {
+      "id": "seed-dk-3",
+      "game": "도깨비의세계",
+      "code": "도깨비의마음",
+      "reward": "상시 쿠폰 · 기한 없음",
+      "used": false,
+      "createdAt": "2026-12-26T10:00:00+09:00",
+      "source": "seed"
+    },
+    {
+      "id": "seed-l9-1",
+      "game": "로드나인",
+      "code": "LNONAIRNOW1",
+      "reward": "로드나잇 온에어 11화 · 기존 서버",
+      "expiresAt": "2026-12-26T23:59:00+09:00",
+      "used": false,
+      "createdAt": "2026-12-26T10:00:00+09:00",
+      "source": "seed"
+    },
+    {
+      "id": "seed-l9-2",
+      "game": "로드나인",
+      "code": "LORDTOGETHER2",
+      "reward": "로드나잇 온에어 11화 · 기존 서버",
+      "expiresAt": "2026-12-26T23:59:00+09:00",
+      "used": false,
+      "createdAt": "2026-12-26T10:00:00+09:00",
+      "source": "seed"
+    },
+    {
+      "id": "seed-l9-3",
+      "game": "로드나인",
+      "code": "MERRYXMASLORD3",
+      "reward": "로드나잇 온에어 11화 · 기존 서버",
+      "expiresAt": "2026-12-26T23:59:00+09:00",
+      "used": false,
+      "createdAt": "2026-12-26T10:00:00+09:00",
+      "source": "seed"
+    },
+    {
+      "id": "seed-l9-4",
+      "game": "로드나인",
+      "code": "LORDNEWYEAR4",
+      "reward": "로드나잇 온에어 11화 · 기존 서버",
+      "expiresAt": "2026-12-26T23:59:00+09:00",
+      "used": false,
+      "createdAt": "2026-12-26T10:00:00+09:00",
+      "source": "seed"
+    },
+    {
+      "id": "seed-l9-5",
+      "game": "로드나인",
+      "code": "THANKULORD4EVER5",
+      "reward": "로드나잇 온에어 11화 · 기존 서버",
+      "expiresAt": "2026-12-26T23:59:00+09:00",
+      "used": false,
+      "createdAt": "2026-12-26T10:00:00+09:00",
+      "source": "seed"
+    },
+    {
+      "id": "seed-l9-6",
+      "game": "로드나인",
+      "code": "LNHKONAIRNOW1",
+      "reward": "로드나잇 온에어 11화 · 하칸 서버",
+      "expiresAt": "2026-12-26T23:59:00+09:00",
+      "used": false,
+      "createdAt": "2026-12-26T10:00:00+09:00",
+      "source": "seed"
+    },
+    {
+      "id": "seed-l9-7",
+      "game": "로드나인",
+      "code": "HKLORDTOGETHER2",
+      "reward": "로드나잇 온에어 11화 · 하칸 서버",
+      "expiresAt": "2026-12-26T23:59:00+09:00",
+      "used": false,
+      "createdAt": "2026-12-26T10:00:00+09:00",
+      "source": "seed"
+    },
+    {
+      "id": "seed-l9-8",
+      "game": "로드나인",
+      "code": "MERRYXMASHKLORD3",
+      "reward": "로드나잇 온에어 11화 · 하칸 서버",
+      "expiresAt": "2026-12-26T23:59:00+09:00",
+      "used": false,
+      "createdAt": "2026-12-26T10:00:00+09:00",
+      "source": "seed"
+    },
+    {
+      "id": "seed-l9-9",
+      "game": "로드나인",
+      "code": "LORDHKNEWYEAR4",
+      "reward": "로드나잇 온에어 11화 · 하칸 서버",
+      "expiresAt": "2026-12-26T23:59:00+09:00",
+      "used": false,
+      "createdAt": "2026-12-26T10:00:00+09:00",
+      "source": "seed"
+    },
+    {
+      "id": "seed-l9-10",
+      "game": "로드나인",
+      "code": "THANKUHKLORD4EVER5",
+      "reward": "로드나잇 온에어 11화 · 하칸 서버",
+      "expiresAt": "2026-12-26T23:59:00+09:00",
+      "used": false,
+      "createdAt": "2026-12-26T10:00:00+09:00",
+      "source": "seed"
+    }
+  ]
+}

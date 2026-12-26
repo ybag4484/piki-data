@@ -1,0 +1,567 @@
+{
+  "generated_at": "2026-12-26T17:00:00+09:00",
+  "selection": {
+    "rule": "바로템 HOT 10 전원 + 초기 5종(RF온라인 넥스트 포함) + 아이템매니아 2026-12-26 당일 거래순위 상위 24위 중 중복 제외 19종 = 30종",
+    "sources": {
+      "barotem": "src/data/barotemGames.json HOT 10 (2026-12-26 수집분)",
+      "itemmania": "https://www.itemmania.com/game-info/rank 거래순위 TOP 30 (2026. 12. 26.(토) 당일, '더보기' 확장해 30위까지 확인)"
+    }
+  },
+  "games": [
+    {
+      "id": "lineage-m",
+      "name": "리니지M",
+      "barotem_id": "1",
+      "rank_source": "둘 다",
+      "barotem_hot_rank": 1,
+      "itemmania_rank": 13,
+      "platform": "plaync",
+      "official_url": "https://lineagem.plaync.com/board/notice/list",
+      "endpoint": "https://api-community.plaync.com/lineagem/board/notice/article/search/moreArticle?isVote=true&moreSize=18&moreDirection=BEFORE&previousArticleId=0",
+      "status": "live",
+      "note": "플레이nc 커뮤니티 JSON API (service=lineagem, board=notice)",
+      "config": {
+        "service": "lineagem",
+        "board": "notice",
+        "label": "리니지M 공식 공지",
+        "view_url_template": "https://lineagem.plaync.com/board/notice/view?articleId={article_id}"
+      }
+    },
+    {
+      "id": "lineage-classic",
+      "name": "리니지 클래식",
+      "barotem_id": "3931",
+      "rank_source": "둘 다",
+      "barotem_hot_rank": 2,
+      "itemmania_rank": 2,
+      "platform": "plaync",
+      "official_url": "https://lineageclassic.plaync.com/ko-kr/board/notice/list",
+      "endpoint": "https://api-community.plaync.com/linclassic/board/notice_ko/article/search/moreArticle?isVote=true&moreSize=18&moreDirection=BEFORE&previousArticleId=0",
+      "status": "live",
+      "note": "플레이nc 커뮤니티 JSON API (service=linclassic, board=notice_ko)",
+      "config": {
+        "service": "linclassic",
+        "board": "notice_ko",
+        "label": "리니지 클래식 공식 공지",
+        "view_url_template": "https://lineageclassic.plaync.com/ko-kr/board/notice/view?articleId={article_id}"
+      }
+    },
+    {
+      "id": "aion2",
+      "name": "아이온2",
+      "barotem_id": "3839",
+      "rank_source": "둘 다",
+      "barotem_hot_rank": 3,
+      "itemmania_rank": 3,
+      "platform": "plaync",
+      "official_url": "https://aion2.plaync.com/ko-kr/board/notice/list",
+      "endpoint": "https://api-community.plaync.com/aion2/board/notice_ko/article/search/moreArticle?isVote=true&moreSize=18&moreDirection=BEFORE&previousArticleId=0",
+      "status": "live",
+      "note": "플레이nc 커뮤니티 JSON API (service=aion2, board=notice_ko)",
+      "config": {
+        "service": "aion2",
+        "board": "notice_ko",
+        "label": "아이온2 공식 공지",
+        "view_url_template": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId={article_id}"
+      }
+    },
+    {
+      "id": "cpbv26",
+      "name": "컴투스프로야구V26",
+      "barotem_id": "3683",
+      "rank_source": "바로템",
+      "barotem_hot_rank": 4,
+      "itemmania_rank": null,
+      "platform": "html_board",
+      "official_url": "https://cpbv-community.com2us.com/",
+      "endpoint": "https://cpbv-community.com2us.com/ (공식 커뮤니티 홈 SSR HTML 공지 목록)",
+      "status": "live",
+      "note": "SSR HTML 파싱(제목·링크만 노출, 목록 날짜 없음)",
+      "config": {
+        "pages": [{"url": "https://cpbv-community.com2us.com/", "label": "컴투스프로야구V26 공식 커뮤니티"}],
+        "item_selector": "article#tab_1 ul.list > li",
+        "link_selector": "a[href]",
+        "link_regex": "/board/1/\\d+",
+        "title_selector": ".tit",
+        "encoding": "utf-8"
+      }
+    },
+    {
+      "id": "roadnine",
+      "name": "로드나인",
+      "barotem_id": "3484",
+      "rank_source": "바로템",
+      "barotem_hot_rank": 5,
+      "itemmania_rank": null,
+      "platform": "stove",
+      "official_url": "https://page.onstove.com/l9/global/list/128074",
+      "endpoint": "https://api.onstove.com/cwms/v3.0/article_group/BOARD/{128074,128075}/article/list?interaction_type_code=LIKE,DISLIKE,COMMENT,VIEW&content_yn=N&summary_yn=Y&sort_type_code=LATEST&headline_title_yn=Y&translation_yn=N&page=1&size=24",
+      "status": "live",
+      "note": "STOVE cwms v3 JSON API — 게시판 128074 공지 / 128075 이벤트",
+      "config": {
+        "channel_path": "l9/global",
+        "boards": [
+          {"board_seq": 128074, "label": "STOVE 공지"},
+          {"board_seq": 128075, "label": "STOVE 이벤트"}
+        ]
+      }
+    },
+    {
+      "id": "sol-enchant",
+      "name": "SOL:enchant (솔인챈트)",
+      "barotem_id": "3967",
+      "rank_source": "바로템",
+      "barotem_hot_rank": 6,
+      "itemmania_rank": null,
+      "platform": "netmarble_forum",
+      "official_url": "https://forum.netmarble.com/sol",
+      "endpoint": "https://forum.netmarble.com/api/game/sol/official/forum/sol/article/list?rows=15&start=0&viewType=pv&menuSeq={2,3,8}&sort=NEW",
+      "status": "live",
+      "note": "넷마블 공식 포럼 JSON API — 메뉴 2 공지사항 / 3 업데이트 안내 / 8 진행중인 이벤트",
+      "config": {
+        "game_code": "sol",
+        "forum_id": "sol",
+        "site_path": "sol",
+        "menus": [
+          {"menu_seq": 2, "label": "넷마블 공식 포럼 공지사항"},
+          {"menu_seq": 3, "label": "넷마블 공식 포럼 업데이트 안내"},
+          {"menu_seq": 8, "label": "넷마블 공식 포럼 진행중인 이벤트"}
+        ]
+      }
+    },
+    {
+      "id": "darkedenr",
+      "name": "다크에덴R",
+      "barotem_id": "4197",
+      "rank_source": "바로템",
+      "barotem_hot_rank": 7,
+      "itemmania_rank": null,
+      "platform": "naver_lounge_only",
+      "official_url": "https://www.darkedenr.co.kr/",
+      "endpoint": null,
+      "status": "blocked",
+      "note": "공식 사이트는 Next.js 랜딩 페이지이며 공지 게시판은 네이버 라운지(game.naver.com/lounge/DARKEDEN_R/board)로만 운영 — 공식 사이트 내 공개 공지 API 없음",
+      "config": {}
+    },
+    {
+      "id": "dokkaebi",
+      "name": "도깨비의세계",
+      "barotem_id": "4112",
+      "rank_source": "둘 다",
+      "barotem_hot_rank": 8,
+      "itemmania_rank": 7,
+      "platform": "kakaogames",
+      "official_url": "https://bbs.kakaogames.com/ko/1329429/notice/list",
+      "endpoint": "https://web-api.kakaogame.com/supportreal/v2/notice?appId=1329429&country=en&lang=ko&market=googlePlay&type=notice&cnt=10 (+ /supportreal/v2/event?appId=1329429&country=KR&lang=ko&market=googlePlay&cnt=10)",
+      "status": "live",
+      "note": "카카오게임즈 공식 게시판 JSON API — 공지 + 이벤트",
+      "config": {
+        "app_id": "1329429",
+        "locale": "ko",
+        "lang": "ko",
+        "notice_country": "en",
+        "event_country": "KR",
+        "include_notice": true,
+        "include_event": true
+      }
+    },
+    {
+      "id": "zeus",
+      "name": "제우스:오만의 신",
+      "barotem_id": "4075",
+      "rank_source": "둘 다",
+      "barotem_hot_rank": 9,
+      "itemmania_rank": 15,
+      "platform": "com2us_zeus",
+      "official_url": "https://zeus.com2us.com/news/notice",
+      "endpoint": "https://zeus.com2us.com/api/posts?boardId={1,14}&page=1&pageSize=12&limit=12&sortBy=latest",
+      "status": "live",
+      "note": "zeus.com2us.com Next.js 사이트가 호출하는 JSON API — boardId 1 공지사항 / 14 업데이트",
+      "config": {
+        "site_base": "https://zeus.com2us.com",
+        "boards": [
+          {"board_id": 1, "label": "제우스 공식 공지사항"},
+          {"board_id": 14, "label": "제우스 공식 업데이트"}
+        ]
+      }
+    },
+    {
+      "id": "cheonsangbim2",
+      "name": "천상비M2",
+      "barotem_id": "4194",
+      "rank_source": "바로템",
+      "barotem_hot_rank": 10,
+      "itemmania_rank": null,
+      "platform": "naver_lounge_only",
+      "official_url": "https://cheonsangbim2.sesisoft.com/",
+      "endpoint": null,
+      "status": "blocked",
+      "note": "공식 홈페이지는 정적 소개 페이지이고 공지는 네이버 라운지(game.naver.com/lounge/cheonsangbim2) 중심 — 공개 JSON/HTML 목록 API 미확인",
+      "config": {}
+    },
+    {
+      "id": "rf-next",
+      "name": "RF온라인 넥스트",
+      "barotem_id": "3614",
+      "rank_source": "초기 5종(사용자 선택)",
+      "barotem_hot_rank": null,
+      "itemmania_rank": null,
+      "platform": "netmarble_forum",
+      "official_url": "https://forum.netmarble.com/rfonlinenext",
+      "endpoint": "https://forum.netmarble.com/api/game/rfnext/official/forum/rfonlinenext/article/list?rows=15&start=0&viewType=pv&menuSeq={3,25,15}&sort=NEW",
+      "status": "live",
+      "note": "넷마블 공식 포럼 JSON API — 메뉴 3 공지사항 / 25 업데이트 / 15 진행 중 이벤트",
+      "config": {
+        "game_code": "rfnext",
+        "forum_id": "rfonlinenext",
+        "site_path": "rfonlinenext",
+        "menus": [
+          {"menu_seq": 3, "label": "넷마블 공식 포럼 공지사항"},
+          {"menu_seq": 25, "label": "넷마블 공식 포럼 업데이트"},
+          {"menu_seq": 15, "label": "넷마블 공식 포럼 진행 중 이벤트"}
+        ]
+      }
+    },
+    {
+      "id": "maple-story",
+      "name": "메이플스토리",
+      "barotem_id": "2867",
+      "rank_source": "아이템매니아",
+      "barotem_hot_rank": null,
+      "itemmania_rank": 1,
+      "platform": "html_board",
+      "official_url": "https://maplestory.nexon.com/News/Notice",
+      "endpoint": "https://maplestory.nexon.com/News/Notice (공식 SSR HTML 목록)",
+      "status": "live",
+      "note": "SSR HTML 파싱 (제목·링크·등록일)",
+      "config": {
+        "pages": [{"url": "https://maplestory.nexon.com/News/Notice", "label": "메이플스토리 공지사항"}],
+        "item_selector": "div.news_board > ul > li",
+        "link_selector": "a[href]",
+        "link_regex": "/News/Notice/All/\\d+",
+        "title_selector": "span",
+        "date_selector": ".heart_date",
+        "date_regex": "20\\d{2}\\.\\d{2}\\.\\d{2}",
+        "encoding": "utf-8"
+      }
+    },
+    {
+      "id": "poe2",
+      "name": "패스 오브 엑자일 2 (POE2)",
+      "barotem_id": "3580",
+      "rank_source": "아이템매니아",
+      "barotem_hot_rank": null,
+      "itemmania_rank": 4,
+      "platform": "kakao_news_api",
+      "official_url": "https://poe2.kakaogames.com/kr/news",
+      "endpoint": "https://poe2.kakaogames.com/internal-api/news?sort=new&limit=24&offset=0&include[]=relatedLanguages",
+      "status": "live",
+      "note": "poe2.kakaogames.com 사이트가 실제로 호출하는 뉴스 JSON API (한국어 제목·작성시각)",
+      "config": {
+        "news_url": "https://poe2.kakaogames.com/internal-api/news",
+        "site_base": "https://poe2.kakaogames.com",
+        "view_path": "/kr/news/{id}",
+        "label": "패스 오브 엑자일 2 공식 새소식",
+        "limit": 24
+      }
+    },
+    {
+      "id": "lost-ark",
+      "name": "로스트아크",
+      "barotem_id": "2973",
+      "rank_source": "아이템매니아",
+      "barotem_hot_rank": null,
+      "itemmania_rank": 5,
+      "platform": "html_board",
+      "official_url": "https://lostark.game.onstove.com/News/Notice/List",
+      "endpoint": "https://lostark.game.onstove.com/News/Notice/List (공식 SSR HTML 목록)",
+      "status": "live",
+      "note": "SSR HTML 파싱 (제목·링크·등록일). STOVE 커뮤니티 게시판이 아닌 로스트아크 공식 홈페이지 공지",
+      "config": {
+        "pages": [{"url": "https://lostark.game.onstove.com/News/Notice/List", "label": "로스트아크 공식 공지"}],
+        "link_selector": "a[href]",
+        "link_regex": "/News/Notice/(?:Views|NoticeViews)/\\d+",
+        "title_selector": ".list__title",
+        "date_selector": ".list__date",
+        "date_regex": "20\\d{2}\\.\\d{2}\\.\\d{2}",
+        "encoding": "utf-8"
+      }
+    },
+    {
+      "id": "mapleland",
+      "name": "메이플랜드",
+      "barotem_id": "4038",
+      "rank_source": "아이템매니아",
+      "barotem_hot_rank": null,
+      "itemmania_rank": 6,
+      "platform": "mapleland_rsc",
+      "official_url": "https://maple.land/board/notices",
+      "endpoint": "https://maple.land/board/notices (Next.js RSC 내장 posts JSON)",
+      "status": "live",
+      "note": "공식 홈페이지 HTML 안의 Next.js RSC 페이로드에서 공지 목록 파싱",
+      "config": {
+        "url": "https://maple.land/board/notices"
+      }
+    },
+    {
+      "id": "baram-classic",
+      "name": "옛날바람",
+      "barotem_id": "3590",
+      "rank_source": "아이템매니아",
+      "barotem_hot_rank": null,
+      "itemmania_rank": 8,
+      "platform": null,
+      "official_url": null,
+      "endpoint": null,
+      "status": "pending",
+      "note": "메이플스토리 월드(MSW) 내 월드로 보이며 공식 홈페이지/공지 게시판 경로 미확인",
+      "config": {}
+    },
+    {
+      "id": "dungeon-fighter",
+      "name": "던전앤파이터",
+      "barotem_id": "3121",
+      "rank_source": "아이템매니아",
+      "barotem_hot_rank": null,
+      "itemmania_rank": 9,
+      "platform": "html_board",
+      "official_url": "https://df.nexon.com/community/news/notice/list",
+      "endpoint": "https://df.nexon.com/community/news/notice/list (공식 SSR HTML 목록)",
+      "status": "live",
+      "note": "SSR HTML 파싱 (제목·링크·등록일)",
+      "config": {
+        "pages": [{"url": "https://df.nexon.com/community/news/notice/list", "label": "던전앤파이터 공지사항"}],
+        "item_selector": "ul",
+        "link_selector": "a[href]",
+        "link_regex": "/community/news/notice/\\d+",
+        "title_selector": "li.title a",
+        "date_selector": "li.date",
+        "date_regex": "20\\d{2}\\.\\d{2}\\.\\d{2}",
+        "encoding": "utf-8"
+      }
+    },
+    {
+      "id": "wow-forever",
+      "name": "월드 오브 워크래프트: 포에버 (와우 포에버)",
+      "barotem_id": "4110",
+      "rank_source": "아이템매니아",
+      "barotem_hot_rank": null,
+      "itemmania_rank": 10,
+      "platform": "html_board",
+      "official_url": "https://worldofwarcraft.blizzard.com/ko-kr/news",
+      "endpoint": "https://worldofwarcraft.blizzard.com/ko-kr/news (공식 SSR HTML 새소식 목록)",
+      "status": "live",
+      "note": "SSR HTML 파싱 (블리자드 와우 한국 새소식 타일)",
+      "config": {
+        "pages": [{"url": "https://worldofwarcraft.blizzard.com/ko-kr/news", "label": "월드 오브 워크래프트 공식 새소식"}],
+        "item_selector": "div.ArticleTile",
+        "link_selector": "a[href]",
+        "link_regex": "/news/\\d+",
+        "title_selector": ".ArticleTile-title",
+        "encoding": "utf-8"
+      }
+    },
+    {
+      "id": "geosang",
+      "name": "거상",
+      "barotem_id": "2987",
+      "rank_source": "아이템매니아",
+      "barotem_hot_rank": null,
+      "itemmania_rank": 11,
+      "platform": null,
+      "official_url": "https://www.gersang.com/",
+      "endpoint": null,
+      "status": "pending",
+      "note": "공식 도메인은 HTTP 200이지만 114바이트 리다이렉트 스크립트만 반환 — 공지 목록 경로/API 미확인",
+      "config": {}
+    },
+    {
+      "id": "illancia-mobile",
+      "name": "일랜시아 모바일",
+      "barotem_id": "4193",
+      "rank_source": "아이템매니아",
+      "barotem_hot_rank": null,
+      "itemmania_rank": 12,
+      "platform": null,
+      "official_url": "https://hub.el.gameduo.net/ko",
+      "endpoint": null,
+      "status": "pending",
+      "note": "게임듀오 게임 허브/사전예약 페이지만 확인 — 공개 공지 목록 API 미확인",
+      "config": {}
+    },
+    {
+      "id": "diablo2-resurrected",
+      "name": "디아블로2 레저렉션",
+      "barotem_id": "3071",
+      "rank_source": "아이템매니아",
+      "barotem_hot_rank": null,
+      "itemmania_rank": 14,
+      "platform": "html_board",
+      "official_url": "https://news.blizzard.com/ko-kr/feed/diablo-2-resurrected",
+      "endpoint": "https://news.blizzard.com/ko-kr/feed/diablo-2-resurrected (공식 SSR HTML 피드 목록)",
+      "status": "live",
+      "note": "SSR HTML 파싱 (블리자드 디아블로 II: 레저렉션 뉴스 피드)",
+      "config": {
+        "pages": [{"url": "https://news.blizzard.com/ko-kr/feed/diablo-2-resurrected", "label": "디아블로 II: 레저렉션 공식 새소식"}],
+        "link_selector": "a[href]",
+        "link_regex": "/ko-kr/article/\\d+",
+        "title_selector": "h1",
+        "date_regex": "20\\d{2}\\.\\s?\\d{1,2}\\.\\s?\\d{1,2}",
+        "encoding": "utf-8"
+      }
+    },
+    {
+      "id": "mabinogi",
+      "name": "마비노기",
+      "barotem_id": "3254",
+      "rank_source": "아이템매니아",
+      "barotem_hot_rank": null,
+      "itemmania_rank": 16,
+      "platform": "html_board",
+      "official_url": "https://mabinogi.nexon.com/page/news/notice_list.asp",
+      "endpoint": "https://mabinogi.nexon.com/page/news/notice_list.asp (공식 SSR HTML 목록)",
+      "status": "live",
+      "note": "SSR HTML 파싱 (EUC-KR 인코딩, 제목·링크·등록일)",
+      "config": {
+        "pages": [{"url": "https://mabinogi.nexon.com/page/news/notice_list.asp", "label": "마비노기 공지사항"}],
+        "link_selector": "a[href]",
+        "link_regex": "notice_view\\.asp\\?id=\\d+",
+        "date_regex": "\\d{2,4}\\.\\d{1,2}\\.\\d{1,2}",
+        "encoding": "euc-kr"
+      }
+    },
+    {
+      "id": "qplay-plus",
+      "name": "큐플레이 플러스",
+      "barotem_id": "4189",
+      "rank_source": "아이템매니아",
+      "barotem_hot_rank": null,
+      "itemmania_rank": 17,
+      "platform": null,
+      "official_url": null,
+      "endpoint": null,
+      "status": "pending",
+      "note": "공식 홈페이지/공지 게시판 경로 미확인",
+      "config": {}
+    },
+    {
+      "id": "odin",
+      "name": "오딘: 발할라 라이징",
+      "barotem_id": "2958",
+      "rank_source": "아이템매니아",
+      "barotem_hot_rank": null,
+      "itemmania_rank": 18,
+      "platform": "kakaogames",
+      "official_url": "https://bbs.kakaogames.com/en/1139316/notice/list",
+      "endpoint": "https://web-api.kakaogame.com/supportreal/v2/notice?appId=1139316&country=KR&lang=en&market=googlePlay&type=notice&cnt=10",
+      "status": "partial",
+      "note": "카카오게임즈 글로벌 게시판(영문 공지) JSON만 확인 — 한국 서비스 공지는 별도(네이버 라운지/공식 사이트)",
+      "config": {
+        "app_id": "1139316",
+        "locale": "en",
+        "lang": "en",
+        "notice_country": "KR",
+        "include_notice": true,
+        "include_event": false
+      }
+    },
+    {
+      "id": "talesweaver",
+      "name": "테일즈위버",
+      "barotem_id": "3250",
+      "rank_source": "아이템매니아",
+      "barotem_hot_rank": null,
+      "itemmania_rank": 19,
+      "platform": null,
+      "official_url": "https://tales.nexon.com/News/Notice/",
+      "endpoint": null,
+      "status": "blocked",
+      "note": "tales.nexon.com/News/Notice/ 이 스크립트 요청에 HTTP 403 반환 (넥슨 WAF 추정) — 공개 JSON 목록 미확인",
+      "config": {}
+    },
+    {
+      "id": "ragnarok-online",
+      "name": "라그나로크 온라인",
+      "barotem_id": "3747",
+      "rank_source": "아이템매니아",
+      "barotem_hot_rank": null,
+      "itemmania_rank": 20,
+      "platform": null,
+      "official_url": "https://ro.gnjoy.com/news/notice/list.asp?BBSMode=10001",
+      "endpoint": null,
+      "status": "blocked",
+      "note": "공식 공지 목록(ro.gnjoy.com)이 스크립트 요청에 HTTP 403 반환 (그라비티 WAF 추정) — 공개 JSON 목록 미확인",
+      "config": {}
+    },
+    {
+      "id": "sudden-attack",
+      "name": "서든어택",
+      "barotem_id": "3189",
+      "rank_source": "아이템매니아",
+      "barotem_hot_rank": null,
+      "itemmania_rank": 21,
+      "platform": "html_board",
+      "official_url": "https://notice.nexon.com/Notice/NoticeList?maskgamecode=94227",
+      "endpoint": "https://notice.nexon.com/Notice/NoticeList?maskgamecode=94227&pageno=1 (넥슨 공지 SSR HTML 목록)",
+      "status": "live",
+      "note": "넥슨 공지센터 SSR HTML 파싱 (행 onclick goView(sn) → NoticeView?sn=)",
+      "config": {
+        "pages": [{"url": "https://notice.nexon.com/Notice/NoticeList?maskgamecode=94227&pageno=1", "label": "서든어택 공지사항"}],
+        "item_selector": "tr[onclick]",
+        "onclick_regex": "goView\\((\\d+)",
+        "url_template": "https://notice.nexon.com/Notice/NoticeView?sn={1}",
+        "title_selector": "td.tit",
+        "date_selector": "td.date",
+        "date_regex": "20\\d{2}-\\d{2}-\\d{2}",
+        "encoding": "utf-8"
+      }
+    },
+    {
+      "id": "lineage",
+      "name": "리니지 (리마스터)",
+      "barotem_id": "2413",
+      "rank_source": "아이템매니아",
+      "barotem_hot_rank": null,
+      "itemmania_rank": 22,
+      "platform": "plaync",
+      "official_url": "https://lineage.plaync.com/board/notice/list",
+      "endpoint": "https://api-community.plaync.com/lineage1/board/notice/article/search/moreArticle?isVote=true&moreSize=18&moreDirection=BEFORE&previousArticleId=0",
+      "status": "live",
+      "note": "플레이nc 커뮤니티 JSON API (service=lineage1, board=notice)",
+      "config": {
+        "service": "lineage1",
+        "board": "notice",
+        "label": "리니지 공식 공지",
+        "view_url_template": "https://lineage.plaync.com/board/notice/view?articleId={article_id}"
+      }
+    },
+    {
+      "id": "mabinogi-mobile",
+      "name": "마비노기 모바일",
+      "barotem_id": "3677",
+      "rank_source": "아이템매니아",
+      "barotem_hot_rank": null,
+      "itemmania_rank": 23,
+      "platform": null,
+      "official_url": "https://mabinogimobile.nexon.com/",
+      "endpoint": null,
+      "status": "pending",
+      "note": "공식 사이트가 클라이언트 스크립트 기반(리다이렉트 페이지만 확인) — 공개 공지 목록 API 미확인",
+      "config": {}
+    },
+    {
+      "id": "maple-classic-world",
+      "name": "메이플스토리 클래식월드(글로벌)",
+      "barotem_id": "4150",
+      "rank_source": "아이템매니아",
+      "barotem_hot_rank": null,
+      "itemmania_rank": 24,
+      "platform": null,
+      "official_url": null,
+      "endpoint": null,
+      "status": "pending",
+      "note": "메이플스토리 월드(MSW) 내 글로벌 월드 — 공식 공지 게시판 경로 미확인",
+      "config": {}
+    }
+  ]
+}

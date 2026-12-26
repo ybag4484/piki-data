@@ -1,0 +1,31 @@
+# Fly.io 배포 예시 설정 (앱 이름은 본인 것으로 바꾸세요)
+# 사용법:
+#   fly launch --no-deploy        # 이 파일을 바탕으로 앱 생성
+#   fly volumes create piki_data --size 1 --region nrt
+#   fly deploy
+app = "piki-ssalmeok-api"
+primary_region = "nrt"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  PORT = "8080"
+  PIKI_DB_PATH = "/data/piki.sqlite3"
+  SCRAPE_INTERVAL_HOURS = "1"
+
+[[mounts]]
+  source = "piki_data"
+  destination = "/data"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 1
+
+[[vm]]
+  memory = "256mb"
+  cpu_kind = "shared"
+  cpus = 1

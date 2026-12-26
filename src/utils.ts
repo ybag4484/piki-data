@@ -1,0 +1,158 @@
+import type { AlertItem, CouponItem, ScheduleItem } from './types';
+
+const CHOSUNG = [
+  'ㄱ', 'ㄲ', 'ㄴ', 'ㄷ', 'ㄸ', 'ㄹ', 'ㅁ', 'ㅂ', 'ㅃ', 'ㅅ',
+  'ㅆ', 'ㅇ', 'ㅈ', 'ㅉ', 'ㅊ', 'ㅋ', 'ㅌ', 'ㅍ', 'ㅎ',
+];
+
+/** 한글 문자열에서 초성만 뽑아냄 (예: "리니지M" → "ㄹㄴㅈM") */
+export function getChosung(text: string): string {
+  let out = '';
+  for (const ch of text) {
+    const code = ch.charCodeAt(0);
+    if (code >= 0xac00 && code <= 0xd7a3) {
+      out += CHOSUNG[Math.floor((code - 0xac00) / 588)];
+    } else {
+      out += ch;
+    }
+  }
+  return out;
+}
+
+/** 이름 검색: 일반 부분일치 + 초성 검색(예: "ㄹㄴㅈ" → 리니지) */
+export function matchesGameQuery(name: string, rawQuery: string): boolean {
+  const q = rawQuery.trim().toLowerCase();
+  if (!q) return true;
+  const lower = name.toLowerCase();
+  if (lower.includes(q)) return true;
+  // 초성만 입력한 경우
+  if (/^[ㄱ-ㅎ0-9a-z]+$/i.test(q) && /[ㄱ-ㅎ]/.test(q)) {
+    return getChosung(name).toLowerCase().includes(q);
+  }
+  return false;
+}
+
+export function slugify(name: string): string {
+  const cleaned = name
+    .toLowerCase()
+    .replace(/[^a-z0-9가-힣]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+  return cleaned || `g-${Date.now().toString(36)}`;
+}
+
+export function isNumericId(id: string | undefined | null): boolean {
+  return /^\d+$/.test(String(id ?? ''));
+}
+
+/** 바로템 계정 목록 링크 (숫자 ID만 허용) */
+export function barotemUrl(barotemId: string | undefined | null): string | null {
+  if (!isNumericId(barotemId)) return null;
+  return `https://www.barotem.com/product/lists/${encodeURIComponent(String(barotemId))}`;
+}
+
+export function isValidHttpUrl(url: string | undefined | null): url is string {
+  return typeof url === 'string' && /^https?:\/\//i.test(url);
+}
+
+export function isCouponExpired(coupon: Pick<CouponItem, 'expiresAt'>, now: number = Date.now()): boolean {
+  if (!coupon.expiresAt) return false;
+  const t = Date.parse(coupon.expiresAt);
+  if (Number.isNaN(t)) return false;
+  return t < now;
+}
+
+/** 미사용(유효) → 마감 → 사용 완료 순, 같은 그룹은 최신순 */
+export function sortCoupons(coupons: CouponItem[], now: number = Date.now()): CouponItem[] {
+  const rank = (c: CouponItem) => (c.used ? 2 : isCouponExpired(c, now) ? 1 : 0);
+  return [...coupons].sort((a, b) => {
+    const r = rank(a) - rank(b);
+    if (r !== 0) return r;
+    return (b.createdAt || '').localeCompare(a.createdAt || '');
+  });
+}
+
+function alertSortKey(a: AlertItem): string {
+  return a.timestamp || a.time || '';
+}
+
+/** 최신 소식이 위로 */
+export function sortAlerts(alerts: AlertItem[]): AlertItem[] {
+  return [...alerts].sort((a, b) => alertSortKey(b).localeCompare(alertSortKey(a)));
+}
+
+/** 다가오는 일정이 위로, 이미 지난 일정은 뒤로 */
+export function sortSchedules(schedules: ScheduleItem[], now: number = Date.now()): ScheduleItem[] {
+  const isPast = (s: ScheduleItem) => (s.at ? Date.parse(s.at) < now : false);
+  return [...schedules].sort((a, b) => {
+    const p = Number(isPast(a)) - Number(isPast(b));
+    if (p !== 0) return p;
+    return (a.at || '').localeCompare(b.at || '');
+  });
+}
+
+export function dedupeById<T extends { id: string }>(items: T[]): T[] {
+  const map = new Map<string, T>();
+  for (const item of items) map.set(item.id, item);
+  return [...map.values()];
+}
+
+/**
+ * 원격 쿠폰과 내 쿠폰 병합
+ * - 같은 코드(대소문자 무시)면 내 "사용 완료" 상태를 유지하고 보상/마감일만 최신으로 갱신
+ * - 내가 직접 추가한 쿠폰은 그대로 유지
+ */
+export function mergeCoupons(local: CouponItem[], remote: CouponItem[]): CouponItem[] {
+  const byCode = new Map<string, CouponItem>();
+  for (const c of local) byCode.set(c.code.trim().toUpperCase(), c);
+  for (const r of remote) {
+    const key = r.code.trim().toUpperCase();
+    const existing = byCode.get(key);
+    if (existing) {
+      byCode.set(key, {
+        ...existing,
+        code: key,
+        game: r.game || existing.game,
+        reward: r.reward || existing.reward,
+        expiresAt: r.expiresAt ?? existing.expiresAt,
+        source: existing.source === 'manual' ? 'manual' : r.source ?? existing.source,
+      });
+    } else {
+      byCode.set(key, r);
+    }
+  }
+  return [...byCode.values()];
+}
+
+export function formatShortDateTime(iso: string | null | undefined): string {
+  if (!iso) return '';
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return '';
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return `${d.getMonth() + 1}/${d.getDate()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+
+/** "방금 전" / "12분 전" / "3시간 전" / "12/26 15:30" */
+export function formatSyncAgo(iso: string | null | undefined, now: number = Date.now()): string {
+  if (!iso) return '아직 동기화 전';
+  const t = Date.parse(iso);
+  if (Number.isNaN(t)) return '아직 동기화 전';
+  const diff = Math.max(0, now - t);
+  const min = Math.floor(diff / 60000);
+  if (min < 1) return '방금 전';
+  if (min < 60) return `${min}분 전`;
+  const hr = Math.floor(min / 60);
+  if (hr < 24) return `${hr}시간 전`;
+  return formatShortDateTime(iso);
+}
+
+export function kindLabel(kind: string): string {
+  if (kind === 'maint') return '점검';
+  if (kind === 'live') return '라이브';
+  if (kind === 'coupon') return '쿠폰';
+  return '소식';
+}
+
+export function todayYmd(now: Date = new Date()): string {
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+}

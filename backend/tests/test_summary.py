@@ -197,7 +197,7 @@ class GeminiParseTests(unittest.TestCase):
         ):
             g = scraper.make_gemini_summarizer()
             self.assertIsNotNone(g)
-            self.assertEqual(g.model, "gemini-2.5-flash")
+            self.assertEqual(g.model, "gemini-3.6-flash")
             self.assertEqual(g.max_calls, 5)
         with mock.patch.dict("os.environ", {"GEMINI_API_KEY": "k", "GEMINI_MODEL": "gemini-2.0-flash"}, clear=False):
             self.assertEqual(scraper.make_gemini_summarizer().model, "gemini-2.0-flash")

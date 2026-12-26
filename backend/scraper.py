@@ -51,7 +51,7 @@ MAX_STATIC_COUPONS = 200
 # ---------------------------------------------------------------------------
 MAX_SUMMARY_ITEMS = 4
 MAX_SUMMARY_LEN = 150
-DEFAULT_GEMINI_MODEL = "gemini-2.5-flash"
+DEFAULT_GEMINI_MODEL = "gemini-3.6-flash"
 GEMINI_ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 GEMINI_MODELS_URL = "https://generativelanguage.googleapis.com/v1beta/models"
 
@@ -292,10 +292,13 @@ class GeminiSummarizer:
         self.calls = 0
         self._post = post_json or _http_post_json
         self._discovery_done = False
+        self._fallback_models: list[str] = []
 
-    def _discover_flash_model(self) -> str | None:
-        if self._discovery_done or self._post is not _http_post_json:
-            return None
+    def _discover_flash_models(self) -> list[str]:
+        if self._discovery_done:
+            return self._fallback_models
+        if self._post is not _http_post_json:
+            return []
         self._discovery_done = True
         try:
             req = urllib.request.Request(
@@ -325,8 +328,7 @@ class GeminiSummarizer:
                 ):
                     candidates.append(name)
             if not candidates:
-                return None
-            # 일반 텍스트 Flash 최신판 우선 (preview/exp/lite/latest 는 후순위)
+                return []
             def _rank(n: str) -> tuple[int, str]:
                 nl = n.lower()
                 if "flash-latest" in nl:
@@ -337,13 +339,18 @@ class GeminiSummarizer:
             tier0 = sorted([c for c in candidates if _rank(c)[0] == 0], reverse=True)
             tier1 = sorted([c for c in candidates if _rank(c)[0] == 1], reverse=True)
             tier2 = sorted([c for c in candidates if _rank(c)[0] == 2], reverse=True)
-            ordered = tier0 + tier1 + tier2
-            best = ordered[0]
-            log.info("Gemini 모델 자동 선택 후보=%s -> %s", ordered[:5], best)
-            return best
+            self._fallback_models = tier0 + tier1 + tier2
+            log.info("Gemini 모델 후보 목록: %s", self._fallback_models[:6])
+            return self._fallback_models
         except Exception as exc:
             log.warning("Gemini 모델 목록 조회 실패: %s", exc)
-            return None
+            return []
+
+    def _pick_next_model(self, tried: set[str]) -> str | None:
+        for m in self._discover_flash_models():
+            if m not in tried:
+                return m
+        return None
 
     def enabled(self) -> bool:
         return bool(self.api_key) and self.calls < self.max_calls
@@ -361,7 +368,9 @@ class GeminiSummarizer:
             },
         }
         headers = {"x-goog-api-key": self.api_key}
-        for attempt in range(2):
+        tried: set[str] = set()
+        for _ in range(3):
+            tried.add(self.model)
             try:
                 url = GEMINI_ENDPOINT.format(model=self.model)
                 res = self._post(url, payload, headers, self.timeout)
@@ -372,10 +381,12 @@ class GeminiSummarizer:
                     str(part.get("text") or "") for part in parts if isinstance(part, dict)
                 )
                 return extract_json_array(text)
-            except Exception as exc:  # 할당량 초과 · 네트워크 · HTTP 4xx/5xx → 규칙 정제 폴백
-                if attempt == 0 and ("404" in str(exc) or "429" in str(exc)):
-                    alt = self._discover_flash_model()
-                    if alt and alt != self.model:
+            except Exception as exc:  # 할당량 초과 · 혼잡 · 네트워크 · HTTP 4xx/5xx → 다음 모델 또는 규칙 폴백
+                msg = str(exc)
+                if any(tok in msg for tok in ("404", "429", "503", "timed out")):
+                    alt = self._pick_next_model(tried)
+                    if alt:
+                        log.info("Gemini 모델 전환: %s -> %s (%s)", self.model, alt, msg[:60])
                         self.model = alt
                         continue
                 log.warning("Gemini 요약 실패 (model=%s, 규칙 정제로 폴백): %s", self.model, exc)

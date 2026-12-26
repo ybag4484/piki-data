@@ -52,6 +52,7 @@ MAX_SUMMARY_ITEMS = 4
 MAX_SUMMARY_LEN = 150
 DEFAULT_GEMINI_MODEL = "gemini-2.5-flash"
 GEMINI_ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+GEMINI_MODELS_URL = "https://generativelanguage.googleapis.com/v1beta/models"
 
 # 인사말 · 상투구 · 빈 요약으로 볼 문구
 SUMMARY_BOILERPLATE_RE = re.compile(
@@ -289,6 +290,50 @@ class GeminiSummarizer:
         self.max_calls = max(0, int(max_calls))
         self.calls = 0
         self._post = post_json or _http_post_json
+        self._discovery_done = False
+
+    def _discover_flash_model(self) -> str | None:
+        if self._discovery_done or self._post is not _http_post_json:
+            return None
+        self._discovery_done = True
+        try:
+            req = urllib.request.Request(
+                GEMINI_MODELS_URL,
+                headers={"x-goog-api-key": self.api_key},
+                method="GET",
+            )
+            with urllib.request.urlopen(req, timeout=self.timeout) as resp:
+                data = json.loads(resp.read().decode("utf-8", "replace"))
+            models = data.get("models") or []
+            candidates: list[str] = []
+            for m in models:
+                if not isinstance(m, dict):
+                    continue
+                methods = m.get("supportedGenerationMethods") or []
+                if "generateContent" not in methods:
+                    continue
+                name = str(m.get("name") or "").removeprefix("models/").strip()
+                if not name:
+                    continue
+                if "flash" in name.lower() and "tts" not in name.lower() and "image" not in name.lower() and "audio" not in name.lower() and "embedding" not in name.lower():
+                    candidates.append(name)
+            if not candidates:
+                return None
+            # 최신 flash 안정판 우선 (예: gemini-2.5-flash, gemini-2.0-flash, gemini-flash-latest)
+            def _rank(n: str) -> tuple[int, str]:
+                nl = n.lower()
+                if "preview" in nl or "exp" in nl or "lite" in nl:
+                    return (1, n)
+                if "flash-latest" in nl:
+                    return (2, n)
+                return (0, n)
+            candidates.sort(key=_rank)
+            best = candidates[-1] if _rank(candidates[0])[0] > 0 else sorted([c for c in candidates if _rank(c)[0] == 0], reverse=True)[0]
+            log.info("Gemini 모델 자동 선택: %s -> %s", self.model, best)
+            return best
+        except Exception as exc:
+            log.warning("Gemini 모델 목록 조회 실패: %s", exc)
+            return None
 
     def enabled(self) -> bool:
         return bool(self.api_key) and self.calls < self.max_calls
@@ -297,27 +342,35 @@ class GeminiSummarizer:
         if not self.enabled():
             return None
         self.calls += 1
-        try:
-            url = GEMINI_ENDPOINT.format(model=self.model)
-            payload = {
-                "contents": [{"role": "user", "parts": [{"text": build_gemini_prompt(alert, source_text)}]}],
-                "generationConfig": {
-                    "temperature": 0.2,
-                    "maxOutputTokens": 512,
-                    "responseMimeType": "application/json",
-                },
-            }
-            res = self._post(url, payload, {"x-goog-api-key": self.api_key}, self.timeout)
-            candidates = (res or {}).get("candidates") or []
-            content = (candidates[0].get("content") if candidates and isinstance(candidates[0], dict) else None) or {}
-            parts = content.get("parts") or []
-            text = "\n".join(
-                str(part.get("text") or "") for part in parts if isinstance(part, dict)
-            )
-            return extract_json_array(text)
-        except Exception as exc:  # 할당량 초과 · 네트워크 · HTTP 4xx/5xx → 규칙 정제 폴백
-            log.warning("Gemini 요약 실패 (규칙 정제로 폴백): %s", exc)
-            return None
+        payload = {
+            "contents": [{"role": "user", "parts": [{"text": build_gemini_prompt(alert, source_text)}]}],
+            "generationConfig": {
+                "temperature": 0.2,
+                "maxOutputTokens": 512,
+                "responseMimeType": "application/json",
+            },
+        }
+        headers = {"x-goog-api-key": self.api_key}
+        for attempt in range(2):
+            try:
+                url = GEMINI_ENDPOINT.format(model=self.model)
+                res = self._post(url, payload, headers, self.timeout)
+                candidates = (res or {}).get("candidates") or []
+                content = (candidates[0].get("content") if candidates and isinstance(candidates[0], dict) else None) or {}
+                parts = content.get("parts") or []
+                text = "\n".join(
+                    str(part.get("text") or "") for part in parts if isinstance(part, dict)
+                )
+                return extract_json_array(text)
+            except Exception as exc:  # 할당량 초과 · 네트워크 · HTTP 4xx/5xx → 규칙 정제 폴백
+                if attempt == 0 and "404" in str(exc):
+                    alt = self._discover_flash_model()
+                    if alt and alt != self.model:
+                        self.model = alt
+                        continue
+                log.warning("Gemini 요약 실패 (model=%s, 규칙 정제로 폴백): %s", self.model, exc)
+                return None
+        return None
 
 
 def make_gemini_summarizer() -> GeminiSummarizer | None:

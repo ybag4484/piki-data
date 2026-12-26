@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-27T06:25:22+09:00",
-  "lastCheckedAt": "2026-12-27T06:25:22+09:00",
+  "generatedAt": "2026-12-27T06:58:44+09:00",
+  "lastCheckedAt": "2026-12-27T06:58:44+09:00",
   "source": "scraper",
   "alerts": [
     {
@@ -68,6 +68,51 @@
       "summary": []
     },
     {
+      "id": "lost-ark-1e90535516e7",
+      "game": "로스트아크",
+      "kind": "maint",
+      "status": "완료",
+      "tone": "green",
+      "title": "12월 26일(토) 긴급 점검 완료 안내",
+      "detail": "로스트아크 공식 공지에서 감지된 새 글",
+      "time": "12/26 00:00",
+      "source": "remote",
+      "barotemId": "2973",
+      "timestamp": "2026-12-26T00:00:00+09:00",
+      "url": "https://lostark.game.onstove.com/News/Notice/Views/13639?page=1&searchtype=0&searchtext=&noticetype=all",
+      "summary": []
+    },
+    {
+      "id": "lost-ark-c1dd2b35bea0",
+      "game": "로스트아크",
+      "kind": "maint",
+      "status": "임시 점검",
+      "tone": "amber",
+      "title": "12월 26일(토) 로스트아크 긴급 점검 안내",
+      "detail": "로스트아크 공식 공지에서 감지된 새 글",
+      "time": "12/26 00:00",
+      "source": "remote",
+      "barotemId": "2973",
+      "timestamp": "2026-12-26T00:00:00+09:00",
+      "url": "https://lostark.game.onstove.com/News/Notice/Views/13638?page=1&searchtype=0&searchtext=&noticetype=all",
+      "summary": []
+    },
+    {
+      "id": "lost-ark-6ed40c8f52d4",
+      "game": "로스트아크",
+      "kind": "maint",
+      "status": "완료",
+      "tone": "green",
+      "title": "12월 26일(토) 로스트아크 임시 점검 완료 안내",
+      "detail": "로스트아크 공식 공지에서 감지된 새 글",
+      "time": "12/26 00:00",
+      "source": "remote",
+      "barotemId": "2973",
+      "timestamp": "2026-12-26T00:00:00+09:00",
+      "url": "https://lostark.game.onstove.com/News/Notice/Views/13636?page=1&searchtype=0&searchtext=&noticetype=all",
+      "summary": []
+    },
+    {
       "id": "rf-next-282792d7ee91",
       "game": "RF온라인 넥스트",
       "kind": "coupon",
@@ -125,51 +170,6 @@
       "barotemId": "3931",
       "timestamp": "2026-12-25T08:20:00+09:00",
       "url": "https://lineageclassic.plaync.com/ko-kr/board/notice/view?articleId=6b2db2005afb139813518473",
-      "summary": []
-    },
-    {
-      "id": "lost-ark-1e90535516e7",
-      "game": "로스트아크",
-      "kind": "maint",
-      "status": "완료",
-      "tone": "green",
-      "title": "12월 26일(토) 긴급 점검 완료 안내",
-      "detail": "로스트아크 공식 공지에서 감지된 새 글",
-      "time": "12/25 00:00",
-      "source": "remote",
-      "barotemId": "2973",
-      "timestamp": "2026-12-25T00:00:00+09:00",
-      "url": "https://lostark.game.onstove.com/News/Notice/Views/13639?page=1&searchtype=0&searchtext=&noticetype=all",
-      "summary": []
-    },
-    {
-      "id": "lost-ark-c1dd2b35bea0",
-      "game": "로스트아크",
-      "kind": "maint",
-      "status": "임시 점검",
-      "tone": "amber",
-      "title": "12월 26일(토) 로스트아크 긴급 점검 안내",
-      "detail": "로스트아크 공식 공지에서 감지된 새 글",
-      "time": "12/25 00:00",
-      "source": "remote",
-      "barotemId": "2973",
-      "timestamp": "2026-12-25T00:00:00+09:00",
-      "url": "https://lostark.game.onstove.com/News/Notice/Views/13638?page=1&searchtype=0&searchtext=&noticetype=all",
-      "summary": []
-    },
-    {
-      "id": "lost-ark-6ed40c8f52d4",
-      "game": "로스트아크",
-      "kind": "maint",
-      "status": "완료",
-      "tone": "green",
-      "title": "12월 26일(토) 로스트아크 임시 점검 완료 안내",
-      "detail": "로스트아크 공식 공지에서 감지된 새 글",
-      "time": "12/25 00:00",
-      "source": "remote",
-      "barotemId": "2973",
-      "timestamp": "2026-12-25T00:00:00+09:00",
-      "url": "https://lostark.game.onstove.com/News/Notice/Views/13636?page=1&searchtype=0&searchtext=&noticetype=all",
       "summary": []
     },
     {

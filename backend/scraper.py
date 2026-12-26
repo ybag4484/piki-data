@@ -316,21 +316,30 @@ class GeminiSummarizer:
                 name = str(m.get("name") or "").removeprefix("models/").strip()
                 if not name:
                     continue
-                if "flash" in name.lower() and "tts" not in name.lower() and "image" not in name.lower() and "audio" not in name.lower() and "embedding" not in name.lower():
+                if (
+                    "flash" in name.lower()
+                    and not any(
+                        bad in name.lower()
+                        for bad in ("tts", "image", "audio", "embedding", "omni", "robotics", "computer", "live", "native", "transcribe", "veo", "imagen")
+                    )
+                ):
                     candidates.append(name)
             if not candidates:
                 return None
-            # 최신 flash 안정판 우선 (예: gemini-2.5-flash, gemini-2.0-flash, gemini-flash-latest)
+            # 일반 텍스트 Flash 최신판 우선 (preview/exp/lite/latest 는 후순위)
             def _rank(n: str) -> tuple[int, str]:
                 nl = n.lower()
-                if "preview" in nl or "exp" in nl or "lite" in nl:
-                    return (1, n)
                 if "flash-latest" in nl:
+                    return (1, n)
+                if "preview" in nl or "exp" in nl or "lite" in nl:
                     return (2, n)
                 return (0, n)
-            candidates.sort(key=_rank)
-            best = candidates[-1] if _rank(candidates[0])[0] > 0 else sorted([c for c in candidates if _rank(c)[0] == 0], reverse=True)[0]
-            log.info("Gemini 모델 자동 선택: %s -> %s", self.model, best)
+            tier0 = sorted([c for c in candidates if _rank(c)[0] == 0], reverse=True)
+            tier1 = sorted([c for c in candidates if _rank(c)[0] == 1], reverse=True)
+            tier2 = sorted([c for c in candidates if _rank(c)[0] == 2], reverse=True)
+            ordered = tier0 + tier1 + tier2
+            best = ordered[0]
+            log.info("Gemini 모델 자동 선택 후보=%s -> %s", ordered[:5], best)
             return best
         except Exception as exc:
             log.warning("Gemini 모델 목록 조회 실패: %s", exc)
@@ -364,7 +373,7 @@ class GeminiSummarizer:
                 )
                 return extract_json_array(text)
             except Exception as exc:  # 할당량 초과 · 네트워크 · HTTP 4xx/5xx → 규칙 정제 폴백
-                if attempt == 0 and "404" in str(exc):
+                if attempt == 0 and ("404" in str(exc) or "429" in str(exc)):
                     alt = self._discover_flash_model()
                     if alt and alt != self.model:
                         self.model = alt

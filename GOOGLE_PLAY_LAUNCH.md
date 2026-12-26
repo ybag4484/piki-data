@@ -12,7 +12,7 @@
 ## 0. 한눈에 보는 순서
 
 1. [ ] Node.js LTS 설치 → `npm install` → `npx expo start` 로 화면 확인
-2. [ ] (권장) `.env` 에 `EXPO_PUBLIC_API_URL` 설정 — 무료 경로는 `backend/README.md` 의 **GitHub Actions + Pages** 참고
+2. [ ] (기본 연결됨) 데이터 주소는 `https://ybag4484.github.io/piki-data` 가 기본값으로 내장됨 — 다른 서버로 바꿀 때만 `.env` 에 `EXPO_PUBLIC_API_URL` 지정 (`backend/README.md` 의 **GitHub Actions + Pages** 참고)
 3. [ ] **AdMob 계정 생성 → 실제 App ID / 배너 단위 ID 로 교체** (3장)
 4. [ ] `eas init` → `eas build -p android --profile preview` 로 APK 실기기 테스트 (4장)
 5. [ ] Google Play Console 가입($25) → 앱 만들기 → 스토어 등록정보 작성 (5장)
@@ -46,15 +46,18 @@ npm run typecheck       # TypeScript 검사 (tsc --noEmit)
 > 앱은 두 기능 모두 안전하게 비활성(플레이스홀더/안내)으로 떨어지도록 만들어 두었으니 **UI 확인은 Expo Go**,
 > **광고·푸시 확인은 `eas build --profile preview` APK** 로 하세요.
 
-### 1-2. `.env` 만들기
+### 1-2. `.env` 만들기 (선택)
+
+데이터 주소(`https://ybag4484.github.io/piki-data`)는 앱 코드 기본값 + `eas.json` 에 이미 들어 있어서 **데이터만 보려면 `.env` 가 없어도 됩니다.**
+AdMob 배너 ID 등 다른 값을 바꿀 때만 만드세요.
 
 ```bash
 cp .env.example .env
 ```
 
 ```dotenv
-# 알림/쿠폰 데이터 주소 (없으면 앱 내장 기본 데이터만 표시)
-EXPO_PUBLIC_API_URL=https://<github-계정>.github.io/<저장소>   # 또는 FastAPI 서버 주소
+# 알림/쿠폰/일정 데이터 주소 (기본값: https://ybag4484.github.io/piki-data — 그대로 둬도 됨)
+EXPO_PUBLIC_API_URL=https://ybag4484.github.io/piki-data   # 다른 FastAPI 서버 주소로 바꿀 때만 변경, 원격 끄려면 off
 # AdMob 프로덕션 배너 단위 ID (3장에서 발급)
 EXPO_PUBLIC_ADMOB_BANNER_ID=ca-app-pub-XXXXXXXXXXXXXXXX/YYYYYYYYYY
 ```
@@ -293,7 +296,7 @@ cp privacy-policy.html public/privacy-policy.html
 
 - [ ] GitHub Actions `Hourly scrape → public JSON` 워크플로가 매시 성공하는지 확인 (`backend/README.md` 참고)
 - [ ] GitHub Pages 에 `https://<계정>.github.io/<저장소>/alerts.json` 이 최신인지 확인
-- [ ] 앱 `.env` 의 `EXPO_PUBLIC_API_URL` 이 위 주소인지 확인 → 알림판 `지금 새로고침` 테스트
+- [ ] 앱의 `EXPO_PUBLIC_API_URL` (기본값 또는 `.env`) 이 위 주소인지 확인 → 알림판 `지금 새로고침` 테스트
 - [ ] 푸시: 앱에서 `푸시 알림 켜기` → 서버에 기기 등록 확인(`GET /health` → `devices`) → 새 소식이 잡히면 푸시 수신 확인
   - GitHub Actions 무료 경로는 **정적 JSON 만 갱신**합니다. 푸시 발송은 FastAPI 서버(무료/저가 호스팅) 또는 Expo 공식 푸시 발송을 붙여야 동작합니다.
 - [ ] AdMob 콘솔에서 노출·수익 확인, `app-ads.txt` 상태 “확인됨” 확인
@@ -311,7 +314,7 @@ cp privacy-policy.html public/privacy-policy.html
 | 프로덕션 빌드에서 배너가 안 보임 | `EXPO_PUBLIC_ADMOB_BANNER_ID` 가 비어 있음(노옵스) 또는 AdMob 광고 단위 ID 오타. App ID 와 **배너 단위 ID 는 서로 다름**(`~` vs `/`) |
 | 실제 광고에 “테스트 광고” 표시 | 개발 빌드(`__DEV__`)는 테스트 배너가 맞습니다. 프로덕션 빌드(.aab)로 확인하세요 |
 | Play Console “광고 ID 포함” 경고 | 광고 포함 = 예, 데이터 보안의 기기 ID·광고 목적 신고를 빠짐없이 입력 |
-| 알림판이 기본 데이터만 보임 | `.env` 의 `EXPO_PUBLIC_API_URL` 미설정 또는 빌드 시 env 반영 안 됨 → env 변경 후 **다시 빌드** 필요(JS 번들에 인라인됨) |
+| 알림판이 기본 데이터만 보임 | `EXPO_PUBLIC_API_URL=off` 로 꺼 둔 경우, 또는 빌드 시 env 반영 안 됨 → env 변경 후 **다시 빌드** 필요(JS 번들에 인라인됨). 기본값은 `https://ybag4484.github.io/piki-data` |
 | `eas build` 실패: package already exists | `com.piki.ssalmeok` 이 이미 다른 앱에서 사용 중 → 원하지 않으면 `app.json` 의 package 를 `com.<본인식별>.ssalmeok` 로 바꾸고 `eas.json`·문서도 맞추세요(출시 후에는 변경 불가) |
 
 ---

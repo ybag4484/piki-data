@@ -3,13 +3,26 @@ import type { AlertItem, AlertKind, AlertTone, CouponItem, RemoteBundle, Schedul
 /**
  * 백엔드 / 정적 JSON 클라이언트
  *
- * EXPO_PUBLIC_API_URL 이 비어 있으면 앱은 내장 seed 데이터만 사용합니다.
+ * EXPO_PUBLIC_API_URL 을 지정하지 않으면 기본값으로 무료 GitHub Pages 정적 JSON
+ * (DEFAULT_API_BASE_URL)을 사용합니다. `off` / `none` / `seed` 로 지정하면
+ * 원격 동기화를 끄고 내장 seed 데이터만 사용합니다.
  * 같은 주소에서 두 가지 호스팅을 모두 지원합니다:
  *   1) FastAPI 서버   : GET {base}/api/alerts, /api/coupons, /api/schedules, POST /api/devices/register
  *   2) GitHub Pages   : GET {base}/alerts.json, /coupons.json, /schedules.json  (무료 $0 경로)
  */
 
-const RAW_BASE = (process.env.EXPO_PUBLIC_API_URL ?? '').trim().replace(/\/+$/, '');
+/** 기본 데이터 주소 — 무료 GitHub Pages 정적 JSON (공개 데이터 · 비밀값 아님) */
+export const DEFAULT_API_BASE_URL = 'https://ybag4484.github.io/piki-data';
+
+const ENV_BASE = (process.env.EXPO_PUBLIC_API_URL ?? '').trim().replace(/\/+$/, '');
+const OFF_VALUES = ['off', 'none', 'seed'];
+
+const RAW_BASE =
+  ENV_BASE.length === 0
+    ? DEFAULT_API_BASE_URL
+    : OFF_VALUES.includes(ENV_BASE.toLowerCase())
+      ? ''
+      : ENV_BASE;
 
 export const API_BASE_URL = RAW_BASE;
 export const isApiConfigured = RAW_BASE.length > 0;

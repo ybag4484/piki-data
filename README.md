@@ -33,7 +33,7 @@
    - 미사용 우선 정렬, 마감 지남 표시, **코드/복사 버튼 탭 → 네이티브 클립보드 복사(`expo-clipboard`)**, 사용 완료 체크, 삭제
 4. **사용 설명(`?`) 모달**: 헤더 `?` 버튼(옆의 `+` 는 게임 관리 탭 검색으로 이동) → 4단계 가이드
 5. **하단 AdMob 배너**: `src/components/AdBanner.tsx` — 개발 빌드 자동 테스트 배너, 프로덕션은 `EXPO_PUBLIC_ADMOB_BANNER_ID`, 미설정/미지원 런타임은 안전한 노옵스
-6. **로컬 저장**: `AsyncStorage` (게임 설정 · 쿠폰함 · 원격 알림 캐시 · 푸시 토큰/메타) — 서버 주소를 비워도 내장 seed 데이터로 동작
+6. **로컬 저장**: `AsyncStorage` (게임 설정 · 쿠폰함 · 원격 알림 캐시 · 푸시 토큰/메타) — 원격 동기화를 꺼도(`EXPO_PUBLIC_API_URL=off`) 내장 seed 데이터로 동작
 
 ---
 
@@ -70,7 +70,7 @@ apps/piki-android/
 │       ├── AdBanner.tsx           # Google AdMob 배너 (안전 폴백 포함)
 │       └── ui.tsx                 # Card · Badge · Chip · PillButton · Toggle 등
 ├── backend/                       # FastAPI + SQLite + APScheduler + 스타터 어댑터 5종 + 테스트
-├── public/                        # GitHub Pages 정적 JSON (초기 seed 데이터 포함 · .nojekyll)
+├── public/                        # GitHub Pages 정적 JSON (1시간마다 갱신 · .nojekyll)
 └── .github/workflows/hourly-scrape.yml  # 매시간 무료 스크래퍼 ($0 경로)
 ```
 
@@ -81,10 +81,12 @@ apps/piki-android/
 ```bash
 cd apps/piki-android
 npm install
-cp .env.example .env         # 값은 비워 둬도 앱은 내장 seed 데이터로 동작
-npx expo start               # Expo Go: UI 확인용 (AdMob·원격 푸시는 개발 빌드에서)
+npx expo start               # 별도 .env 없이 바로 라이브 JSON 연결 (기본 주소 내장)
 npm run typecheck            # TypeScript 검사
 ```
+
+> **기본 데이터 주소 내장**: 따로 설정하지 않아도 `https://ybag4484.github.io/piki-data` 의 라이브 JSON을 읽습니다.
+> `.env` 는 AdMob 배너 ID처럼 다른 값을 바꿀 때만 `cp .env.example .env` 로 만들면 됩니다.
 
 ### APK / AAB 빌드
 
@@ -104,7 +106,7 @@ npm run eas:production                    # AAB (Play Console 업로드용)
 
 | 변수 | 기본 | 설명 |
 |---|---|---|
-| `EXPO_PUBLIC_API_URL` | (없음) | 데이터 주소. 비우면 내장 seed 만 사용. FastAPI 서버 또는 GitHub Pages 주소 |
+| `EXPO_PUBLIC_API_URL` | `https://ybag4484.github.io/piki-data` | 데이터 주소. 비우거나 `.env` 없이 실행해도 이 라이브 GitHub Pages 주소 사용. 다른 FastAPI 서버 주소로 바꾸거나 `off` 로 원격 동기화를 끌 수 있음 (그때는 내장 seed 데이터만) |
 | `EXPO_PUBLIC_EAS_PROJECT_ID` | (없음) | `eas init` 이 `app.json` 에 쓴 projectId 대체용 (푸시 토큰 발급) |
 | `EXPO_PUBLIC_ADMOB_BANNER_ID` | (없음) | 프로덕션 배너 광고 단위 ID. 비우면 프로덕션에서 배너 미표시 |
 
@@ -116,8 +118,8 @@ npm run eas:production                    # AAB (Play Console 업로드용)
 ## 알림 데이터 (1시간 자동 확인)
 
 - **무료 경로 ($0/월)**: GitHub Actions(`.github/workflows/hourly-scrape.yml`)가 매시 `backend/scraper.py` 를 실행해
-  `public/alerts.json` · `coupons.json` · `schedules.json` 을 갱신 → GitHub Pages 로 서빙 → 앱은 `EXPO_PUBLIC_API_URL` 로 읽음.
-  (푸시 발송은 없음 — 앱을 열거나 새로고침할 때 최신 소식 반영)
+  `public/alerts.json` · `coupons.json` · `schedules.json` 을 갱신 → GitHub Pages 로 서빙 → 앱은 기본값 `https://ybag4484.github.io/piki-data` 로 읽음.
+  (푸시 발송은 없음 — 앱을 열거나 새로고침할 때 최신 소식 반영. 정적 Pages 에는 기기 등록 서버가 없어 푸시 등록은 FastAPI 서버 경로에서만 동작)
 - **서버 경로**: `backend/` FastAPI + SQLite + APScheduler. `GET /api/alerts · /api/coupons · /api/schedules`,
   `POST /api/devices/register`(푸시 토큰·알림 게임 등록). 새 소식이 발견되면 Expo Push API 로 푸시 발송.
 - 시작 어댑터 5종: SOL:enchant · 로드나인 · RF온라인 넥스트 · 제우스:오만의 신 · 도깨비의세계 (자세한 내용과 확장법은 `backend/README.md`)

@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-27T00:12:29+09:00",
-  "lastCheckedAt": "2026-12-27T00:12:29+09:00",
+  "generatedAt": "2026-12-27T06:25:22+09:00",
+  "lastCheckedAt": "2026-12-27T06:25:22+09:00",
   "source": "scraper",
   "alerts": [
     {
@@ -1633,7 +1633,11 @@
       "source": "remote",
       "barotemId": "3683",
       "url": "https://cpbv-community.com2us.com/board/1/324854",
-      "summary": []
+      "summary": [
+        "12/16(수) 14:30 V.5.08.00 업데이트 점검 조기 종료 완료",
+        "최신 버전(V.5.08.00) 앱 업데이트 후 게임 정상 접속 가능"
+      ],
+      "summarySource": "gemini"
     },
     {
       "id": "cpbv26-451f15580bdf",

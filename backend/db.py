@@ -8,6 +8,8 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Iterable
 
+from coupon_utils import is_coupon_expired, to_kst
+
 KST = timezone(timedelta(hours=9))
 
 SCHEMA = """
@@ -232,7 +234,9 @@ class Database:
             self.conn.commit()
         return new_coupons
 
-    def list_coupons(self, limit: int = 300) -> list[dict]:
+    def list_coupons(self, limit: int = 300, now: datetime | str | None = None) -> list[dict]:
+        """쿠폰 목록 — 기한이 지난 쿠폰은 제외 (expiresAt 없음/파싱 불가는 유지)."""
+        now_kst = to_kst(now)
         with self._lock:
             rows = self.conn.execute(
                 "SELECT * FROM coupons ORDER BY COALESCE(created_at, '') DESC LIMIT ?",
@@ -250,6 +254,7 @@ class Database:
                 "source": "remote",
             }
             for r in rows
+            if not is_coupon_expired(r["expires_at"], now_kst)
         ]
 
     # ---------------- schedules ----------------

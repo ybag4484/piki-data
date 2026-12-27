@@ -3,7 +3,7 @@ import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-
 
 import { RADIUS, useAppTheme } from '../theme';
 import type { CouponItem, GameConfig } from '../types';
-import { formatShortDateTime, isCouponExpired, sortCoupons } from '../utils';
+import { filterActiveCoupons, formatCouponExpiry, sortCoupons } from '../utils';
 import { Badge, Card, CardHead, Chip, EmptyBox, IconButton, PillButton } from './ui';
 
 interface CouponsTabProps {
@@ -41,10 +41,12 @@ export function CouponsTab({
     }
   }, [gameOptions, selectedGame]);
 
-  const sorted = useMemo(() => sortCoupons(coupons), [coupons]);
+  // 기한이 지난 쿠폰은 쿠폰함에서 자동으로 사라짐 (expiresAt 없음/파싱 불가는 유지)
+  const activeCoupons = useMemo(() => filterActiveCoupons(coupons), [coupons]);
+  const sorted = useMemo(() => sortCoupons(activeCoupons), [activeCoupons]);
   const usableCount = useMemo(
-    () => coupons.filter(c => !c.used && !isCouponExpired(c)).length,
-    [coupons],
+    () => activeCoupons.filter(c => !c.used).length,
+    [activeCoupons],
   );
 
   const handleSave = () => {
@@ -104,19 +106,14 @@ export function CouponsTab({
       </Card>
 
       <Card>
-        <CardHead title="저장된 쿠폰" meta={`사용 가능 ${usableCount} / 전체 ${coupons.length}`} />
+        <CardHead title="저장된 쿠폰" meta={`사용 가능 ${usableCount} / 전체 ${activeCoupons.length}`} />
         {sorted.length === 0 ? (
-          <EmptyBox text="아직 저장된 쿠폰이 없어요. 새 쿠폰이 뜨면 서버가 여기에 넣어 두거나, 위에서 직접 추가할 수 있어요." />
+          <EmptyBox text="유효한 쿠폰이 없어요. 기한이 지난 쿠폰은 자동으로 사라지고, 새 쿠폰은 서버가 여기에 넣어 두거나 위에서 직접 추가할 수 있어요." />
         ) : (
           <View style={{ gap: 6 }}>
             {sorted.map(c => {
-              const expired = isCouponExpired(c);
-              const badgeLabel = expired
-                ? `${c.game} · 마감 지남`
-                : c.used
-                  ? `${c.game} · 사용 완료`
-                  : c.game;
-              const badgeTone = expired ? 'red' : c.used ? 'neutral' : 'green';
+              const badgeLabel = c.used ? `${c.game} · 사용 완료` : c.game;
+              const badgeTone = c.used ? 'neutral' : 'green';
               return (
                 <View
                   key={c.id}
@@ -169,9 +166,8 @@ export function CouponsTab({
                       </Text>
                     ) : null}
                     {c.expiresAt ? (
-                      <Text style={{ fontSize: 12, color: expired ? theme.red : theme.quiet, lineHeight: 17 }}>
-                        {expired ? '마감 지남 · ' : '마감 '}
-                        {formatShortDateTime(c.expiresAt)}
+                      <Text style={{ fontSize: 12, color: theme.quiet, lineHeight: 17 }}>
+                        마감 {formatCouponExpiry(c.expiresAt)}
                       </Text>
                     ) : null}
                   </View>

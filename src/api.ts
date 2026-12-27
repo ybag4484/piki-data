@@ -1,4 +1,5 @@
 import type { AlertItem, AlertKind, AlertTone, CouponItem, RemoteBundle, ScheduleItem } from './types';
+import { isCouponExpired } from './utils';
 
 /**
  * 백엔드 / 정적 JSON 클라이언트
@@ -175,7 +176,8 @@ export async function fetchRemoteCoupons(): Promise<{ coupons: CouponItem[]; gen
   if (!res) return null;
   const coupons = arrayFrom<Partial<CouponItem>>(res, 'coupons')
     .map(normalizeCoupon)
-    .filter((c): c is CouponItem => c !== null);
+    .filter((c): c is CouponItem => c !== null)
+    .filter(c => !isCouponExpired(c));
   const generatedAt = !Array.isArray(res) ? res.generatedAt : undefined;
   return { coupons, generatedAt };
 }

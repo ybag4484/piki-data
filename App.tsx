@@ -69,8 +69,8 @@ import type {
   TabKey,
 } from './src/types';
 import {
+  filterActiveCoupons,
   formatSyncAgo,
-  isCouponExpired,
   isNumericId,
   isValidHttpUrl,
   mergeCoupons,
@@ -220,9 +220,13 @@ function AppInner() {
       void saveCachedAlerts(sorted);
       setIsSynced(true);
     }
-    if (bundle.coupons && bundle.coupons.length > 0) {
-      const remoteCoupons = bundle.coupons;
-      setCoupons(prev => sortCoupons(mergeCoupons(prev, remoteCoupons)));
+    if (bundle.coupons) {
+      // 기한이 지난 쿠폰은 병합 결과에서도 자동 제외 (직접 추가한 expiresAt 없는 쿠폰은 유지)
+      const nowMs = Date.now();
+      const remoteCoupons = filterActiveCoupons(bundle.coupons, nowMs);
+      setCoupons(prev =>
+        sortCoupons(filterActiveCoupons(mergeCoupons(prev, remoteCoupons), nowMs)),
+      );
     }
     if (bundle.schedules && bundle.schedules.length > 0) {
       const sorted = sortSchedules(bundle.schedules);
@@ -300,7 +304,7 @@ function AppInner() {
         ]);
       if (cancelled) return;
       setGames(g);
-      setCoupons(sortCoupons(c));
+      setCoupons(sortCoupons(filterActiveCoupons(c)));
       if (cachedAlerts) {
         setAlerts(sortAlerts(cachedAlerts));
         setIsSynced(true);
@@ -331,6 +335,21 @@ function AppInner() {
   useEffect(() => {
     if (hydrated) void saveCoupons(coupons);
   }, [coupons, hydrated]);
+
+  // 앱을 켜 둔 채 마감 시각이 지나도 쿠폰함에서 자동으로 사라지도록 1분마다 점검
+  useEffect(() => {
+    if (!hydrated) return;
+    const pruneExpiredCoupons = () => {
+      const nowMs = Date.now();
+      setCoupons(prev => {
+        const active = filterActiveCoupons(prev, nowMs);
+        return active.length === prev.length ? prev : active;
+      });
+    };
+    pruneExpiredCoupons();
+    const timer = setInterval(pruneExpiredCoupons, 60_000);
+    return () => clearInterval(timer);
+  }, [hydrated]);
 
   // 설정이 바뀌면 저장 + FCM 토픽 구독/해제 동기화 (게임 설정 변경도 반영)
   useEffect(() => {
@@ -525,7 +544,7 @@ function AppInner() {
   const maintOn = games.filter(g => g.maint).length;
   const liveOn = games.filter(g => g.live).length;
   const couponOn = games.filter(g => g.coupon).length;
-  const unusedCoupons = coupons.filter(c => !c.used && !isCouponExpired(c)).length;
+  const unusedCoupons = filterActiveCoupons(coupons).filter(c => !c.used).length;
 
   const badgeLabel = isApiConfigured && isSynced ? '10분 자동 확인' : '기본 데이터';
   const syncNote = isApiConfigured

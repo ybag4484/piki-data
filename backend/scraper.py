@@ -36,6 +36,7 @@ if str(BACKEND_DIR) not in sys.path:
 
 from adapters import get_adapters, list_games, registry_summary  # noqa: E402
 from adapters.base import extract_coupon_codes  # noqa: E402
+from coupon_utils import is_coupon_expired  # noqa: E402
 
 log = logging.getLogger("piki.scraper")
 
@@ -538,6 +539,7 @@ class ScrapeResult:
     adapter_errors: list[str] = field(default_factory=list)
     per_game: list[dict[str, Any]] = field(default_factory=list)
     push: dict[str, Any] = field(default_factory=dict)
+    coupon_reminder: dict[str, Any] = field(default_factory=dict)
     summary_stats: dict[str, Any] = field(default_factory=dict)
     exported: list[str] = field(default_factory=list)
 
@@ -617,17 +619,18 @@ def coupons_from_alerts(alerts: list[dict]) -> list[dict]:
             if code in seen:
                 continue
             seen.add(code)
-            out.append(
-                {
-                    "id": f"remote-{code}",
-                    "game": alert.get("game", ""),
-                    "code": code,
-                    "reward": str(alert.get("title", ""))[:80],
-                    "used": False,
-                    "createdAt": alert.get("timestamp") or now_iso(),
-                    "source": "remote",
-                }
-            )
+            item = {
+                "id": f"remote-{code}",
+                "game": alert.get("game", ""),
+                "code": code,
+                "reward": str(alert.get("title", ""))[:80],
+                "used": False,
+                "createdAt": alert.get("timestamp") or now_iso(),
+                "source": "remote",
+            }
+            if alert.get("barotemId"):
+                item["barotemId"] = str(alert["barotemId"])
+            out.append(item)
     return out
 
 
@@ -703,13 +706,25 @@ def _merge_by_id(
     return out[:cap]
 
 
-def _merge_coupons(existing: list[dict], incoming: list[dict], cap: int = 200) -> list[dict]:
+def _merge_coupons(
+    existing: list[dict],
+    incoming: list[dict],
+    cap: int = 200,
+    now: str | None = None,
+) -> list[dict]:
+    """쿠폰 병합 — 기한이 지난 쿠폰은 내보내지 않음 (expiresAt 없음/파싱 불가는 유지)."""
     by_code: dict[str, dict] = {}
     for item in existing:
-        if isinstance(item, dict) and item.get("code"):
+        if (
+            isinstance(item, dict)
+            and item.get("code")
+            and not is_coupon_expired(item.get("expiresAt"), now)
+        ):
             by_code[str(item["code"]).upper()] = item
     for item in incoming:
         if not isinstance(item, dict) or not item.get("code"):
+            continue
+        if is_coupon_expired(item.get("expiresAt"), now):
             continue
         code = str(item["code"]).upper()
         old = by_code.get(code)
@@ -794,22 +809,26 @@ def export_static(
         )
         exported.append(str(alerts_path))
 
-    # --- coupons.json ---
+    # --- coupons.json (기한이 지난 쿠폰은 자동 제외) ---
     prev_coupons = _read_json(coupons_path) or {}
     prev_coupon_list = (
         prev_coupons.get("coupons") if isinstance(prev_coupons.get("coupons"), list) else []
     )
-    merged_coupons = _merge_coupons(prev_coupon_list, scraped_coupons, cap=MAX_STATIC_COUPONS)
+    merged_coupons = _merge_coupons(
+        prev_coupon_list, scraped_coupons, cap=MAX_STATIC_COUPONS, now=checked_at
+    )
     if merged_coupons != prev_coupon_list or not coupons_path.exists():
-        _write_json(
-            coupons_path,
-            {
-                "generatedAt": checked_at,
-                "lastCheckedAt": checked_at,
-                "source": "scraper",
-                "coupons": merged_coupons,
-            },
-        )
+        coupon_doc: dict[str, Any] = {
+            "generatedAt": checked_at,
+            "lastCheckedAt": checked_at,
+            "source": "scraper",
+            "coupons": merged_coupons,
+        }
+        # 쿠폰 마감일 푸시 중복 방지 state 는 public/coupons.json 커밋으로 실행 간 보존됨
+        prev_push_state = prev_coupons.get("last_day_push_sent")
+        if isinstance(prev_push_state, list) and prev_push_state:
+            coupon_doc["last_day_push_sent"] = prev_push_state
+        _write_json(coupons_path, coupon_doc)
         exported.append(str(coupons_path))
 
     # --- schedules.json (일정 파서 확장 전까지 기존 항목 유지, 없을 때만 빈 파일 생성) ---
@@ -897,6 +916,27 @@ def run_scrape(
                         "sent": 0,
                         "reason": "no_devices",
                     }
+            # 쿠폰 마지막 날(마감 당일) 1회 리마인드 푸시 — state 는 meta 테이블 `last_day_push_sent`
+            if send_push:
+                try:
+                    from coupon_reminder import (
+                        STATE_KEY as COUPON_STATE_KEY,
+                        notify_last_day_coupons,
+                        state_from_json,
+                        state_to_json,
+                    )
+
+                    result.coupon_reminder = notify_last_day_coupons(
+                        database.list_coupons(500, now=checked_at),
+                        now=checked_at,
+                        sent_keys=state_from_json(database.get_meta(COUPON_STATE_KEY)),
+                        on_sent=lambda keys: database.set_meta(
+                            COUPON_STATE_KEY, state_to_json(keys)
+                        ),
+                    )
+                except Exception as exc:
+                    log.warning("쿠폰 마감일 푸시 처리 중 오류: %s", exc)
+                    result.coupon_reminder = {"ok": False, "sent": 0, "error": str(exc)}
         finally:
             database.close()
 
@@ -918,6 +958,35 @@ def run_scrape(
             ]
             if newly_added:
                 result.push = notify_fcm_new_alerts(newly_added, export_path)
+        # 쿠폰 마지막 날(마감 당일) 1회 리마인드 푸시 — KST 08:00~23:59, state 는 coupons.json 문서
+        if send_push:
+            try:
+                from coupon_reminder import notify_last_day_coupons_for_export
+
+                result.coupon_reminder = notify_last_day_coupons_for_export(
+                    export_path, now=checked_at
+                )
+            except Exception as exc:
+                log.warning("쿠폰 마감일 푸시 처리 중 오류: %s", exc)
+                result.coupon_reminder = {"ok": False, "sent": 0, "error": str(exc)}
+
+    # dry-run: 실제 발송·state 저장 없이 오늘 마감 쿠폰 후보만 요약
+    if dry_run and send_push:
+        try:
+            from coupon_reminder import notify_last_day_coupons
+
+            dry_coupons = list(scraped_coupons)
+            if export_dir is not None:
+                prev_doc = _read_json(Path(export_dir) / "coupons.json") or {}
+                prev_list = (
+                    prev_doc.get("coupons") if isinstance(prev_doc.get("coupons"), list) else []
+                )
+                dry_coupons = [*prev_list, *dry_coupons]
+            result.coupon_reminder = notify_last_day_coupons(
+                dry_coupons, now=checked_at, dry_run=True
+            )
+        except Exception as exc:
+            result.coupon_reminder = {"ok": False, "sent": 0, "error": str(exc)}
 
     return result
 

@@ -54,11 +54,61 @@ export function isValidHttpUrl(url: string | undefined | null): url is string {
   return typeof url === 'string' && /^https?:\/\//i.test(url);
 }
 
+const DATE_ONLY_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
+const KST_OFFSET_MS = 9 * 60 * 60 * 1000;
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+/**
+ * 'YYYY-MM-DD'(날짜만) 만료 경계 → KST 기준 그날 23:59:59까지 유효하고
+ * 다음날 00:00:00(+09:00)부터 만료. 날짜만이 아니거나 잘못된 날짜면 null.
+ */
+function dateOnlyExpiryBoundary(raw: string): number | null {
+  const m = DATE_ONLY_RE.exec(raw);
+  if (!m) return null;
+  const y = Number(m[1]);
+  const mo = Number(m[2]);
+  const d = Number(m[3]);
+  const dayStartUtc = Date.UTC(y, mo - 1, d);
+  const check = new Date(dayStartUtc);
+  if (
+    check.getUTCFullYear() !== y ||
+    check.getUTCMonth() !== mo - 1 ||
+    check.getUTCDate() !== d
+  ) {
+    return null;
+  }
+  return dayStartUtc - KST_OFFSET_MS + DAY_MS;
+}
+
+/**
+ * 쿠폰 만료 판정 (KST 기준)
+ * - expiresAt 이 'YYYY-MM-DD'(날짜만): KST 그날 23:59:59까지 유효 → 다음날 00:00:00부터 만료
+ * - ISO-8601(시각 포함): Date.parse 결과 < now 이면 만료
+ * - expiresAt 이 없거나 파싱 불가('기한 없음' 등): 만료 아님(false)
+ */
 export function isCouponExpired(coupon: Pick<CouponItem, 'expiresAt'>, now: number = Date.now()): boolean {
-  if (!coupon.expiresAt) return false;
-  const t = Date.parse(coupon.expiresAt);
+  const raw = (coupon.expiresAt ?? '').trim();
+  if (!raw) return false;
+  const boundary = dateOnlyExpiryBoundary(raw);
+  if (boundary !== null) return now >= boundary;
+  if (DATE_ONLY_RE.test(raw)) return false; // 형식은 날짜지만 존재하지 않는 날짜 → 만료 아님
+  const t = Date.parse(raw);
   if (Number.isNaN(t)) return false;
   return t < now;
+}
+
+/** 기한이 지난 쿠폰을 제외한 유효 쿠폰만 (expiresAt 없음/파싱 불가는 항상 유지) */
+export function filterActiveCoupons(coupons: CouponItem[], now: number = Date.now()): CouponItem[] {
+  return coupons.filter(c => !isCouponExpired(c, now));
+}
+
+/** 쿠폰 마감 표시용 — 날짜만('YYYY-MM-DD')은 KST 기준 그날 23:59 마감으로 표시 */
+export function formatCouponExpiry(expiresAt: string | null | undefined): string {
+  const raw = (expiresAt ?? '').trim();
+  if (!raw) return '';
+  const m = DATE_ONLY_RE.exec(raw);
+  if (m) return `${Number(m[2])}/${Number(m[3])} 23:59`;
+  return formatShortDateTime(raw);
 }
 
 /** 미사용(유효) → 마감 → 사용 완료 순, 같은 그룹은 최신순 */

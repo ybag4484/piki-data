@@ -2,7 +2,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import { DEFAULT_GAMES, SEED_ALERTS, SEED_COUPONS, SEED_SCHEDULES } from './data/seedAlerts';
 import type { AlertItem, CouponItem, GameConfig, ScheduleItem } from './types';
-import { sortCoupons } from './utils';
+import { filterActiveCoupons, sortCoupons } from './utils';
 
 /**
  * 로컬 저장소 (AsyncStorage)
@@ -81,12 +81,14 @@ export async function loadCoupons(): Promise<CouponItem[]> {
   const stored = await readJson<CouponItem[]>(KEYS.coupons);
   if (Array.isArray(stored)) {
     return sortCoupons(
-      stored
-        .filter(c => c && typeof c.id === 'string' && typeof c.code === 'string')
-        .map(c => ({ ...c, used: Boolean(c.used) })),
+      filterActiveCoupons(
+        stored
+          .filter(c => c && typeof c.id === 'string' && typeof c.code === 'string')
+          .map(c => ({ ...c, used: Boolean(c.used) })),
+      ),
     );
   }
-  return sortCoupons(SEED_COUPONS.map(c => ({ ...c })));
+  return sortCoupons(filterActiveCoupons(SEED_COUPONS.map(c => ({ ...c }))));
 }
 
 export async function saveCoupons(coupons: CouponItem[]): Promise<void> {

@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-27T06:58:44+09:00",
-  "lastCheckedAt": "2026-12-27T06:58:44+09:00",
+  "generatedAt": "2026-12-27T17:00:33+09:00",
+  "lastCheckedAt": "2026-12-27T17:00:33+09:00",
   "source": "scraper",
   "alerts": [
     {
@@ -1034,7 +1034,12 @@
       "barotemId": "3484",
       "timestamp": "2026-12-16T18:00:01+09:00",
       "url": "https://page.onstove.com/l9/global/view/14680808",
-      "summary": []
+      "summary": [
+        "12/23(수) 20:00 공식 라이브 방송 '로드나잇 온에어' 11화 진행",
+        "12월 업데이트 신규 콘텐츠 및 주요 시스템 변경 사항 리뷰",
+        "실시간 라이브를 통한 유저 피드백 확인 및 소통 진행"
+      ],
+      "summarySource": "gemini"
     },
     {
       "id": "aion2-a77d2a689551",

@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-27T17:30:32+09:00",
-  "lastCheckedAt": "2026-12-27T17:30:32+09:00",
+  "generatedAt": "2026-12-27T20:37:44+09:00",
+  "lastCheckedAt": "2026-12-27T20:37:44+09:00",
   "source": "scraper",
   "alerts": [
     {
@@ -811,7 +811,11 @@
       "barotemId": "3614",
       "timestamp": "2026-12-21T08:00:19+09:00",
       "url": "https://forum.netmarble.com/rfonlinenext/view/3/23512",
-      "summary": []
+      "summary": [
+        "12월 22일(화) 08:00부터 업데이트 점검 진행 완료",
+        "캐릭터 정보 보호를 위해 점검 시작 전 안전한 장소로 이동 권장"
+      ],
+      "summarySource": "gemini"
     },
     {
       "id": "sudden-attack-321be51dafc4",

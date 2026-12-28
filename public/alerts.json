@@ -1,8 +1,23 @@
 {
-  "generatedAt": "2026-12-28T17:40:27+09:00",
-  "lastCheckedAt": "2026-12-28T17:40:27+09:00",
+  "generatedAt": "2026-12-28T18:00:34+09:00",
+  "lastCheckedAt": "2026-12-28T18:00:34+09:00",
   "source": "scraper",
   "alerts": [
+    {
+      "id": "lineage-m-dac17bf9e0f1",
+      "game": "리니지M",
+      "kind": "maint",
+      "status": "임시 점검",
+      "tone": "amber",
+      "title": "[안내] 12월 28일(월) 임시점검 안내",
+      "detail": "리니지M – UNBREAKABLE: 불굴의 의지 안녕하세요, 리니지M입니다.",
+      "time": "12/28 18:00",
+      "source": "remote",
+      "barotemId": "1",
+      "timestamp": "2026-12-28T18:00:00+09:00",
+      "url": "https://lineagem.plaync.com/board/notice/view?articleId=6b3203c4180fd380b8a0c607",
+      "summary": []
+    },
     {
       "id": "aion2-7da8451f6f79",
       "game": "아이온2",

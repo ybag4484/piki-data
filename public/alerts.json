@@ -1,8 +1,26 @@
 {
-  "generatedAt": "2026-12-29T06:50:26+09:00",
-  "lastCheckedAt": "2026-12-29T06:50:26+09:00",
+  "generatedAt": "2026-12-29T08:00:57+09:00",
+  "lastCheckedAt": "2026-12-29T08:00:57+09:00",
   "source": "scraper",
   "alerts": [
+    {
+      "id": "rf-next-95efb2150fc1",
+      "game": "RF온라인 넥스트",
+      "kind": "maint",
+      "status": "새 소식",
+      "tone": "neutral",
+      "title": "12월 30일(수) 업데이트 점검 일정 안내",
+      "detail": "안녕하세요. 다시, 낭만의 전장으로 RF 온라인 넥스트입니다. 12월 30일(수) 08:00부터 업데이트 점검이 예정되어 안내해 드립니다. 업데이트 점검 진행 중에는 게임 접속 및 이용이 불가합니다. 용병님의 소중한 캐릭터의 정보 보호를 위하여 점검이 시작되기 전 안전한 장소로 이동하…",
+      "time": "12/29 08:00",
+      "source": "remote",
+      "barotemId": "3614",
+      "timestamp": "2026-12-29T08:00:17+09:00",
+      "url": "https://forum.netmarble.com/rfonlinenext/view/3/23631",
+      "summary": [
+        "업데이트 점검 진행 중에는 게임 접속 및 이용이 불가합니다."
+      ],
+      "summarySource": "rules"
+    },
     {
       "id": "sol-enchant-08b3cab1816f",
       "game": "SOL:enchant (솔인챈트)",
@@ -2252,25 +2270,6 @@
       "summary": [
         "점검 · 진행 중 · 12/01 20:50",
         "서버 오픈! 응원 출석 (~27/1/6 정기 점검 전)"
-      ],
-      "summarySource": "rules"
-    },
-    {
-      "id": "dokkaebi-4442617a22dc",
-      "game": "도깨비의세계",
-      "kind": "maint",
-      "status": "진행 중",
-      "tone": "amber",
-      "title": "[이세 서버 전용] 서버 오픈! 교환 상점 (~12/30 정기 점검 전)",
-      "detail": "카카오게임즈 이벤트에서 감지된 새 글",
-      "time": "12/01 20:50",
-      "source": "remote",
-      "barotemId": "4112",
-      "timestamp": "2026-12-01T20:50:00+09:00",
-      "url": "https://bbs.kakaogames.com/ko/1329429/event/detail?id=3816",
-      "summary": [
-        "점검 · 진행 중 · 12/01 20:50",
-        "서버 오픈! 교환 상점 (~12/30 정기 점검 전)"
       ],
       "summarySource": "rules"
     }

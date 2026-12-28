@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-27T21:11:05+09:00",
-  "lastCheckedAt": "2026-12-27T21:11:05+09:00",
-  "source": "seed",
+  "generatedAt": "2026-12-28T09:20:28+09:00",
+  "lastCheckedAt": "2026-12-28T09:20:28+09:00",
+  "source": "scraper",
   "coupons": [
     {
       "id": "seed-dk-1",
@@ -38,7 +38,8 @@
       "expiresAt": "2026-12-31T23:59:59+09:00",
       "used": false,
       "createdAt": "2026-12-26T10:00:00+09:00",
-      "source": "seed"
+      "source": "seed",
+      "barotemId": "3614"
     }
   ]
 }

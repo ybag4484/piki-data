@@ -1,8 +1,27 @@
 {
-  "generatedAt": "2026-12-28T19:52:03+09:00",
-  "lastCheckedAt": "2026-12-28T19:52:03+09:00",
+  "generatedAt": "2026-12-28T20:00:37+09:00",
+  "lastCheckedAt": "2026-12-28T20:00:37+09:00",
   "source": "scraper",
   "alerts": [
+    {
+      "id": "lineage-m-905c64912b25",
+      "game": "리니지M",
+      "kind": "maint",
+      "status": "예정",
+      "tone": "amber",
+      "title": "[안내] 리니지M 정기점검 사전안내",
+      "detail": "리니지M – UNBREAKABLE: 불굴의 의지 안녕하세요, 리니지M입니다.",
+      "time": "12/28 20:00",
+      "source": "remote",
+      "barotemId": "1",
+      "timestamp": "2026-12-28T20:00:00+09:00",
+      "url": "https://lineagem.plaync.com/board/notice/view?articleId=6b3241305afb139813518489",
+      "summary": [
+        "점검 · 예정 · 12/28 20:00",
+        "리니지M 정기점검 사전안내"
+      ],
+      "summarySource": "rules"
+    },
     {
       "id": "lineage-classic-2f69370ece8d",
       "game": "리니지 클래식",
@@ -2253,25 +2272,6 @@
       "summary": [
         "공지 · 12/01 20:50",
         "신서버 기념! 성장의 길! (~12/30 정기 점검 전)"
-      ],
-      "summarySource": "rules"
-    },
-    {
-      "id": "roadnine-c8f2e7860e30",
-      "game": "로드나인",
-      "kind": "maint",
-      "status": "완료",
-      "tone": "green",
-      "title": "(완료) 12/2(수) 업데이트 점검 안내",
-      "detail": "ALL CLASS MMORPG 로드나인 안녕하세요. 로드나인 운영팀입니다. 점검이 완료되어 안내 드립니다. 오랜시간 기다려 주신 로드님들께 감사드립니다. ◈ 업데이트 점검 완료 안내 ◈ - 점검 일정 : 12월 2일(수) 06:00 ~ 11:00 (완료) - 점검 보상 : 정기 점검…",
-      "time": "12/01 18:00",
-      "source": "remote",
-      "barotemId": "3484",
-      "timestamp": "2026-12-01T18:00:02+09:00",
-      "url": "https://page.onstove.com/l9/global/view/14659228",
-      "summary": [
-        "업데이트 점검 완료 안내",
-        "점검 일정 : 12월 2일(수) 06:00 ~ 11:00 (완료)"
       ],
       "summarySource": "rules"
     }

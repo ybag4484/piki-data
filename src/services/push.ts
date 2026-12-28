@@ -1,4 +1,4 @@
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import { getItem, setItem } from './safeStorage';
 import { NativeModules, TurboModuleRegistry } from 'react-native';
 
 import type { GameConfig, PushKind, PushSettings } from '../types';
@@ -111,7 +111,7 @@ async function loadNativeFcm(): Promise<FcmNativeModule | null> {
 
 export async function loadSubscribedTopics(): Promise<string[]> {
   try {
-    const raw = await AsyncStorage.getItem(PUSH_TOPICS_KEY);
+    const raw = await getItem(PUSH_TOPICS_KEY);
     if (!raw) return [];
     const parsed = JSON.parse(raw);
     return Array.isArray(parsed) ? parsed.filter((t): t is string => typeof t === 'string') : [];
@@ -122,7 +122,7 @@ export async function loadSubscribedTopics(): Promise<string[]> {
 
 export async function saveSubscribedTopics(topics: string[]): Promise<void> {
   try {
-    await AsyncStorage.setItem(PUSH_TOPICS_KEY, JSON.stringify([...new Set(topics)].sort()));
+    await setItem(PUSH_TOPICS_KEY, JSON.stringify([...new Set(topics)].sort()));
   } catch {
     // 저장 실패는 치명적이지 않음
   }

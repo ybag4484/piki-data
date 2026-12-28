@@ -1,5 +1,4 @@
-import AsyncStorage from '@react-native-async-storage/async-storage';
-
+import { getItem, setItem } from './safeStorage';
 import type { PushKind, PushSettings } from '../types';
 
 /**
@@ -51,7 +50,7 @@ export function normalizePushSettings(raw: unknown): PushSettings {
 
 export async function loadPushSettings(): Promise<PushSettings> {
   try {
-    const raw = await AsyncStorage.getItem(SETTINGS_KEY);
+    const raw = await getItem(SETTINGS_KEY);
     if (!raw) return { ...DEFAULT_PUSH_SETTINGS, kinds: { ...DEFAULT_PUSH_SETTINGS.kinds } };
     return normalizePushSettings(JSON.parse(raw));
   } catch {
@@ -61,7 +60,7 @@ export async function loadPushSettings(): Promise<PushSettings> {
 
 export async function savePushSettings(settings: PushSettings): Promise<void> {
   try {
-    await AsyncStorage.setItem(SETTINGS_KEY, JSON.stringify(normalizePushSettings(settings)));
+    await setItem(SETTINGS_KEY, JSON.stringify(normalizePushSettings(settings)));
   } catch {
     // 저장 실패는 치명적이지 않음 — 화면 상태는 유지
   }

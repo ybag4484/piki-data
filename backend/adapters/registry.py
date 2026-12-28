@@ -56,7 +56,11 @@ def build_adapter(entry: dict[str, Any], fetcher=None) -> ApiAdapter | None:
 
     if platform == "netmarble_forum":
         menus = [
-            ForumMenu(menu_seq=int(m["menu_seq"]), label=m.get("label", "넷마블 공식 포럼"))
+            ForumMenu(
+                menu_seq=int(m["menu_seq"]),
+                label=m.get("label", "넷마블 공식 포럼"),
+                fetch_detail=bool(m.get("fetch_detail", False)),
+            )
             for m in cfg.pop("menus", [])
         ]
         kwargs = {**common, **cfg, "menus": menus, "limit_per_source": limit}

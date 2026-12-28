@@ -1,5 +1,4 @@
-import AsyncStorage from '@react-native-async-storage/async-storage';
-
+import { getItem, removeItem, setItem } from './services/safeStorage';
 import { DEFAULT_GAMES, SEED_ALERTS, SEED_COUPONS, SEED_SCHEDULES } from './data/seedAlerts';
 import type { AlertItem, CouponItem, GameConfig, ScheduleItem } from './types';
 import { filterActiveCoupons, sortCoupons } from './utils';
@@ -28,7 +27,7 @@ export interface StoredMeta {
 
 async function readJson<T>(key: string): Promise<T | null> {
   try {
-    const raw = await AsyncStorage.getItem(key);
+    const raw = await getItem(key);
     if (!raw) return null;
     return JSON.parse(raw) as T;
   } catch {
@@ -38,7 +37,7 @@ async function readJson<T>(key: string): Promise<T | null> {
 
 async function writeJson(key: string, value: unknown): Promise<void> {
   try {
-    await AsyncStorage.setItem(key, JSON.stringify(value));
+    await setItem(key, JSON.stringify(value));
   } catch {
     // 저장 실패는 치명적이지 않음 — 화면 상태는 유지
   }
@@ -46,7 +45,7 @@ async function writeJson(key: string, value: unknown): Promise<void> {
 
 async function removeKey(key: string): Promise<void> {
   try {
-    await AsyncStorage.removeItem(key);
+    await removeItem(key);
   } catch {
     // ignore
   }

@@ -27,6 +27,7 @@ from adapters.kakaogames import KakaoGamesAdapter, KakaoNewsApiAdapter  # noqa: 
 from adapters.netmarble_forum import ForumMenu, NetmarbleForumAdapter  # noqa: E402
 from adapters.plaync import PlayNCBoardAdapter  # noqa: E402
 from adapters.stove import StoveBoard, StoveBoardAdapter  # noqa: E402
+import scraper  # noqa: E402
 
 
 class RegistryTests(unittest.TestCase):
@@ -130,6 +131,98 @@ class JsonAdapterTests(unittest.TestCase):
         self.assertTrue(alert.time)
         self.assertEqual(alert.barotem_id, "3967")
         self.assertEqual(adapter.last_stats["notice"], 1)
+
+    def test_netmarble_forum_detail_fetch_extracts_coupon_from_dev_note(self):
+        list_payload = {
+            "code": 0,
+            "articleList": [
+                {
+                    "id": 23358,
+                    "menuSeq": 27,
+                    "title": "[RF 온라인 넥스트] 개발자 노트 #19",
+                    # 목록 API 는 앞부분만 잘린 미리보기만 내려줌 (쿠폰 코드 없음)
+                    "content": "안녕하세요, RF 온라인 넥스트 개발실입니다. ... 12월 업데이트 소식을 지금 ...",
+                    "regDate": 1796284806906,
+                },
+                {
+                    "id": 23185,
+                    "menuSeq": 27,
+                    "title": "[RF 온라인 넥스트] 홍PD의 개발 노트#10",
+                    "content": "미리보기만 있는 글",
+                    "regDate": 1794475817265,
+                },
+            ],
+        }
+        detail_payload = {
+            "code": 0,
+            "article": {
+                "id": 23358,
+                "menuSeq": 27,
+                "title": "[RF 온라인 넥스트] 개발자 노트 #19",
+                "content": "<p>개발자 노트 본문</p><table><tr><td>XMAS2026</td><td>5,000,000 크레딧</td></tr></table>",
+            },
+        }
+        fetcher = FakeFetcher(
+            {
+                "article/23358": detail_payload,
+                "article/list": list_payload,
+            }
+        )
+        adapter = NetmarbleForumAdapter(
+            game_id="rf-next",
+            game_name="RF온라인 넥스트",
+            barotem_id="3614",
+            game_code="rfnext",
+            forum_id="rfonlinenext",
+            site_path="rfonlinenext",
+            menus=[ForumMenu(27, "넷마블 공식 포럼 개발자 노트", fetch_detail=True)],
+            fetcher=fetcher,
+        )
+        alerts, fetched = adapter.fetch_with_status()
+        self.assertTrue(fetched)
+        # 기본 detail_limit=1: 2번째 글은 상세 조회 대상이 아니고 제목에 키워드도 없어 notice 로 제외됨
+        self.assertEqual(len(alerts), 1)
+        alert = alerts[0]
+        self.assertEqual(alert.kind, "coupon")
+        self.assertEqual(alert.url, "https://forum.netmarble.com/rfonlinenext/view/27/23358")
+        self.assertIn("XMAS2026", alert.detail)
+        # 요청 수 제한: 목록 1회 + 상세는 기본 detail_limit(1)건만
+        detail_calls = [c for c in fetcher.calls if "/article/23358" in c[0]]
+        self.assertEqual(len(detail_calls), 1)
+        self.assertEqual(detail_calls[0][1].get("menuSeq"), 27)
+        self.assertEqual(len(fetcher.calls), 2)
+        # 추출된 쿠폰이 쿠폰함 후보(coupons_from_alerts)로 이어짐
+        coupons = scraper.coupons_from_alerts([alert.to_dict()])
+        self.assertEqual([c["code"] for c in coupons], ["XMAS2026"])
+
+    def test_netmarble_forum_without_detail_flag_skips_detail_calls(self):
+        payload = {
+            "code": 0,
+            "articleList": [
+                {
+                    "id": 23358,
+                    "menuSeq": 27,
+                    "title": "[RF 온라인 넥스트] 개발자 노트 #19",
+                    "content": "미리보기만 있는 글",
+                    "regDate": 1796284806906,
+                }
+            ],
+        }
+        fetcher = FakeFetcher({"article/list": payload})
+        adapter = NetmarbleForumAdapter(
+            game_id="rf-next",
+            game_name="RF온라인 넥스트",
+            barotem_id="3614",
+            game_code="rfnext",
+            forum_id="rfonlinenext",
+            site_path="rfonlinenext",
+            menus=[ForumMenu(27, "넷마블 공식 포럼 개발자 노트")],
+            fetcher=fetcher,
+        )
+        alerts, fetched = adapter.fetch_with_status()
+        self.assertTrue(fetched)
+        self.assertEqual(alerts, [])
+        self.assertEqual(len(fetcher.calls), 1)
 
     def test_stove_board_adapter(self):
         payload = {

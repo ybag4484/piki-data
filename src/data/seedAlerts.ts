@@ -128,7 +128,22 @@ export const SEED_ALERTS: AlertItem[] = [
     detail: '홀리데이 페스티벌 ~2027-01-13 · 12/30(수) Ctrl+Z 쿠폰 공개 예정',
     time: '12/26 기준',
     timestamp: '2026-12-26T10:00:00+09:00',
-    url: 'https://forum.netmarble.com/rfonlinenext',
+    url: 'https://forum.netmarble.com/rfonlinenext/view/15/23539',
+    source: 'seed',
+  },
+  {
+    id: 'rf-20261203-devbnote19',
+    game: 'RF온라인 넥스트',
+    barotemId: '3614',
+    kind: 'coupon',
+    status: '진행 중',
+    tone: 'green',
+    title: '개발자 노트 #19 공개 · XMAS2026 쿠폰 지급',
+    detail:
+      '쿠폰 XMAS2026 (~12/31 23:59) · 크레딧 500만 · 무기명 신용 주화 2,000 · 사이언 훈련소 입장권 등',
+    time: '12/31 23:59 마감',
+    timestamp: '2026-12-03T17:00:06+09:00',
+    url: 'https://forum.netmarble.com/rfonlinenext/view/27/23358',
     source: 'seed',
   },
   {
@@ -222,7 +237,7 @@ export const SEED_SCHEDULES: ScheduleItem[] = [
     detail: '12/30(수) Ctrl+Z 쿠폰 공개 예정',
     time: '12/30(수)',
     at: '2026-12-30T00:00:00+09:00',
-    url: 'https://forum.netmarble.com/rfonlinenext',
+    url: 'https://forum.netmarble.com/rfonlinenext/view/3/23592',
   },
   {
     id: 'dk-20270105-prereg',
@@ -274,7 +289,7 @@ export const SEED_SCHEDULES: ScheduleItem[] = [
     detail: '홀리데이 페스티벌 ~2027-01-13',
     time: '2027-01-13(수)',
     at: '2027-01-13T23:59:00+09:00',
-    url: 'https://forum.netmarble.com/rfonlinenext',
+    url: 'https://forum.netmarble.com/rfonlinenext/view/15/23539',
   },
 ];
 
@@ -303,6 +318,18 @@ export const SEED_COUPONS: CouponItem[] = [
     game: '도깨비의세계',
     code: '도깨비의마음',
     reward: '상시 쿠폰 · 기한 없음',
+    used: false,
+    createdAt: '2026-12-26T10:00:00+09:00',
+    source: 'seed',
+  },
+  // RF온라인 넥스트 — 개발자 노트 #19 쿠폰 (2026-12-31 23:59 마감)
+  {
+    id: 'rf-xmas2026',
+    game: 'RF온라인 넥스트',
+    code: 'XMAS2026',
+    reward:
+      '크레딧 500만 · 무기명 신용 주화 2,000 · 사이언 훈련소 입장권(바이오슈트/신기 각 2) · 안드로이드 폐기장/네메시스 비밀기지 체류 연장권 각 1',
+    expiresAt: '2026-12-31T23:59:59+09:00',
     used: false,
     createdAt: '2026-12-26T10:00:00+09:00',
     source: 'seed',

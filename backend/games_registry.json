@@ -208,9 +208,9 @@
       "itemmania_rank": null,
       "platform": "netmarble_forum",
       "official_url": "https://forum.netmarble.com/rfonlinenext",
-      "endpoint": "https://forum.netmarble.com/api/game/rfnext/official/forum/rfonlinenext/article/list?rows=15&start=0&viewType=pv&menuSeq={3,25,15}&sort=NEW",
+      "endpoint": "https://forum.netmarble.com/api/game/rfnext/official/forum/rfonlinenext/article/list?rows=15&start=0&viewType=pv&menuSeq={3,25,15,27}&sort=NEW",
       "status": "live",
-      "note": "넷마블 공식 포럼 JSON API — 메뉴 3 공지사항 / 25 업데이트 / 15 진행 중 이벤트",
+      "note": "넷마블 공식 포럼 JSON API — 메뉴 3 공지사항 / 25 업데이트 / 15 진행 중 이벤트 / 27 개발자 노트(최신 1건 상세 본문 조회로 쿠폰 코드 확인)",
       "config": {
         "game_code": "rfnext",
         "forum_id": "rfonlinenext",
@@ -218,7 +218,8 @@
         "menus": [
           {"menu_seq": 3, "label": "넷마블 공식 포럼 공지사항"},
           {"menu_seq": 25, "label": "넷마블 공식 포럼 업데이트"},
-          {"menu_seq": 15, "label": "넷마블 공식 포럼 진행 중 이벤트"}
+          {"menu_seq": 15, "label": "넷마블 공식 포럼 진행 중 이벤트"},
+          {"menu_seq": 27, "label": "넷마블 공식 포럼 개발자 노트", "fetch_detail": true}
         ]
       }
     },

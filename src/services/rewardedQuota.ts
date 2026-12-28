@@ -1,5 +1,4 @@
-import AsyncStorage from '@react-native-async-storage/async-storage';
-
+import { getItem, setItem } from './safeStorage';
 import { todayYmd } from '../utils';
 
 /**
@@ -48,7 +47,7 @@ export function normalizeQuota(raw: unknown, today: string = todayYmd()): ResetQ
 
 export async function loadResetQuota(): Promise<ResetQuotaState> {
   try {
-    const raw = await AsyncStorage.getItem(RESET_QUOTA_KEY);
+    const raw = await getItem(RESET_QUOTA_KEY);
     if (!raw) return emptyQuota();
     return normalizeQuota(JSON.parse(raw));
   } catch {
@@ -58,7 +57,7 @@ export async function loadResetQuota(): Promise<ResetQuotaState> {
 
 export async function saveResetQuota(state: ResetQuotaState): Promise<void> {
   try {
-    await AsyncStorage.setItem(RESET_QUOTA_KEY, JSON.stringify(state));
+    await setItem(RESET_QUOTA_KEY, JSON.stringify(state));
   } catch {
     // 저장 실패는 치명적이지 않음
   }

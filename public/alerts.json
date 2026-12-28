@@ -48,7 +48,7 @@
       "detail": "홀리데이 페스티벌 ~2027-01-13 · 12/30(수) Ctrl+Z 쿠폰 공개 예정",
       "time": "12/26 기준",
       "timestamp": "2026-12-26T10:00:00+09:00",
-      "url": "https://forum.netmarble.com/rfonlinenext",
+      "url": "https://forum.netmarble.com/rfonlinenext/view/15/23539",
       "source": "seed",
       "summary": []
     },
@@ -1447,6 +1447,21 @@
       "barotemId": "2413",
       "timestamp": "2026-12-07T17:00:00+09:00",
       "url": "https://lineage.plaync.com/board/notice/view?articleId=6b166780784f350278104fb8",
+      "summary": []
+    },
+    {
+      "id": "rf-20261203-devbnote19",
+      "game": "RF온라인 넥스트",
+      "barotemId": "3614",
+      "kind": "coupon",
+      "status": "진행 중",
+      "tone": "green",
+      "title": "개발자 노트 #19 공개 · XMAS2026 쿠폰 지급",
+      "detail": "쿠폰 XMAS2026 (~12/31 23:59) · 크레딧 500만 · 무기명 신용 주화 2,000 · 사이언 훈련소 입장권 등",
+      "time": "12/31 23:59 마감",
+      "timestamp": "2026-12-03T17:00:06+09:00",
+      "url": "https://forum.netmarble.com/rfonlinenext/view/27/23358",
+      "source": "seed",
       "summary": []
     },
     {

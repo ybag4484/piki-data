@@ -580,6 +580,8 @@ class NoticeRecord:
     summary: str = ""
     bullets: list[str] | None = None
     source_label: str = ""
+    # 어댑터가 본문 단서로 종류를 확정한 경우 (예: 개발자 노트 본문에 쿠폰 코드가 있는 경우 'coupon')
+    kind: str | None = None
 
 
 class ApiAdapter:
@@ -620,7 +622,7 @@ class ApiAdapter:
             if not title or not url or url in seen:
                 continue
             seen.add(url)
-            kind = classify_kind(title)
+            kind = rec.kind or classify_kind(title)
             if kind == "notice":
                 notices += 1
                 continue

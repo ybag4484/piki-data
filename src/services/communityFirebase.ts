@@ -1,4 +1,4 @@
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import safeStorage, { getItem, setItem } from './safeStorage';
 import { getApp, getApps, initializeApp, type FirebaseApp } from 'firebase/app';
 import * as firebaseAuthModule from 'firebase/auth';
 import {
@@ -91,7 +91,7 @@ function ensureFirebase(): { app: FirebaseApp; auth: Auth; db: Firestore } {
         }
       ).getReactNativePersistence;
       authInstance = getRnPersistence
-        ? initializeAuth(appInstance, { persistence: getRnPersistence(AsyncStorage) })
+        ? initializeAuth(appInstance, { persistence: getRnPersistence(safeStorage) })
         : getAuth(appInstance);
     } catch {
       authInstance = getAuth(appInstance);
@@ -156,7 +156,7 @@ function mapUser(uid: string, data: Record<string, unknown> | undefined, fallbac
 
 async function loadPendingMissions(): Promise<MissionKey[]> {
   try {
-    const raw = await AsyncStorage.getItem(PENDING_MISSIONS_KEY);
+    const raw = await getItem(PENDING_MISSIONS_KEY);
     if (!raw) return [];
     const parsed = JSON.parse(raw);
     return Array.isArray(parsed) ? (parsed as MissionKey[]) : [];
@@ -167,7 +167,7 @@ async function loadPendingMissions(): Promise<MissionKey[]> {
 
 async function savePendingMissions(list: MissionKey[]): Promise<void> {
   try {
-    await AsyncStorage.setItem(PENDING_MISSIONS_KEY, JSON.stringify(list));
+    await setItem(PENDING_MISSIONS_KEY, JSON.stringify(list));
   } catch {
     // ignore
   }

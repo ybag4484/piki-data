@@ -1,5 +1,4 @@
-import AsyncStorage from '@react-native-async-storage/async-storage';
-
+import { getItem, setItem } from './safeStorage';
 import {
   PIKI_GUIDE_NICKNAME,
   PIKI_GUIDE_SEEDS,
@@ -108,22 +107,34 @@ function normalizeState(raw: PreviewStateSeed | null): PreviewState {
   };
 }
 
+// 세션 동안은 메모리의 최신 상태를 우선 사용 — 저장소가 실패해도 로그인·미션이 유지되도록
+let memoryState: PreviewState | null = null;
+let loadPromise: Promise<PreviewState> | null = null;
+
 async function loadState(): Promise<PreviewState> {
-  try {
-    const rawText = await AsyncStorage.getItem(PREVIEW_STATE_KEY);
-    if (!rawText) return freshState();
-    return normalizeState(JSON.parse(rawText) as PreviewStateSeed);
-  } catch {
-    return freshState();
+  if (memoryState) return memoryState;
+  if (!loadPromise) {
+    loadPromise = (async () => {
+      try {
+        const rawText = await getItem(PREVIEW_STATE_KEY);
+        const state = rawText ? normalizeState(JSON.parse(rawText) as PreviewStateSeed) : freshState();
+        memoryState = state;
+        return state;
+      } catch {
+        const state = freshState();
+        memoryState = state;
+        return state;
+      } finally {
+        loadPromise = null;
+      }
+    })();
   }
+  return loadPromise;
 }
 
 async function saveState(state: PreviewState): Promise<void> {
-  try {
-    await AsyncStorage.setItem(PREVIEW_STATE_KEY, JSON.stringify(state));
-  } catch {
-    // 저장 실패는 치명적이지 않음
-  }
+  memoryState = state;
+  await setItem(PREVIEW_STATE_KEY, JSON.stringify(state));
 }
 
 function requireUser(state: PreviewState): CommunityUser {

@@ -81,11 +81,11 @@ import {
   todayYmd,
 } from './src/utils';
 
-const TABS: Array<{ key: TabKey; label: string }> = [
+const TABS: Array<{ key: TabKey; label: string; icon?: string; highlight?: boolean }> = [
   { key: 'board', label: '알림판' },
   { key: 'games', label: '게임 관리' },
   { key: 'coupons', label: '쿠폰함' },
-  { key: 'community', label: '가짜 AI' },
+  { key: 'community', label: '가짜 AI', icon: '💬', highlight: true },
 ];
 
 /** 개인정보처리방침 공개 주소 (GitHub Pages public/privacy-policy.html) */
@@ -185,8 +185,8 @@ function AppInner() {
       };
       gamesRef.current = [...gamesRef.current, next];
       setGames(prev => [...prev, next]);
-      // 첫 가이드 미션: 게임 1개 추가 (+2P, 1회)
-      void recordMission('add_game');
+      // 첫 가이드 미션: 게임 1개 추가 (+2P, 1회) — 실패해도 게임 추가 자체는 유지
+      void recordMission('add_game').catch(() => {});
       return true;
     },
     [],
@@ -398,8 +398,8 @@ function AppInner() {
       try {
         await Clipboard.setStringAsync(code);
         showToast(`쿠폰 코드 복사됨 · ${code}`);
-        // 첫 가이드 미션: 쿠폰 1개 복사 (+2P, 1회)
-        void recordMission('copy_coupon');
+        // 첫 가이드 미션: 쿠폰 1개 복사 (+2P, 1회) — 실패해도 복사 자체는 유지
+        void recordMission('copy_coupon').catch(() => {});
       } catch {
         showToast('클립보드에 복사하지 못했어요');
       }
@@ -591,10 +591,11 @@ function AppInner() {
           syncNote={syncNote}
         />
 
-        {/* 세그먼트 탭 — 알림판 | 게임 관리 | 쿠폰함 | 가짜 AI (4개 균등 너비) */}
+        {/* 세그먼트 탭 — 알림판 | 게임 관리 | 쿠폰함 | 💬 가짜 AI (4개 균등 너비) */}
         <View style={[styles.tabs, { backgroundColor: theme.card }]}>
           {TABS.map(t => {
             const selected = tab === t.key;
+            const emphasized = Boolean(t.highlight) && !selected;
             return (
               <Pressable
                 key={t.key}
@@ -604,23 +605,37 @@ function AppInner() {
                 style={({ pressed }) => [
                   styles.tabBtn,
                   {
-                    backgroundColor: selected ? theme.key : 'transparent',
+                    backgroundColor: selected
+                      ? theme.key
+                      : emphasized
+                        ? theme.accentRiceBg
+                        : 'transparent',
                     opacity: pressed ? 0.85 : 1,
                   },
                 ]}
               >
-                <Text
-                  numberOfLines={1}
-                  adjustsFontSizeToFit
-                  minimumFontScale={0.85}
-                  style={{
-                    fontSize: 13,
-                    fontWeight: '700',
-                    color: selected ? theme.onKey : theme.quiet,
-                  }}
-                >
-                  {t.label}
-                </Text>
+                <View style={styles.tabLabelRow}>
+                  {t.icon ? (
+                    <Text style={{ fontSize: 13, lineHeight: 16 }}>{t.icon}</Text>
+                  ) : null}
+                  <Text
+                    numberOfLines={1}
+                    adjustsFontSizeToFit
+                    minimumFontScale={0.8}
+                    style={{
+                      fontSize: 13,
+                      fontWeight: emphasized ? '800' : '700',
+                      color: selected
+                        ? theme.onKey
+                        : emphasized
+                          ? theme.accentRiceText
+                          : theme.quiet,
+                      flexShrink: 1,
+                    }}
+                  >
+                    {t.label}
+                  </Text>
+                </View>
               </Pressable>
             );
           })}
@@ -745,6 +760,13 @@ const styles = StyleSheet.create({
     borderRadius: RADIUS.pill,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  tabLabelRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 3,
+    maxWidth: '100%',
   },
   toastWrap: {
     position: 'absolute',

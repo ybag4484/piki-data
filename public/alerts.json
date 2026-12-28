@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-28T21:10:28+09:00",
-  "lastCheckedAt": "2026-12-28T21:10:28+09:00",
+  "generatedAt": "2026-12-28T22:20:28+09:00",
+  "lastCheckedAt": "2026-12-28T22:20:28+09:00",
   "source": "scraper",
   "alerts": [
     {
@@ -111,10 +111,9 @@
       "timestamp": "2026-12-28T17:00:00+09:00",
       "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b321700792f576aeb656614",
       "summary": [
-        "점검 · 예정 · 12/28 17:00",
-        "AION2 정기점검 사전 안내"
+        "12/28 17:00 아이온2 정기점검 진행 예정"
       ],
-      "summarySource": "rules"
+      "summarySource": "gemini"
     },
     {
       "id": "lineage-9dc6cd6abede",

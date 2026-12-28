@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-28T17:00:35+09:00",
-  "lastCheckedAt": "2026-12-28T17:00:35+09:00",
+  "generatedAt": "2026-12-28T17:40:27+09:00",
+  "lastCheckedAt": "2026-12-28T17:40:27+09:00",
   "source": "scraper",
   "alerts": [
     {
@@ -985,9 +985,11 @@
       "timestamp": "2026-12-18T18:00:01+09:00",
       "url": "https://forum.netmarble.com/rfonlinenext/view/3/23508",
       "summary": [
-        "12월 21일(월) 19:00부터"
+        "12/21(월) 19:00 공식 방송 '한잔 라이브' 진행",
+        "클래스 리뉴얼 상세 소식 및 방향성 공개 예정",
+        "신규 신속 토벌 시스템 및 알베른 크레이터 4구역 확장 소식 안내"
       ],
-      "summarySource": "rules"
+      "summarySource": "gemini"
     },
     {
       "id": "dungeon-fighter-6df89900ee4f",

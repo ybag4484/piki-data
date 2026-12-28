@@ -229,6 +229,53 @@ class ExportTests(unittest.TestCase):
             alerts_after = json.loads((out / "alerts.json").read_text(encoding="utf-8"))
             self.assertEqual(alerts_after["generatedAt"], "2026-12-26T16:00:00+09:00")
 
+    def test_export_preserves_seed_coupon_reward_when_same_code_is_scraped(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            seed_coupon = {
+                "id": "rf-xmas2026",
+                "game": "RF온라인 넥스트",
+                "code": "XMAS2026",
+                "reward": "크레딧 500만 · 무기명 신용 주화 2,000",
+                "expiresAt": "2026-12-31T23:59:59+09:00",
+                "used": False,
+                "createdAt": "2026-12-26T10:00:00+09:00",
+                "source": "seed",
+            }
+            (out / "coupons.json").write_text(
+                json.dumps({"generatedAt": "old", "coupons": [seed_coupon]}, ensure_ascii=False),
+                encoding="utf-8",
+            )
+            scraper.export_static(
+                out,
+                [],
+                [
+                    {
+                        "id": "remote-XMAS2026",
+                        "game": "RF온라인 넥스트",
+                        "code": "XMAS2026",
+                        "reward": "[RF 온라인 넥스트] 개발자 노트 #19",
+                        "used": False,
+                        "createdAt": "2026-12-03T17:00:06+09:00",
+                        "source": "remote",
+                        "barotemId": "3614",
+                    }
+                ],
+                "2026-12-28T09:20:00+09:00",
+                success=True,
+            )
+            coupons = json.loads((out / "coupons.json").read_text(encoding="utf-8"))["coupons"]
+            self.assertEqual(len(coupons), 1)
+            merged = coupons[0]
+            self.assertEqual(merged["id"], "rf-xmas2026")
+            self.assertEqual(merged["code"], "XMAS2026")
+            # seed 보상·기한·생성일·출처는 유지되고, 스크래퍼가 보강한 barotemId만 더해짐
+            self.assertEqual(merged["reward"], "크레딧 500만 · 무기명 신용 주화 2,000")
+            self.assertEqual(merged["expiresAt"], "2026-12-31T23:59:59+09:00")
+            self.assertEqual(merged["createdAt"], "2026-12-26T10:00:00+09:00")
+            self.assertEqual(merged["source"], "seed")
+            self.assertEqual(merged["barotemId"], "3614")
+
     def test_export_keeps_existing_when_no_adapter_succeeded(self):
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp)

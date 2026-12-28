@@ -731,6 +731,11 @@ def _merge_coupons(
         if old:
             updated = {**old, **{k: v for k, v in item.items() if k != "id"}}
             updated["code"] = code
+            # 직접 정리한 seed 쿠폰의 보상·마감일은 자동 추출(알림 제목) 값으로 덮지 않음
+            if old.get("source") == "seed":
+                for keep in ("reward", "expiresAt", "createdAt", "source"):
+                    if old.get(keep) not in (None, ""):
+                        updated[keep] = old[keep]
             by_code[code] = updated
         else:
             by_code[code] = {**item, "code": code}

@@ -1,8 +1,27 @@
 {
-  "generatedAt": "2026-12-28T18:46:28+09:00",
-  "lastCheckedAt": "2026-12-28T18:46:28+09:00",
+  "generatedAt": "2026-12-28T19:00:37+09:00",
+  "lastCheckedAt": "2026-12-28T19:00:37+09:00",
   "source": "scraper",
   "alerts": [
+    {
+      "id": "lineage-classic-2f69370ece8d",
+      "game": "리니지 클래식",
+      "kind": "maint",
+      "status": "새 소식",
+      "tone": "neutral",
+      "title": "12월 30일(수) 정기 점검 안내",
+      "detail": "안녕하세요, 리니지 클래식입니다. 리니지 클래식은 안정된 서비스를 제공하기 위해 매주 정기 점검을 진행하고 있습니다.",
+      "time": "12/28 19:00",
+      "source": "remote",
+      "barotemId": "3931",
+      "timestamp": "2026-12-28T19:00:00+09:00",
+      "url": "https://lineageclassic.plaync.com/ko-kr/board/notice/view?articleId=6b323320792f576aeb656612",
+      "summary": [
+        "공지 · 12/28 19:00",
+        "12월 30일(수) 정기 점검 안내"
+      ],
+      "summarySource": "rules"
+    },
     {
       "id": "lineage-m-dac17bf9e0f1",
       "game": "리니지M",

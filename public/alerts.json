@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-28T19:40:26+09:00",
-  "lastCheckedAt": "2026-12-28T19:40:26+09:00",
+  "generatedAt": "2026-12-28T19:52:03+09:00",
+  "lastCheckedAt": "2026-12-28T19:52:03+09:00",
   "source": "scraper",
   "alerts": [
     {
@@ -629,6 +629,25 @@
       "summarySource": "rules"
     },
     {
+      "id": "eclipse-884d5022f20a",
+      "game": "이클립스:더 어웨이크닝",
+      "kind": "live",
+      "status": "라이브",
+      "tone": "amber",
+      "title": "이PD의 LIVE 방송 안내 [12/28 20:00]",
+      "detail": "MMORPG의 새로운 기준 안녕하세요. 입니다. 구원자님들과 함께 달려온 2026년이 어느덧 마무리를 앞두고 있습니다. 그동안 보내주신 응원과 소중한 의견에 진심으로 감사드립니다. 이PD의 라이브 방송이 12월 28일(월) 저녁 8시, 공식 유튜브 채널에서 진행됩니다. 이번 방송에서는…",
+      "time": "12/23 17:10",
+      "source": "remote",
+      "barotemId": "4076",
+      "timestamp": "2026-12-23T17:10:01+09:00",
+      "url": "https://page.onstove.com/eclipse/kr/view/14692372",
+      "summary": [
+        "구원자님들과 함께 달려온 2026년이 어느덧 마무리를 앞두고 있습니다.",
+        "이PD의 라이브 방송이 12월 28일(월) 저녁 8시, 공식 유튜브 채널에서 진행됩니다."
+      ],
+      "summarySource": "rules"
+    },
+    {
       "id": "aion2-fa6ced5bf6c8",
       "game": "아이온2",
       "kind": "maint",
@@ -889,6 +908,24 @@
       "summary": [
         "점검 · 완료 · 12/22 20:00",
         "12/23(수) AION2 정기점검 안내"
+      ],
+      "summarySource": "rules"
+    },
+    {
+      "id": "eclipse-de2ad9953022",
+      "game": "이클립스:더 어웨이크닝",
+      "kind": "maint",
+      "status": "새 소식",
+      "tone": "neutral",
+      "title": "12/23 정기 점검 안내",
+      "detail": "MMORPG의 새로운 기준 안녕하세요. 입니다. 12/23 정기 점검이 진행될 예정입니다. 자세한 내용은 하단을 통해 확인 부탁드립니다. ■ 12/23(수) 정기 점검 안내 [일정] 12/23 06:30 ~ 09:00 [주요 업데이트 사항] - 나선의 탑 [긍지의 길] 첫 번째 시즌…",
+      "time": "12/22 18:10",
+      "source": "remote",
+      "barotemId": "4076",
+      "timestamp": "2026-12-22T18:10:01+09:00",
+      "url": "https://page.onstove.com/eclipse/kr/view/14690917",
+      "summary": [
+        "12/23(수) 정기 점검 안내 [일정] 12/23 06:30 ~ 09:00 [주요 업데이트 사항]"
       ],
       "summarySource": "rules"
     },
@@ -1273,6 +1310,25 @@
       "summarySource": "gemini"
     },
     {
+      "id": "eclipse-a760409737ba",
+      "game": "이클립스:더 어웨이크닝",
+      "kind": "maint",
+      "status": "임시 점검",
+      "tone": "amber",
+      "title": "12/18(금) 임시 점검 안내",
+      "detail": "MMORPG의 새로운 기준 안녕하세요. 입니다. 12/16 업데이트 이후 확인된 일부 현상을 수정하기 위한 임시 점검이 진행될 예정입니다. 자세한 내용은 아래에서 확인해 주세요. ■ 12/18(금) 임시 점검 안내 [일정] 12/18 11:00 ~ 12:00 [내용] - 나선의 탑 전…",
+      "time": "12/18 10:46",
+      "source": "remote",
+      "barotemId": "4076",
+      "timestamp": "2026-12-18T10:46:10+09:00",
+      "url": "https://page.onstove.com/eclipse/kr/view/14684654",
+      "summary": [
+        "점검 · 임시 점검 · 12/18 10:46",
+        "12/18(금) 임시 점검 안내"
+      ],
+      "summarySource": "rules"
+    },
+    {
       "id": "dungeon-fighter-6df89900ee4f",
       "game": "던전앤파이터",
       "kind": "live",
@@ -1307,6 +1363,62 @@
       "summary": [
         "공지 · 12/18 00:00",
         "12/17(목) 정기점검 이후 발생한 오류 안내"
+      ],
+      "summarySource": "rules"
+    },
+    {
+      "id": "eclipse-309762d8ef47",
+      "game": "이클립스:더 어웨이크닝",
+      "kind": "maint",
+      "status": "새 소식",
+      "tone": "neutral",
+      "title": "12/17(목) 무점검 데이터 작업 (2차)",
+      "detail": "MMORPG의 새로운 기준 안녕하세요. 입니다. 12/16 업데이트 이후 확인된 일부 현상을 수정하기 위한 무점검 패치가 진행될 예정입니다. 이번 패치는 별도의 점검 없이 작업이 진행될 예정이며, 작업 중 일시적으로 비정상적인 현상이 발생할 수 있는 점 양해 부탁드립니다. 자세한 내용…",
+      "time": "12/17 16:50",
+      "source": "remote",
+      "barotemId": "4076",
+      "timestamp": "2026-12-17T16:50:54+09:00",
+      "url": "https://page.onstove.com/eclipse/kr/view/14683309",
+      "summary": [
+        "공지 · 12/17 16:50",
+        "12/17(목) 무점검 데이터 작업 (2차)"
+      ],
+      "summarySource": "rules"
+    },
+    {
+      "id": "eclipse-e5facd149932",
+      "game": "이클립스:더 어웨이크닝",
+      "kind": "maint",
+      "status": "임시 점검",
+      "tone": "amber",
+      "title": "12/17(목) 임시 점검 안내 (12/17 추가)",
+      "detail": "MMORPG의 새로운 기준 안녕하세요. 입니다. [재도전] 메뉴 내 일부 기능의 보완 작업을 위한 임시 점검을 진행할 예정입니다. 조속히 기능 정상화를 진행하기 위해 부득이하게 임시 점검을 진행하게 된 점 너른 양해 부탁드리며, 오래 기다려주신 구원자님들께 임시 점검으로 불편을 드려…",
+      "time": "12/17 16:14",
+      "source": "remote",
+      "barotemId": "4076",
+      "timestamp": "2026-12-17T16:14:01+09:00",
+      "url": "https://page.onstove.com/eclipse/kr/view/14683226",
+      "summary": [
+        "점검 · 임시 점검 · 12/17 16:14",
+        "12/17(목) 임시 점검 안내 (12/17 추가)"
+      ],
+      "summarySource": "rules"
+    },
+    {
+      "id": "eclipse-cf3e50c3eeb2",
+      "game": "이클립스:더 어웨이크닝",
+      "kind": "maint",
+      "status": "새 소식",
+      "tone": "neutral",
+      "title": "12/17 무점검 데이터 작업 안내",
+      "detail": "MMORPG의 새로운 기준 안녕하세요. 입니다. 게임 내 일부 보완 작업을 위한 무점검 데이터 작업이 진행됩니다. 자세한 내용은 하단을 확인해 주세요. ■ 12/17(목) 데이터 작업 안내 [일정] 12/17 15:10 이후 *작업이 진행되는 동안 일부 기능 이용이 원활하지 않을 수…",
+      "time": "12/17 15:09",
+      "source": "remote",
+      "barotemId": "4076",
+      "timestamp": "2026-12-17T15:09:47+09:00",
+      "url": "https://page.onstove.com/eclipse/kr/view/14683094",
+      "summary": [
+        "게임 내 일부 보완 작업을 위한 무점검 데이터 작업이 진행됩니다."
       ],
       "summarySource": "rules"
     },
@@ -1559,6 +1671,25 @@
       "summarySource": "rules"
     },
     {
+      "id": "eclipse-28df4730a97b",
+      "game": "이클립스:더 어웨이크닝",
+      "kind": "maint",
+      "status": "연장",
+      "tone": "red",
+      "title": "12/16 정기 점검 안내 [연장]",
+      "detail": "MMORPG의 새로운 기준 안녕하세요. 입니다. 12/16 정기 점검이 진행될 예정입니다. 자세한 내용은 하단을 통해 확인 부탁드립니다. ■ 12/16(수) 정기 점검 안내 [일정] 12/16 05:00 ~ 09:00 12:00 13:00 [연장] [PD's 코멘트] (12/16 추가…",
+      "time": "12/15 18:00",
+      "source": "remote",
+      "barotemId": "4076",
+      "timestamp": "2026-12-15T18:00:02+09:00",
+      "url": "https://page.onstove.com/eclipse/kr/view/14679425",
+      "summary": [
+        "점검 · 연장 · 12/15 18:00",
+        "12/16 정기 점검 안내 [연장]"
+      ],
+      "summarySource": "rules"
+    },
+    {
       "id": "roadnine-3d7ad59dac70",
       "game": "로드나인",
       "kind": "maint",
@@ -1594,6 +1725,25 @@
       "summary": [
         "방송 · 12/15 16:58",
         "유배자 올림픽 라이브 방송 안내"
+      ],
+      "summarySource": "rules"
+    },
+    {
+      "id": "eclipse-5a98c94da42e",
+      "game": "이클립스:더 어웨이크닝",
+      "kind": "live",
+      "status": "라이브",
+      "tone": "amber",
+      "title": "12/14 이PD의 LIVE 방송 Q&A 안내",
+      "detail": "MMORPG의 새로운 기준 안녕하세요. 입니다. 론칭 100일을 함께해 주신 구원자님들께 진심으로 감사드립니다. 12/14 론칭 100일 기념 LIVE 방송에서 나눈 주요 질문과 답변을 안내해 드립니다. 1. 12/16 업데이트 내용 항목 구분 내용 카스티아 지역 확장 Q 카스티아는…",
+      "time": "12/15 14:50",
+      "source": "remote",
+      "barotemId": "4076",
+      "timestamp": "2026-12-15T14:50:01+09:00",
+      "url": "https://page.onstove.com/eclipse/kr/view/14679249",
+      "summary": [
+        "방송 · 12/15 14:50",
+        "12/14 이PD의 LIVE 방송 Q&A 안내"
       ],
       "summarySource": "rules"
     },
@@ -1749,6 +1899,24 @@
       "summarySource": "rules"
     },
     {
+      "id": "eclipse-29c6a2eccda7",
+      "game": "이클립스:더 어웨이크닝",
+      "kind": "live",
+      "status": "라이브",
+      "tone": "amber",
+      "title": "12/14 이PD의 LIVE 방송 다시보기 안내",
+      "detail": "MMORPG의 새로운 기준 안녕하세요. 입니다. 라이브 방송에 함께해 주신 구원자님들께 진심으로 감사드립니다. 방송을 놓치셨거나 다시 보고 싶으신 구원자님들을 위해 다시보기 영상과 쿠폰 번호를 안내해 드립니다. 🎬 이PD의 LIVE 방송 다시보기 안내 [12/14 정정 안내] 1. 1…",
+      "time": "12/14 21:41",
+      "source": "remote",
+      "barotemId": "4076",
+      "timestamp": "2026-12-14T21:41:42+09:00",
+      "url": "https://page.onstove.com/eclipse/kr/view/14677691",
+      "summary": [
+        "🎬 이PD의 LIVE 방송 다시보기 안내 [12/14 정정 안내] 1."
+      ],
+      "summarySource": "rules"
+    },
+    {
       "id": "lineage-20306a39733e",
       "game": "리니지 (리마스터)",
       "kind": "maint",
@@ -1764,6 +1932,25 @@
       "summary": [
         "점검 · 완료 · 12/14 17:00",
         "12월 16일(수) 정기 점검 안내"
+      ],
+      "summarySource": "rules"
+    },
+    {
+      "id": "eclipse-222e93d76451",
+      "game": "이클립스:더 어웨이크닝",
+      "kind": "live",
+      "status": "라이브",
+      "tone": "amber",
+      "title": "이클립스 100일 기념 Live 방송 안내 [12/14 20:00]",
+      "detail": "MMORPG의 새로운 기준 안녕하세요. 입니다. 이PD의 라이브 방송이 12월 14일(월) 저녁 8시, 공식 유튜브 채널에서 진행됩니다. 이번 방송에서는 카스티아 지역 확장을 포함한 론칭 100일 기념 대규모 업데이트의 주요 내용을 안내해 드릴 예정입니다. 또한 그간 보내주신 성원에…",
+      "time": "12/11 14:40",
+      "source": "remote",
+      "barotemId": "4076",
+      "timestamp": "2026-12-11T14:40:00+09:00",
+      "url": "https://page.onstove.com/eclipse/kr/view/14673379",
+      "summary": [
+        "이PD의 라이브 방송이 12월 14일(월) 저녁 8시, 공식 유튜브 채널에서 진행됩니다.",
+        "이번 방송에서는 카스티아 지역 확장을 포함한 론칭 100일 기념 대규모 업데이트의 주요 내용을 안내해 드릴 예정입니다."
       ],
       "summarySource": "rules"
     },
@@ -2085,136 +2272,6 @@
       "summary": [
         "업데이트 점검 완료 안내",
         "점검 일정 : 12월 2일(수) 06:00 ~ 11:00 (완료)"
-      ],
-      "summarySource": "rules"
-    },
-    {
-      "id": "mapleland-d883f5e17787",
-      "game": "메이플랜드",
-      "kind": "maint",
-      "status": "예정",
-      "tone": "amber",
-      "title": "2026년 11월 27일(금) 점검 예정 안내",
-      "detail": "Mapleland 공지사항에서 감지된 새 글",
-      "time": "11/26 00:00",
-      "source": "remote",
-      "barotemId": "4038",
-      "timestamp": "2026-11-26T00:00:00+09:00",
-      "url": "https://maple.land/board/notices/l9j6wy7fx2ecph05udm3ry4j",
-      "summary": [
-        "점검 · 예정 · 11/26 00:00",
-        "2026년 11월 27일(금) 점검 예정 안내"
-      ],
-      "summarySource": "rules"
-    },
-    {
-      "id": "roadnine-474f5a4adecc",
-      "game": "로드나인",
-      "kind": "coupon",
-      "status": "쿠폰",
-      "tone": "green",
-      "title": "11월 카카오톡 및 페이스북 정기 쿠폰 중복 사용 관련 안내",
-      "detail": "ALL CLASS MMORPG 로드나인 안녕하세요. 로드나인 운영팀입니다. 11월 18일에 제공된 카카오톡 정기 쿠폰과 대만 권역에서 사용할 수 있는 페이스북 정기 쿠폰을 동일 계정에서 중복으로 사용할 수 있는 현상이 확인되어 안내드립니다. 쿠폰 중복 사용 오류는 현재 수정이 완료된…",
-      "time": "11/20 17:35",
-      "source": "remote",
-      "barotemId": "3484",
-      "timestamp": "2026-11-20T17:35:39+09:00",
-      "url": "https://page.onstove.com/l9/global/view/14642048",
-      "summary": [
-        "쿠폰 · 11/20 17:35",
-        "11월 카카오톡 및 페이스북 정기 쿠폰 중복 사용 관련 안내"
-      ],
-      "summarySource": "rules"
-    },
-    {
-      "id": "roadnine-4419874924ec",
-      "game": "로드나인",
-      "kind": "coupon",
-      "status": "쿠폰",
-      "tone": "green",
-      "title": "리:메이크 서버 ‘하칸’ BEST 파트너 크리에이터 투표 일시 중단 및 쿠폰 재발급 안내",
-      "detail": "ALL CLASS MMORPG 로드나인 안녕하세요. 로드나인 운영팀입니다. 리:메이크 서버 ‘하칸’ BEST 파트너 크리에이터 이벤트에서 투표 참여 보상으로 획득한 쿠폰을 사용할 수 없는 현상이 확인되어 안내드립니다. 해당 현상을 수정하기 위해 11월 20일 17시부터 약 10분간 투…",
-      "time": "11/20 17:00",
-      "source": "remote",
-      "barotemId": "3484",
-      "timestamp": "2026-11-20T17:00:02+09:00",
-      "url": "https://page.onstove.com/l9/global/view/14641983",
-      "summary": [
-        "쿠폰 · 11/20 17:00",
-        "리:메이크 서버 ‘하칸’ BEST 파트너 크리에이터 투표 일시 중단 및 쿠폰 재발급 안내"
-      ],
-      "summarySource": "rules"
-    },
-    {
-      "id": "dokkaebi-f56930631269",
-      "game": "도깨비의세계",
-      "kind": "coupon",
-      "status": "쿠폰",
-      "tone": "green",
-      "title": "[내용수정] 도깨비의세계 쿠폰 종합 안내",
-      "detail": "카카오게임즈 공지에서 감지된 새 글",
-      "time": "10/11 11:30",
-      "source": "remote",
-      "barotemId": "4112",
-      "timestamp": "2026-10-11T11:30:00+09:00",
-      "url": "https://bbs.kakaogames.com/ko/1329429/notice/detail?id=7646",
-      "summary": [
-        "쿠폰 · 10/11 11:30",
-        "도깨비의세계 쿠폰 종합 안내"
-      ],
-      "summarySource": "rules"
-    },
-    {
-      "id": "roadnine-ceffadc19eea",
-      "game": "로드나인",
-      "kind": "coupon",
-      "status": "쿠폰",
-      "tone": "green",
-      "title": "로드나인 카카오톡 채널 웰컴 쿠폰 지급 안내 (7/7 10:42, 추가)",
-      "detail": "ALL CLASS MMORPG 로드나인 안녕하세요. GM 유바르입니다. 1주년을 맞아 로드나인 카카오톡 채널에서 신규/복귀 로드님들을 위한 “웰컴 쿠폰”이 제공됩니다! 해당 쿠폰은 신규/복귀 로드님들의 성장에 꼭 필요한 아이템으로 구성하였으며 로드나인 카카오톡 채널을 통해 상시로 제공…",
-      "time": "06/26 13:00",
-      "source": "remote",
-      "barotemId": "3484",
-      "timestamp": "2025-06-26T13:00:01+09:00",
-      "url": "https://page.onstove.com/l9/global/view/10817230",
-      "summary": [
-        "1주년을 맞아 로드나인 카카오톡 채널에서 신규/복귀 로드님들을 위한 “웰컴 쿠폰”이 제공됩니다!"
-      ],
-      "summarySource": "rules"
-    },
-    {
-      "id": "cpbv26-a2290dea46fe",
-      "game": "컴투스프로야구V26",
-      "kind": "maint",
-      "status": "완료",
-      "tone": "green",
-      "title": "[안내] V.5.08.00 업데이트 점검 안내 [12/16(수) 14:30 점검 조기 종료]",
-      "detail": "컴투스프로야구V26 공식 커뮤니티에서 감지된 새 글",
-      "time": "",
-      "source": "remote",
-      "barotemId": "3683",
-      "url": "https://cpbv-community.com2us.com/board/1/324854",
-      "summary": [
-        "12/16(수) 14:30 V.5.08.00 업데이트 점검 조기 종료 완료",
-        "최신 버전(V.5.08.00) 앱 업데이트 후 게임 정상 접속 가능"
-      ],
-      "summarySource": "gemini"
-    },
-    {
-      "id": "cpbv26-451f15580bdf",
-      "game": "컴투스프로야구V26",
-      "kind": "maint",
-      "status": "완료",
-      "tone": "green",
-      "title": "[안내] 12/14(월) 업데이트 사전 점검 안내 [12/14(월) 13:30 점검 완료]",
-      "detail": "컴투스프로야구V26 공식 커뮤니티에서 감지된 새 글",
-      "time": "",
-      "source": "remote",
-      "barotemId": "3683",
-      "url": "https://cpbv-community.com2us.com/board/1/324517",
-      "summary": [
-        "점검 · 완료",
-        "12/14(월) 업데이트 사전 점검 안내 [12/14(월) 13:30 점검 완료]"
       ],
       "summarySource": "rules"
     }

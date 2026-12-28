@@ -1,8 +1,27 @@
 {
-  "generatedAt": "2026-12-28T20:00:37+09:00",
-  "lastCheckedAt": "2026-12-28T20:00:37+09:00",
+  "generatedAt": "2026-12-28T21:10:28+09:00",
+  "lastCheckedAt": "2026-12-28T21:10:28+09:00",
   "source": "scraper",
   "alerts": [
+    {
+      "id": "eclipse-ad0b74c793e2",
+      "game": "이클립스:더 어웨이크닝",
+      "kind": "live",
+      "status": "라이브",
+      "tone": "amber",
+      "title": "12/28 이PD의 LIVE 방송 다시보기 안내",
+      "detail": "MMORPG의 새로운 기준 안녕하세요. 입니다. 라이브 방송에 함께해 주신 구원자님들께 진심으로 감사드립니다. 방송을 놓치셨거나 다시 보고 싶으신 구원자님들을 위해 다시보기 영상과 쿠폰 번호를 안내해 드립니다. 🎬 이PD의 LIVE 방송 다시보기 안내 💝 LIVE 깜짝 보상 안내 보상…",
+      "time": "12/28 21:01",
+      "source": "remote",
+      "barotemId": "4076",
+      "timestamp": "2026-12-28T21:01:44+09:00",
+      "url": "https://page.onstove.com/eclipse/kr/view/14699703",
+      "summary": [
+        "방송 · 12/28 21:01",
+        "12/28 이PD의 LIVE 방송 다시보기 안내"
+      ],
+      "summarySource": "rules"
+    },
     {
       "id": "lineage-m-905c64912b25",
       "game": "리니지M",
@@ -2253,25 +2272,6 @@
       "summary": [
         "공지 · 12/01 20:50",
         "신서버 기념! 초보의 길! (~12/30 정기 점검 전)"
-      ],
-      "summarySource": "rules"
-    },
-    {
-      "id": "dokkaebi-316720987562",
-      "game": "도깨비의세계",
-      "kind": "maint",
-      "status": "새 소식",
-      "tone": "neutral",
-      "title": "[이세 서버 전용] 신서버 기념! 성장의 길! (~12/30 정기 점검 전)",
-      "detail": "카카오게임즈 이벤트에서 감지된 새 글",
-      "time": "12/01 20:50",
-      "source": "remote",
-      "barotemId": "4112",
-      "timestamp": "2026-12-01T20:50:00+09:00",
-      "url": "https://bbs.kakaogames.com/ko/1329429/event/detail?id=3814",
-      "summary": [
-        "공지 · 12/01 20:50",
-        "신서버 기념! 성장의 길! (~12/30 정기 점검 전)"
       ],
       "summarySource": "rules"
     }

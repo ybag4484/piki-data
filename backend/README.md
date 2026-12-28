@@ -15,7 +15,7 @@
 backend/
 ├── app.py              # FastAPI: /api/alerts · /api/coupons · /api/schedules · /api/devices/register
 ├── scraper.py          # 스크래퍼 실행/CLI: 정적 JSON export + DB 저장 + 새 소식 푸시 (--games 필터)
-├── games_registry.json # 30게임 레지스트리: 랭킹 근거·공식 URL·엔드포인트·플랫폼·상태
+├── games_registry.json # 31게임 레지스트리: 랭킹 근거·공식 URL·엔드포인트·플랫폼·상태
 ├── db.py               # SQLite 래퍼 (stdlib sqlite3)
 ├── push.py             # Expo Push API 발송 + FCM HTTP v1 스텁(선택)
 ├── adapters/           # 플랫폼별 공식 공지 어댑터 (netmarble_forum·stove·kakaogames·plaync·com2us·html_board·mapleland_rsc·daum_cafe·registry)
@@ -164,16 +164,16 @@ docker run -p 8080:8080 -v piki_data:/data -e PIKI_DB_PATH=/data/piki.sqlite3 pi
 
 ---
 
-## 공식 공지 수집 — 플랫폼 어댑터 + 30게임 레지스트리
+## 공식 공지 수집 — 플랫폼 어댑터 + 31게임 레지스트리
 
-`backend/games_registry.json` 이 **단일 설정 소스**입니다. 30개 게임의 이름·바로템 ID·랭킹 근거·공식 URL·엔드포인트·상태(`live`/`partial`/`blocked`/`pending`)가 들어 있고,
+`backend/games_registry.json` 이 **단일 설정 소스**입니다. 31개 게임의 이름·바로템 ID·랭킹 근거·공식 URL·엔드포인트·상태(`live`/`partial`/`blocked`/`pending`)가 들어 있고,
 `backend/adapters/registry.py` 가 이 레지스트리를 읽어 플랫폼별 어댑터를 만듭니다.
-같은 플랫폼에 속한 게임은 config(게시판 번호·서비스명·appId 등)만 바꾸면 되므로 30게임이 모두 같은 코드를 공유합니다.
+같은 플랫폼에 속한 게임은 config(게시판 번호·서비스명·appId 등)만 바꾸면 되므로 31게임이 모두 같은 코드를 공유합니다.
 
 | 플랫폼 어댑터 | 파일 | 사용하는 공개 엔드포인트 | 해당 게임 |
 |---|---|---|---|
 | `netmarble_forum` | `adapters/netmarble_forum.py` | `GET https://forum.netmarble.com/api/game/{gameCode}/official/forum/{forumId}/article/list?rows=15&start=0&viewType=pv&menuSeq={n}&sort=NEW` | SOL:enchant, RF온라인 넥스트 |
-| `stove` | `adapters/stove.py` | `GET https://api.onstove.com/cwms/v3.0/article_group/BOARD/{board_seq}/article/list?...` (cwms v3) | 로드나인 |
+| `stove` | `adapters/stove.py` | `GET https://api.onstove.com/cwms/v3.0/article_group/BOARD/{board_seq}/article/list?...` (cwms v3) | 로드나인, 이클립스:더 어웨이크닝 |
 | `kakaogames` | `adapters/kakaogames.py` | `GET https://web-api.kakaogame.com/supportreal/v2/notice?...` · `.../v2/event?...` | 도깨비의세계 |
 | `kakao_news_api` | `adapters/kakaogames.py` | `GET https://poe2.kakaogames.com/internal-api/news?sort=new&limit=24&offset=0&include[]=relatedLanguages` | 패스 오브 엑자일 2 |
 | `com2us_zeus` | `adapters/com2us.py` | `GET https://zeus.com2us.com/api/posts?boardId={1,14}&page=1&pageSize=12&limit=12&sortBy=latest` | 제우스:오만의 신 |
@@ -189,14 +189,15 @@ docker run -p 8080:8080 -v piki_data:/data -e PIKI_DB_PATH=/data/piki.sqlite3 pi
 - API/HTML 에서 제목·글 ID·원문 URL·게시 시각(`timestamp`, KST)·본문 미리보기(`detail`)·요약 bullet(`summary`)을 뽑아 `ParsedAlert` 로 변환합니다.
   시각 표기는 `time`(예: `12/23 20:58`), 정렬용은 `timestamp`(ISO 8601)입니다.
 
-### 30게임 선정 근거 (2026-12-26 확인)
+### 31게임 선정 근거 (2026-12-26 확인 · 2026-12-28 이클립스 추가)
 
 - **바로템 HOT 10**: 2026-12-26 수집분 기준 (1위 리니지M … 10위 천상비M2).
 - **아이템매니아 거래순위**: `https://www.itemmania.com/game-info/rank` 의 `거래순위 TOP 30` 표(2026. 12. 26.(토) 당일, '더보기 (30위 까지)' 확장해 직접 확인).
 - **선정 규칙**: 바로템 HOT 10 전원 + 초기 5종(RF온라인 넥스트 포함) + 아이템매니아 당일 거래순위 상위 24위 중 중복 제외 19종 = **정확히 30종**.
   (HOT 10 중 아이템매니아 거래순위와 겹치는 5종: 리니지M·리니지 클래식·아이온2·도깨비의세계·제우스:오만의 신 → 둘 다 근거)
+- **사용자 추가(2026-12-28)**: 이클립스:더 어웨이크닝(바로템 4076, STOVE `eclipse/kr`) 1종 추가 → **총 31종**.
 
-### 30게임 상태표
+### 31게임 상태표
 
 | # | 게임 | 바로템 ID | 순위 근거 | 플랫폼 | 상태 |
 |---|---|---|---|---|---|
@@ -230,9 +231,10 @@ docker run -p 8080:8080 -v piki_data:/data -e PIKI_DB_PATH=/data/piki.sqlite3 pi
 | 28 | 리니지 (리마스터) | 2413 | 아이템매니아 22 | plaync | **live** |
 | 29 | 마비노기 모바일 | 3677 | 아이템매니아 23 | — | pending |
 | 30 | 메이플스토리 클래식월드(글로벌) | 4150 | 아이템매니아 24 | — | pending |
+| 31 | 이클립스:더 어웨이크닝 | 4076 | 사용자 추가 (2026-12-28) | stove | **live** |
 
 상태 정의
-- **live** (20종): 공개 엔드포인트에서 HTTP 200 + 실제 공지 제목 ≥1건 파싱 확인. JSON API 10종(리니지M·리니지 클래식·아이온2·로드나인·SOL:enchant·도깨비의세계·제우스·RF온라인 넥스트·POE2·리니지(리마스터); plaync 4종 포함) + SSR HTML/RSC 10종(컴투스프로야구V26·메이플스토리·로스트아크·메이플랜드·던전앤파이터·와우 포에버·디아블로2 레저렉션·마비노기·서든어택·오딘 다음카페).
+- **live** (21종): 공개 엔드포인트에서 HTTP 200 + 실제 공지 제목 ≥1건 파싱 확인. JSON API 11종(리니지M·리니지 클래식·아이온2·로드나인·SOL:enchant·도깨비의세계·제우스·RF온라인 넥스트·POE2·리니지(리마스터)·이클립스:더 어웨이크닝; plaync 4종 포함) + SSR HTML/RSC 10종(컴투스프로야구V26·메이플스토리·로스트아크·메이플랜드·던전앤파이터·와우 포에버·디아블로2 레저렉션·마비노기·서든어택·오딘 다음카페).
   - **오딘: 발할라 라이징**은 다음카페 공식 게임카페(오딘: 발할라 라이징) 공지사항(`https://m.cafe.daum.net/odin/CT9G`)·업데이트(`https://m.cafe.daum.net/odin/DEH7`) 게시판의 모바일 SSR HTML 내장 글 목록을 파싱합니다(로그인·캡차 없이 200, 한국어 공지 제목·날짜·원문 링크 확인).
 - **partial** (0종): 없음.
 - **blocked** (4종): 공개 수집 경로가 막혀 있음.
@@ -277,8 +279,8 @@ docker run -p 8080:8080 -v piki_data:/data -e PIKI_DB_PATH=/data/piki.sqlite3 pi
 
 ```bash
 cd backend
-python3 scraper.py --list-games                 # 30게임 + 상태 요약
-python3 scraper.py --dry-run                    # 활성 20종 전부 (파일 안 씀)
+python3 scraper.py --list-games                 # 31게임 + 상태 요약
+python3 scraper.py --dry-run                    # 활성 21종 전부 (파일 안 씀)
 python3 scraper.py --dry-run --games sol-enchant,roadnine,poe2   # 특정 게임만
 python3 scraper.py --export ../public           # 정적 JSON 갱신 (기존과 id 병합)
 ```
@@ -377,7 +379,7 @@ SSR HTML 사이트는 `html_board` 의 `item_selector`/`link_regex`/`title_selec
 # 문법 검사 (의존성 설치 없이 가능)
 python3 -m py_compile backend/*.py backend/adapters/*.py
 
-# 30게임 레지스트리 상태 요약
+# 31게임 레지스트리 상태 요약
 cd backend && python scraper.py --list-games
 
 # 수집 결과 미리보기 (네트워크 필요, 파일 쓰지 않음)

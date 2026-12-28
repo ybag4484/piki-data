@@ -113,7 +113,7 @@ export function GamesTab({
     });
   };
 
-  // ----- 자동 수집 게임 (backend/games_registry.json 의 live/partial 20개) -----
+  // ----- 자동 수집 게임 (backend/games_registry.json 의 live/partial 21개) -----
   const source = useMemo(() => {
     const q = query.trim();
     if (q) {

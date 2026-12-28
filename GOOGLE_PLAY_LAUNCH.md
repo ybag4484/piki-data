@@ -208,7 +208,7 @@ npm run eas:production          # eas build --platform android --profile product
 
 - [ ] 앱 아이콘·스플래시(어두운 배경 + 참새) 정상 표시
 - [ ] 알림판: 필터 칩(전체/점검/라이브/쿠폰), `내용 요약 보기` 펼침, `공지 원문 보기` 외부 브라우저 열림
-- [ ] 게임 관리: 내 게임 줄 탭 → 점검/라이브/쿠폰 스위치, 게임 삭제 확인, 자동 수집 게임 20개 검색·초성 칩·추가/빼기
+- [ ] 게임 관리: 내 게임 줄 탭 → 점검/라이브/쿠폰 스위치, 게임 삭제 확인, 자동 수집 게임 21개 검색·초성 칩·추가/빼기
 - [ ] 쿠폰함: 코드 입력 저장 → 코드/복사 버튼 탭 → Android 클립보드 복사 토스트, 사용 완료 체크, 삭제
 - [ ] `?` 사용 설명 모달 4단계 정상 표시
 - [ ] 하단 AdMob **테스트 배너** 표시(개발 빌드) — 내비게이션 바를 가리지 않음
@@ -240,7 +240,7 @@ npm run eas:production          # eas build --platform android --profile product
 
 ■ 이런 걸 해요
 · 알림판 — 정기·임시·연장 점검(시작/종료), 라이브 방송 요약, 새 쿠폰을 한눈에
-· 게임 관리 — 10분마다 자동 수집되는 게임 20개 중 원하는 게임을 검색해 추가, 게임별 점검·라이브·쿠폰 알림 스위치
+· 게임 관리 — 10분마다 자동 수집되는 게임 21개 중 원하는 게임을 검색해 추가, 게임별 점검·라이브·쿠폰 알림 스위치
 · 쿠폰함 — 쿠폰 코드를 누르면 복사, 사용 완료 체크, 마감일 표시
 · 10분 자동 확인 — 공식 공지 게시판을 10분마다 확인해 새 소식을 모아요
 
@@ -348,7 +348,7 @@ apps/piki-android/
 ├── assets/                       # icon · adaptive-icon · play-store-icon-512 · feature-graphic-1024x500
 ├── src/
 │   ├── theme.ts / types.ts / utils.ts / storage.ts / api.ts / notifications.ts
-│   ├── data/supportedGames.json  # 자동 수집 지원 게임 20개 (backend/games_registry.json live/partial)
+│   ├── data/supportedGames.json  # 자동 수집 지원 게임 21개 (backend/games_registry.json live/partial)
 │   ├── data/seedAlerts.ts        # 첫 실행용 검증 데이터 (개인정보 없음)
 │   └── components/               # Header · HeroCard · AlertBoard · GamesTab · CouponsTab · GuideModal · AdBanner · ui
 ├── backend/                      # FastAPI + SQLite + APScheduler + 스타터 어댑터 + README.md

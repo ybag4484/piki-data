@@ -1239,7 +1239,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--list-games",
         action="store_true",
-        help="games_registry.json 의 30개 게임과 상태를 출력하고 종료",
+        help="games_registry.json 의 31개 게임과 상태를 출력하고 종료",
     )
     args = parser.parse_args(argv)
 

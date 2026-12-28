@@ -1,7 +1,7 @@
-"""플랫폼별 공식 공지 어댑터 모음 (30게임 — games_registry.json 기반).
+"""플랫폼별 공식 공지 어댑터 모음 (31게임 — games_registry.json 기반).
 
 - `get_adapters(game_ids=None)` : 활성(live/partial) 게임 어댑터 목록 (원하면 id 로 필터)
-- `list_games()` : 레지스트리의 30개 게임 메타데이터
+- `list_games()` : 레지스트리의 31개 게임 메타데이터
 - 개별 플랫폼 모듈: netmarble_forum / stove / kakaogames / plaync / com2us / html_board
 - 기존 5개 스타터 모듈(sol_enchant·roadnine·rf_next·zeus·dokkaebi)은 호환용 이름을 그대로 노출합니다.
 """

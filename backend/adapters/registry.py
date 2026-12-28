@@ -1,4 +1,4 @@
-"""30개 게임 레지스트리(games_registry.json) 로더 + 플랫폼 어댑터 빌더.
+"""31개 게임 레지스트리(games_registry.json) 로더 + 플랫폼 어댑터 빌더.
 
 - games_registry.json 이 단일 설정 소스입니다 (게임명·바로템 ID·랭킹 근거·공식 URL·엔드포인트·상태).
 - 같은 플랫폼(Netmarble Forum / STOVE / Kakao Games / PlayNC / Com2us Zeus / SSR HTML 게시판)에

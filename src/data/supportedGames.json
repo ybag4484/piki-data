@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-26",
+  "fetchedAt": "2026-12-28",
   "source": "backend/games_registry.json — 자동 수집 대상(status live/partial)만 추출",
   "games": [
     {
@@ -161,6 +161,14 @@
       "status": "live",
       "platform": "plaync",
       "note": "플레이nc 커뮤니티 JSON API (service=lineage1, board=notice)"
+    },
+    {
+      "id": "4076",
+      "name": "이클립스:더 어웨이크닝",
+      "group": "ㅇ",
+      "status": "live",
+      "platform": "stove",
+      "note": "STOVE cwms v3 JSON API — 게시판 146438 공지사항 / 146439 이벤트 안내 / 146698 개발자 노트 / 148603 이PD LIVE (사용자 추가 게임)"
     }
   ]
 }

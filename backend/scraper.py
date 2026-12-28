@@ -578,6 +578,22 @@ def make_gemini_summarizer() -> GeminiSummarizer | None:
     return GeminiSummarizer(api_key, model=model, timeout=timeout, max_calls=max_calls)
 
 
+def _rules_lines_look_clean(lines: list[str], max_items: int = MAX_SUMMARY_ITEMS) -> bool:
+    """이미 rules 로 저장된 요약 줄이 정제된 상태인지 (인사말·쿠폰 코드·너무 긴 줄이 없는지)"""
+    if not lines or len(lines) > max_items:
+        return False
+    for line in lines:
+        if len(str(line).strip()) < 4:
+            return False
+        if COUPON_CODE_TOKEN_RE.search(line):
+            return False
+        if _is_boilerplate_line(line):
+            return False
+        if len(line) > MAX_SUMMARY_LEN + 1:
+            return False
+    return True
+
+
 def _gemini_source_text(alert: dict[str, Any]) -> str:
     """Gemini 프롬프트에 넣을 본문 재료 — 현재 요약 줄 + 본문 발췌(detail)"""
     parts = [*_summary_as_lines(alert.get("summary")), str(alert.get("detail") or "")]
@@ -646,18 +662,21 @@ def refine_alert_summaries(
                 stats["cached_gemini"] += 1
                 continue
             if prev_source == "rules" and _has_summary_lines(prev_summary) and not _has_summary_lines(own_summary):
-                alert["summary"] = _summary_as_lines(prev_summary)[:max_items]
-                alert["summarySource"] = "rules"
-                pending.append((alert, _gemini_source_text(alert), True))
-                continue
+                prev_lines = _summary_as_lines(prev_summary)[:max_items]
+                if _rules_lines_look_clean(prev_lines, max_items):
+                    alert["summary"] = prev_lines
+                    alert["summarySource"] = "rules"
+                    pending.append((alert, _gemini_source_text(alert), True))
+                    continue
 
+        own_lines = _summary_as_lines(own_summary)
         had_summary = _has_summary_lines(own_summary)
-        if own_source == "rules" and had_summary:
-            # 이미 규칙 요약이 있으면 그대로 유지 (다음 Gemini 백필 후보로만 등록)
-            alert["summary"] = _summary_as_lines(own_summary)[:max_items]
+        if own_source == "rules" and had_summary and _rules_lines_look_clean(own_lines[:max_items], max_items):
+            # 이미 정제된 규칙 요약이 있으면 그대로 유지 (다음 Gemini 백필 후보로만 등록)
+            alert["summary"] = own_lines[:max_items]
             alert["summarySource"] = "rules"
         else:
-            # 즉시 규칙 요약 — 비어 있지 않게 보장
+            # 즉시 규칙 요약 — 비어 있지 않게 보장 (rules 로 저장돼 있어도 인사말·코드가 섞였으면 다시 정제)
             alert["summary"] = build_rules_summary(alert, max_items=max_items)
             alert["summarySource"] = "rules"
         pending.append((alert, _gemini_source_text(alert), had_summary))

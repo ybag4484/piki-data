@@ -381,6 +381,27 @@ class RefineSummariesTests(unittest.TestCase):
         self.assertEqual(alerts[1]["summary"], ["쿠폰 · 예정 · 12/27 20:00", "라이브 쿠폰 안내"])
         self.assertNotIn("LNONAIRNOW1", "\n".join(alerts[1]["summary"]))
 
+    def test_dirty_rules_lines_are_rebuilt(self):
+        # rules 소스로 저장돼 있어도 인사말·쿠폰 코드가 섞여 있으면 다시 정제한다
+        alert = _alert(
+            "rules-dirty",
+            "coupon",
+            "[RF 온라인 넥스트] 개발자 노트 #19",
+            [
+                "안녕하세요, RF 온라인 넥스트 개발실입니다.",
+                "쿠폰 코드: XMAS2026",
+                "거리마다 반짝이는 불빛이 하나둘 켜지며, 어느덧 한 해의 끝자락인 12월이 찾아왔습니다.",
+            ],
+            summarySource="rules",
+            detail="쿠폰 코드: XMAS2026 · 안녕하세요, RF 온라인 넥스트 개발실입니다. 거리마다 반짝이는 불빛이 하나둘 켜지며, 어느덧 한 해의 끝자락인 12월이 찾아왔습니다.",
+        )
+        scraper.refine_alert_summaries([alert])
+        self.assertEqual(alert["summarySource"], "rules")
+        joined = "\n".join(alert["summary"])
+        self.assertNotIn("안녕하세요", joined)
+        self.assertNotIn("XMAS2026", joined)
+        self.assertIn("거리마다 반짝이는 불빛", joined)
+
     def test_backfill_existing_alerts_missing_summary_within_max_calls(self):
         base = datetime(2026, 12, 26, 9, 0, tzinfo=timezone(timedelta(hours=9)))
         alerts = []

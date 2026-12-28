@@ -1,8 +1,38 @@
 {
-  "generatedAt": "2026-12-28T09:20:28+09:00",
-  "lastCheckedAt": "2026-12-28T09:20:28+09:00",
+  "generatedAt": "2026-12-28T17:00:35+09:00",
+  "lastCheckedAt": "2026-12-28T17:00:35+09:00",
   "source": "scraper",
   "alerts": [
+    {
+      "id": "aion2-7da8451f6f79",
+      "game": "아이온2",
+      "kind": "maint",
+      "status": "예정",
+      "tone": "amber",
+      "title": "[안내] AION2 정기점검 사전 안내",
+      "detail": "안녕하세요, 아이온2입니다.",
+      "time": "12/28 17:00",
+      "source": "remote",
+      "barotemId": "3839",
+      "timestamp": "2026-12-28T17:00:00+09:00",
+      "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b321700792f576aeb656614",
+      "summary": []
+    },
+    {
+      "id": "lineage-9dc6cd6abede",
+      "game": "리니지 (리마스터)",
+      "kind": "maint",
+      "status": "새 소식",
+      "tone": "neutral",
+      "title": "12월 30일(수) 정기 점검 안내",
+      "detail": "리니지 고객님, 안녕하세요. 리니지는 안정된 서비스를 제공하기 위해 매주 정기 점검을 진행하고 있습니다.",
+      "time": "12/28 17:00",
+      "source": "remote",
+      "barotemId": "2413",
+      "timestamp": "2026-12-28T17:00:00+09:00",
+      "url": "https://lineage.plaync.com/board/notice/view?articleId=6b321700792f576aeb65661f",
+      "summary": []
+    },
     {
       "id": "dk-20261226-coupon",
       "game": "도깨비의세계",

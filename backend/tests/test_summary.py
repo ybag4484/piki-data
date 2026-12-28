@@ -10,6 +10,7 @@ import json
 import sys
 import tempfile
 import unittest
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unittest import mock
 
@@ -140,8 +141,9 @@ class GeminiParseTests(unittest.TestCase):
         self.assertTrue(scraper.should_gemini_summarize(_alert("a", "live")))
         self.assertTrue(scraper.should_gemini_summarize(_alert("b", "maint", "[안내] 점검 연장 안내")))
         self.assertTrue(scraper.should_gemini_summarize(_alert("c", "maint", "12월 업데이트 점검 안내")))
-        self.assertFalse(scraper.should_gemini_summarize(_alert("d", "maint", "12월 23일(수) 정기점검 안내")))
-        self.assertFalse(scraper.should_gemini_summarize(_alert("e", "coupon", "새 쿠폰 공개")))
+        # 일반 정기점검과 쿠폰 공지도 모두 Gemini 요약 대상
+        self.assertTrue(scraper.should_gemini_summarize(_alert("d", "maint", "12월 23일(수) 정기점검 안내")))
+        self.assertTrue(scraper.should_gemini_summarize(_alert("e", "coupon", "새 쿠폰 공개")))
 
     def test_summarizer_calls_api_and_parses(self):
         calls: list[tuple] = []
@@ -204,18 +206,22 @@ class GeminiParseTests(unittest.TestCase):
 
 
 class RefineSummariesTests(unittest.TestCase):
-    def test_cleans_dirty_and_blanks_empty(self):
+    def test_cleans_dirty_and_falls_back_to_clean_rules_summary(self):
         alerts = [
             _alert("a1", "maint", "12월 23일 정기점검 안내", ["안녕하세요.", "리니지M – UNBREAKABLE: 불굴의 의지"]),
             _alert("a2", "live", "12/27 라이브 방송 안내", ["12/27 20:00 라이브 방송 시작, 쿠폰 지급 예정"]),
         ]
         stats = scraper.refine_alert_summaries(alerts)
-        self.assertEqual(alerts[0]["summary"], [])
-        self.assertNotIn("summarySource", alerts[0])
+        # 인사말·슬로건만 있던 알림도 빈 요약 대신 종류·상태·일시 + 제목 폴백 요약을 갖는다
+        self.assertEqual(alerts[0]["summary"], ["점검 · 예정 · 12/27 20:00", "12월 23일 정기점검 안내"])
+        self.assertEqual(alerts[0]["summarySource"], "rules")
         self.assertEqual(alerts[1]["summary"], ["12/27 20:00 라이브 방송 시작, 쿠폰 지급 예정"])
         self.assertEqual(alerts[1]["summarySource"], "rules")
-        self.assertEqual(stats["rules"], 1)
-        self.assertEqual(stats["empty"], 1)
+        self.assertEqual(stats["rules"], 2)
+        self.assertEqual(stats["empty"], 0)
+        joined0 = "\n".join(alerts[0]["summary"])
+        self.assertNotIn("안녕하세요", joined0)
+        self.assertNotIn("UNBREAKABLE", joined0)
 
     def test_curated_cache_never_overwritten_even_with_gemini(self):
         prev = {
@@ -281,17 +287,176 @@ class RefineSummariesTests(unittest.TestCase):
         self.assertEqual(alerts3[0]["summarySource"], "rules")
         self.assertEqual(alerts3[0]["summary"], ["12/27 20:00 라이브 방송 시작, 신규 콘텐츠 공개"])
 
-    def test_coupon_alerts_never_sent_to_gemini(self):
+    def test_coupon_alerts_sent_to_gemini_and_coupon_codes_stripped(self):
         gemini = mock.Mock()
         gemini.enabled.return_value = True
+        gemini.summarize.return_value = [
+            "쿠폰 코드: LNONAIRNOW1 · LORDTOGETHER2",
+            "사용 기한은 12/31 23:59까지, 게임 내 우편함으로 보상 지급",
+            "보상: 크레딧 500만 · 무기명 신용 주화 2,000",
+        ]
         alerts = [_alert("c-1", "coupon", "새 쿠폰 공개 안내", ["새 쿠폰 코드가 공개되었습니다 사용해 보세요"])]
-        scraper.refine_alert_summaries(alerts, gemini=gemini)
-        gemini.summarize.assert_not_called()
+        stats = scraper.refine_alert_summaries(alerts, gemini=gemini)
+        gemini.summarize.assert_called_once()
+        self.assertEqual(alerts[0]["summarySource"], "gemini")
+        self.assertEqual(stats["gemini"], 1)
+        joined = "\n".join(alerts[0]["summary"])
+        self.assertNotIn("LNONAIRNOW1", joined)
+        self.assertNotIn("LORDTOGETHER2", joined)
+        self.assertIn("사용 기한은 12/31 23:59까지", joined)
+        self.assertIn("보상: 크레딧 500만", joined)
 
-    def test_no_summary_key_stays_absent(self):
-        alerts = [_alert("plain-1", "maint", "12월 23일 정기점검 안내")]
+    def test_regular_maint_alert_uses_gemini(self):
+        gemini = mock.Mock()
+        gemini.enabled.return_value = True
+        gemini.summarize.return_value = ["12/30(수) 06:00~09:00 정기점검, 점검 중 접속 불가"]
+        alerts = [_alert("m-1", "maint", "12월 30일(수) 정기점검 안내", [])]
+        stats = scraper.refine_alert_summaries(alerts, gemini=gemini)
+        gemini.summarize.assert_called_once()
+        self.assertEqual(alerts[0]["summarySource"], "gemini")
+        self.assertEqual(alerts[0]["summary"], ["12/30(수) 06:00~09:00 정기점검, 점검 중 접속 불가"])
+        self.assertEqual(stats["gemini"], 1)
+
+    def test_missing_summary_immediately_gets_fallback_rules_summary(self):
+        alerts = [
+            _alert("plain-1", "maint", "12월 23일 정기점검 안내"),
+            _alert("plain-2", "coupon", "12월 30일 Ctrl+Z 쿠폰 안내", time="12/26 기준", status="진행 중"),
+            _alert("plain-3", "live", "[안내] 12/24 라이브 방송 안내", status="라이브"),
+        ]
+        stats = scraper.refine_alert_summaries(alerts)  # GEMINI_API_KEY 없음
+        for alert in alerts:
+            self.assertTrue(alert["summary"], alert["id"])
+            self.assertEqual(alert["summarySource"], "rules")
+            self.assertLessEqual(len(alert["summary"]), 3)
+        self.assertEqual(alerts[0]["summary"], ["점검 · 예정 · 12/27 20:00", "12월 23일 정기점검 안내"])
+        self.assertEqual(alerts[1]["summary"], ["쿠폰 · 진행 중 · 12/26 기준", "12월 30일 Ctrl+Z 쿠폰 안내"])
+        self.assertEqual(alerts[2]["summary"], ["방송 · 12/27 20:00", "12/24 라이브 방송 안내"])
+        self.assertEqual(stats["rules"], 3)
+        self.assertEqual(stats["empty"], 0)
+
+    def test_fallback_clean_non_empty_for_html_and_code_titles(self):
+        alerts = [
+            _alert(
+                "h-1",
+                "maint",
+                "[안내] 12월 30일 <b>정기점검</b> 안내 (수정)",
+                ["<p>안녕하세요.</p>"],
+                detail="<p>운영팀입니다.</p>",
+            ),
+            _alert("h-2", "coupon", "WELCOME2026 쿠폰 공개", [], detail=""),
+        ]
         scraper.refine_alert_summaries(alerts)
-        self.assertNotIn("summary", alerts[0])
+        self.assertEqual(alerts[0]["summary"], ["점검 · 예정 · 12/27 20:00", "12월 30일 정기점검 안내"])
+        joined = "\n".join(alerts[0]["summary"])
+        for junk in ("<b>", "</b>", "<p>", "안녕하세요", "운영팀입니다", "[안내]", "(수정)"):
+            self.assertNotIn(junk, joined)
+        self.assertEqual(alerts[1]["summarySource"], "rules")
+        self.assertTrue(all(line.strip() for line in alerts[1]["summary"]))
+        self.assertIn("쿠폰 공개", "\n".join(alerts[1]["summary"]))
+        self.assertNotIn("WELCOME2026", "\n".join(alerts[1]["summary"]))
+
+    def test_rules_summary_from_detail_with_coupon_code_stripped(self):
+        alerts = [
+            _alert(
+                "coupon-detail",
+                "coupon",
+                "개발자 노트 #19 공개 · XMAS2026 쿠폰 지급",
+                [],
+                detail="쿠폰 XMAS2026 (~12/31 23:59) · 크레딧 500만 · 무기명 신용 주화 2,000 · 사이언 훈련소 입장권 등",
+            ),
+            _alert(
+                "coupon-codes-only",
+                "coupon",
+                "라이브 쿠폰 안내",
+                ["기존 서버 5종: LNONAIRNOW1 · LORDTOGETHER2", "하칸 서버 5종: LNHKONAIRNOW1"],
+            ),
+        ]
+        scraper.refine_alert_summaries(alerts)
+        self.assertEqual(
+            alerts[0]["summary"],
+            ["쿠폰 (~12/31 23:59) · 크레딧 500만 · 무기명 신용 주화 2,000 · 사이언 훈련소 입장권 등"],
+        )
+        self.assertEqual(alerts[0]["summarySource"], "rules")
+        self.assertNotIn("XMAS2026", "\n".join(alerts[0]["summary"]))
+        self.assertEqual(alerts[1]["summary"], ["쿠폰 · 예정 · 12/27 20:00", "라이브 쿠폰 안내"])
+        self.assertNotIn("LNONAIRNOW1", "\n".join(alerts[1]["summary"]))
+
+    def test_backfill_existing_alerts_missing_summary_within_max_calls(self):
+        base = datetime(2026, 12, 26, 9, 0, tzinfo=timezone(timedelta(hours=9)))
+        alerts = []
+        for i in range(6):
+            alerts.append(
+                _alert(
+                    f"old-{i}",
+                    "maint",
+                    f"12월 {20 + i}일 정기점검 안내",
+                    [],
+                    timestamp=(base + timedelta(hours=i)).isoformat(),
+                )
+            )
+        alerts.reverse()  # alerts.json 처럼 최신순으로 들어옴
+
+        def fake_post(url, payload, headers, timeout):
+            return {
+                "candidates": [
+                    {"content": {"parts": [{"text": '["점검 일정이 공지되었습니다"]'}]}}
+                ]
+            }
+
+        gemini = scraper.GeminiSummarizer("test-key", post_json=fake_post, max_calls=2)
+        stats = scraper.refine_alert_summaries(alerts, gemini=gemini)
+        self.assertEqual(gemini.calls, 2)  # GEMINI_MAX_CALLS 안에서만 호출
+        self.assertEqual(stats["gemini"], 2)
+        self.assertEqual(stats["rules"], 4)
+        # 요약이 없던 알림 중 최신 2건(old-5, old-4)이 Gemini 로 승격
+        gemini_ids = {a["id"] for a in alerts if a["summarySource"] == "gemini"}
+        self.assertEqual(gemini_ids, {"old-5", "old-4"})
+        for alert in alerts:
+            self.assertTrue(alert["summary"])
+            self.assertIn(alert["summarySource"], ("gemini", "rules"))
+            if alert["summarySource"] == "gemini":
+                self.assertEqual(alert["summary"], ["점검 일정이 공지되었습니다"])
+
+    def test_backfill_prioritizes_missing_summary_then_newest(self):
+        alerts = [
+            _alert("rules-old", "maint", "12월 20일 점검 안내", ["12월 20일 06:00~09:00 정기점검 진행"], summarySource="rules", timestamp="2026-12-20T09:00:00+09:00"),
+            _alert("missing-old", "maint", "12월 21일 점검 안내", [], timestamp="2026-12-21T09:00:00+09:00"),
+            _alert("missing-new", "maint", "12월 22일 점검 안내", [], timestamp="2026-12-22T09:00:00+09:00"),
+            _alert("rules-new", "maint", "12월 23일 점검 안내", ["12월 23일 06:00~09:00 정기점검 진행"], summarySource="rules", timestamp="2026-12-23T09:00:00+09:00"),
+        ]
+        gemini = mock.Mock()
+        gemini.enabled.return_value = True
+        gemini.summarize.return_value = ["AI 요약 결과입니다"]
+        scraper.refine_alert_summaries(alerts, gemini=gemini)
+        called_titles = [c.args[0]["title"] for c in gemini.summarize.call_args_list]
+        self.assertEqual(called_titles[:2], ["12월 22일 점검 안내", "12월 21일 점검 안내"])
+        self.assertEqual(called_titles[2:], ["12월 23일 점검 안내", "12월 20일 점검 안내"])
+
+    def test_backfill_keeps_curated_and_gemini_and_skips_them(self):
+        prev = {
+            "g-1": {"id": "g-1", "summary": ["1/6 개선: 도술 강화 통합", "1월 업데이트: 신규 지역 귀수사"], "summarySource": "gemini"},
+            "dk-1": {"id": "dk-1", "summary": DK_CURATED, "summarySource": "curated"},
+        }
+        alerts = [
+            _alert("g-1", "live", "라이브 안내", ["안녕하세요."], timestamp="2026-12-27T20:00:00+09:00"),
+            _alert("dk-1", "live", DK_TITLE, ["안녕하세요."], timestamp="2026-12-24T19:00:00+09:00"),
+            _alert("new-1", "maint", "12월 30일 정기점검 안내", [], timestamp="2026-12-28T09:00:00+09:00"),
+        ]
+        gemini = mock.Mock()
+        gemini.enabled.return_value = True
+        gemini.summarize.return_value = ["서버 점검은 12/30(수) 06:00~09:00 진행됩니다"]
+        stats = scraper.refine_alert_summaries(alerts, prev_by_id=prev, gemini=gemini)
+        self.assertEqual(alerts[0]["summary"], prev["g-1"]["summary"])
+        self.assertEqual(alerts[0]["summarySource"], "gemini")
+        self.assertEqual(alerts[1]["summary"], DK_CURATED)
+        self.assertEqual(alerts[1]["summarySource"], "curated")
+        self.assertEqual(alerts[2]["summarySource"], "gemini")
+        self.assertEqual(stats["cached_gemini"], 1)
+        self.assertEqual(stats["curated"], 1)
+        self.assertEqual(stats["gemini"], 1)
+        # curated/gemini 캐시는 Gemini 호출 없이 유지 → 호출은 요약 없던 new-1 한 건만
+        gemini.summarize.assert_called_once()
+        self.assertEqual(gemini.summarize.call_args.args[0]["id"], "new-1")
 
 
 class CleanExportFileTests(unittest.TestCase):
@@ -314,7 +479,8 @@ class CleanExportFileTests(unittest.TestCase):
             by_id = {a["id"]: a for a in after["alerts"]}
             self.assertEqual(by_id["dk-1"]["summary"], DK_CURATED)
             self.assertEqual(by_id["dk-1"]["summarySource"], "curated")
-            self.assertEqual(by_id["dirty-1"]["summary"], [])
+            self.assertEqual(by_id["dirty-1"]["summary"], ["쿠폰 · 예정 · 12/27 20:00", "12월 30일 Ctrl+Z 쿠폰 안내"])
+            self.assertEqual(by_id["dirty-1"]["summarySource"], "rules")
             self.assertEqual(by_id["good-1"]["summary"], ["12/27 20:00 라이브 방송 시작, 신규 콘텐츠 공개"])
             self.assertEqual(by_id["good-1"]["summarySource"], "rules")
             # 두 번째 실행은 변경 없음 (멱등)
@@ -387,6 +553,60 @@ class RunScrapeSummaryIntegrationTests(unittest.TestCase):
             self.assertEqual(entry["summary"], ["12/27 20:00 라이브 방송 시작, 신규 콘텐츠 공개"])
             self.assertEqual(entry["summarySource"], "rules")
             self.assertEqual(result.summary_stats.get("gemini_failed"), 1)
+
+    def test_run_scrape_backfills_existing_alerts_without_summary(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            export_dir = Path(tmp) / "public"
+            export_dir.mkdir()
+            existing = {
+                "generatedAt": "2026-12-28T09:00:00+09:00",
+                "alerts": [
+                    _alert("old-curated", "live", DK_TITLE, DK_CURATED, summarySource="curated", timestamp="2026-12-24T19:00:00+09:00"),
+                    _alert("old-missing-1", "maint", "12월 26일(토) 긴급 점검 완료 안내", [], timestamp="2026-12-26T10:00:00+09:00"),
+                    _alert(
+                        "old-missing-2",
+                        "coupon",
+                        "12월 30일 Ctrl+Z 쿠폰 지급 사전 안내",
+                        [],
+                        detail="12월 30일(수) 업데이트되는 이벤트를 통해 파괴된 장비 복구가 가능한 Ctrl+Z 쿠폰이 지급될 예정입니다.",
+                        timestamp="2026-12-25T18:00:00+09:00",
+                    ),
+                ],
+            }
+            (export_dir / "alerts.json").write_text(json.dumps(existing, ensure_ascii=False), encoding="utf-8")
+            per_game = [{"id": "l9", "name": "로드나인", "fetched": True, "scanned": 1, "candidates": 1, "notice": 1, "samples": []}]
+            new_alert = _alert("new-1", "live", "12/28 라이브 방송 예고", [], timestamp="2026-12-28T18:00:00+09:00")
+
+            def fake_post(url, payload, headers, timeout):
+                return {
+                    "candidates": [
+                        {"content": {"parts": [{"text": '["신규 지역·업데이트 내용이 12/28 방송에서 공개됩니다"]'}]}}
+                    ]
+                }
+
+            fake_gemini = scraper.GeminiSummarizer("test-key", post_json=fake_post, max_calls=1)
+            with mock.patch.object(scraper, "collect_from_adapters", return_value=([new_alert], [], 1, 1, per_game)), \
+                 mock.patch.object(scraper, "notify_fcm_new_alerts", return_value={"ok": True, "sent": 0}), \
+                 mock.patch.object(scraper, "make_gemini_summarizer", return_value=fake_gemini):
+                result = scraper.run_scrape(export_dir=export_dir, send_push=True)
+
+            written = json.loads((export_dir / "alerts.json").read_text(encoding="utf-8"))
+            by_id = {a["id"]: a for a in written["alerts"]}
+            self.assertEqual(set(by_id), {"new-1", "old-missing-1", "old-missing-2", "old-curated"})
+            for alert in written["alerts"]:
+                self.assertTrue(alert["summary"], alert["id"])
+                self.assertTrue(all(isinstance(line, str) and line.strip() for line in alert["summary"]))
+                self.assertIn(alert["summarySource"], ("gemini", "curated", "rules"))
+            # max_calls=1 → 요약 없던 최신 알림 new-1 이 Gemini 로 승격, 기존 알림은 즉시 규칙 요약으로 백필
+            self.assertEqual(by_id["new-1"]["summarySource"], "gemini")
+            self.assertEqual(fake_gemini.calls, 1)
+            self.assertEqual(by_id["old-curated"]["summary"], DK_CURATED)
+            self.assertEqual(by_id["old-curated"]["summarySource"], "curated")
+            self.assertEqual(by_id["old-missing-1"]["summarySource"], "rules")
+            self.assertEqual(by_id["old-missing-2"]["summarySource"], "rules")
+            self.assertIn("Ctrl+Z", "\n".join(by_id["old-missing-2"]["summary"]))
+            self.assertEqual(result.summary_stats.get("gemini"), 1)
+            self.assertEqual(result.summary_stats.get("curated"), 1)
 
 
 if __name__ == "__main__":

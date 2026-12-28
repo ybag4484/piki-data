@@ -18,6 +18,7 @@ backend/adapters/__init__.py 의 ALL_ADAPTERS 에 등록하세요.
 from __future__ import annotations
 
 import argparse
+import html
 import json
 import logging
 import os
@@ -80,9 +81,21 @@ _NON_WORD_RE = re.compile(r"[^0-9a-z가-힣]+")
 _BULLET_PREFIX_RE = re.compile(r"^[\s\-•·*▶■◇◈▶▷●○◦▪︎]+|^\d+[.)]\s*")
 _WS_RE = re.compile(r"\s+")
 
-# Gemini 요약 대상: 라이브/쇼케이스 · 점검 연장/업데이트/신규/로드맵 등 중요한 글만 (쿠폰 글은 제외)
-GEMINI_IMPORTANT_MAINT_KEYWORDS = ("연장", "업데이트", "로드맵", "신규")
+# Gemini 요약 대상: 모든 알림 종류(maint · live · coupon). 쿠폰 코드는 프롬프트·정제에서 제외
+GEMINI_ELIGIBLE_KINDS = ("maint", "live", "coupon")
 KIND_LABEL_FOR_PROMPT = {"maint": "점검", "live": "라이브/쇼케이스", "coupon": "쿠폰"}
+KIND_LABEL_KO = {"maint": "점검", "live": "방송", "coupon": "쿠폰"}
+MAX_FALLBACK_ITEMS = 3
+
+# 본문 발췌(detail) → 문장 단위 분리용
+_HTML_TAG_RE = re.compile(r"</?[a-zA-Z][^>]{0,200}>")
+_BLOCK_BREAK_RE = re.compile(r"(?i)<br\s*/?>|</p\s*>|</div\s*>|</li\s*>|</tr\s*>")
+_SENTENCE_SPLIT_RE = re.compile(r"(?<=[.!?])\s+")
+_BULLET_SPLIT_RE = re.compile(r"(?=[■◈▶●○◆◇•])")
+# 폴백 요약용 제목 정리: 앞의 [안내]/[완료]/[공지]/(수정) 같은 꼬리표, 뒤의 (완료)/(수정)
+_TITLE_NOISE_PREFIX_RE = re.compile(r"^\s*(?:\[[^\]]{1,16}\]\s*|\([^)]{1,12}\)\s*|■\s*|▶\s*|●\s*)+")
+_TITLE_NOISE_SUFFIX_RE = re.compile(r"\s*[\(\[]\s*(?:수정|완료|내용\s*수정|점검\s*완료)\s*[\)\]]\s*$")
+_TRUNCATED_SEP_RE = re.compile(r"(?:\s[-·|/]\s|\s·\s|,\s)")
 
 
 def _summary_as_lines(value: Any) -> list[str]:
@@ -144,6 +157,46 @@ def _is_boilerplate_line(line: str) -> bool:
     return False
 
 
+def _strip_coupon_codes_from_line(line: str) -> str:
+    """줄 안의 쿠폰 코드 토큰만 지우고 나머지 내용은 살립니다. 코드 목록만 있던 라벨 줄은 """
+    stripped = COUPON_CODE_TOKEN_RE.sub(" ", line)
+    stripped = re.sub(r"\s*([·,/|]\s*){2,}", " · ", stripped)
+    stripped = _WS_RE.sub(" ", stripped).strip()
+    # 코드 목록만 있던 라벨 줄(예: "기존 서버 5종: CODE1 · CODE2")은 남는 내용이 없음
+    if re.fullmatch(r"[^:]{0,40}:\s*[·,/|\s]*", stripped):
+        return ""
+    stripped = stripped.strip(" ·,/|:-")
+    if not stripped:
+        return ""
+    if len(re.sub(r"[^0-9A-Za-z가-힣]", "", stripped)) < 4:
+        return ""
+    return stripped
+
+
+def _repair_truncated_line(line: str) -> str:
+    """발췌본이 문장·단어 중간에서 잘린 줄(…로 끝남)을 정리합니다.
+
+    - 문장이 끝난 뒤 붙은 말줄임(예: "…준비합니다.…")은 …만 떼고 살립니다.
+    - 중간에서 잘린 조각(예: "감사합…", "점검 보상 지급 일정 12월 23일(수) 09:…")은
+      마지막 구분자 앞까지의 온전한 부분만 남기고, 남는 게 없으면 버립니다.
+    """
+    if not line.endswith("…"):
+        return line
+    core = line[:-1].rstrip()
+    if not core:
+        return ""
+    if core[-1] in ".!?)]%다요음함됨":
+        return core
+    best = ""
+    for m in _TRUNCATED_SEP_RE.finditer(core):
+        cand = core[: m.start()].strip(" ·-,")
+        if len(cand) >= 15:
+            best = cand
+    if best and not best.endswith((":", "-", "·", ",")):
+        return best
+    return ""
+
+
 def clean_summary_lines(
     value: Any,
     *,
@@ -157,10 +210,11 @@ def clean_summary_lines(
 
     제거 대상
       · 인사말·상투구 ("안녕하세요", "~운영팀입니다", "~입니다.", "자세한 내용은 아래에서…", "감지된 새 글" 등)
-      · 쿠폰 코드 뭉치 (대문자+숫자 8자 이상 코드 — 쿠폰함에만 표시)
+      · 쿠폰 코드 뭉치 (대문자+숫자 8자 이상 — 쿠폰함에만 표시. 줄에 다른 내용이 있으면 코드만 지우고 살림)
       · 제목을 거의 그대로 반복하는 줄
-      · 빈 줄 · 중복 줄 · 너무 짧은 줄
-    실질적인 핵심 문장이 하나도 남지 않으면 빈 목록([])을 돌려줍니다. (앱은 이때 '내용 요약 보기' 버튼을 숨김)
+      · 빈 줄 · 중복 줄 · 너무 짧은 줄 · 문장 중간에서 잘린 발췌 조각
+    실질적인 핵심 문장이 하나도 남지 않으면 빈 목록([])을 돌려줍니다.
+    (알림의 최종 summary 는 build_rules_summary 가 이 결과가 비면 폴백 줄로 채웁니다.)
     """
     out: list[str] = []
     seen: set[str] = set()
@@ -172,7 +226,12 @@ def clean_summary_lines(
         if not re.search(r"[가-힣A-Za-z0-9]", line):
             continue
         if COUPON_CODE_TOKEN_RE.search(line):
-            # 쿠폰 코드가 들어간 줄은 요약에서 제외 (코드는 coupons/coupon.json → 앱 쿠폰함에만)
+            # 쿠폰 코드는 요약에서 제외 (코드는 coupons/coupon.json → 앱 쿠폰함에만)
+            line = _strip_coupon_codes_from_line(line)
+            if not line:
+                continue
+        line = _repair_truncated_line(line)
+        if not line:
             continue
         if _is_boilerplate_line(line):
             continue
@@ -190,15 +249,113 @@ def clean_summary_lines(
     return out
 
 
-def should_gemini_summarize(alert: dict[str, Any]) -> bool:
-    """Gemini 요약을 시도할 '중요 신규 글' 인지 (라이브/쇼케이스 · 점검 연장/업데이트/신규/로드맵)"""
+def _split_detail_units(value: Any) -> list[str]:
+    """본문 발췌(detail)를 HTML 정리 후 문장·소제목 단위로 나눕니다."""
+    if value is None:
+        return []
+    text = _BLOCK_BREAK_RE.sub("\n", str(value))
+    text = _HTML_TAG_RE.sub(" ", text)
+    text = html.unescape(text)
+    units: list[str] = []
+    for raw_line in re.split(r"[\r\n]+", text):
+        line = _WS_RE.sub(" ", raw_line).strip()
+        if not line:
+            continue
+        for piece in _BULLET_SPLIT_RE.split(line):
+            piece = piece.strip(" \t·•-*■◈▶●○◆◇")
+            if not piece:
+                continue
+            for sentence in _SENTENCE_SPLIT_RE.split(piece):
+                sentence = sentence.strip()
+                if len(sentence) >= 4:
+                    units.append(sentence)
+    return units
+
+
+def _clean_fallback_title(title: Any, *, max_len: int = MAX_SUMMARY_LEN) -> str:
+    """폴백 요약용 제목: HTML·쿠폰 코드·앞뒤 꼬리표([안내], (완료) 등)를 정리"""
+    text = _HTML_TAG_RE.sub(" ", str(title or ""))
+    text = html.unescape(text)
+    text = _WS_RE.sub(" ", text).strip()
+    text = COUPON_CODE_TOKEN_RE.sub(" ", text)
+    text = _TITLE_NOISE_PREFIX_RE.sub("", text).strip()
+    text = _TITLE_NOISE_SUFFIX_RE.sub("", text).strip()
+    text = _WS_RE.sub(" ", text).strip(" ·-")
+    if len(text) > max_len:
+        text = text[: max_len - 1].rstrip() + "…"
+    return text
+
+
+def _fallback_meta_line(alert: dict[str, Any]) -> str:
+    """폴백 첫 줄: 종류 · 상태 · 일시 (예: "점검 · 완료 · 12/26 00:00")"""
     kind = str(alert.get("kind") or "").strip().lower()
+    status = str(alert.get("status") or "").strip()
+    time_text = str(alert.get("time") or "").strip()
+    label = KIND_LABEL_KO.get(kind, "공지")
+    if kind == "maint" and status == "새 소식":
+        label = "공지"
+    parts = [label]
+    if status and status not in ("새 소식", "라이브", "쿠폰", "요약") and status != label:
+        parts.append(status)
+    if time_text:
+        parts.append(time_text)
+    if not status and not time_text:
+        return ""
+    return " · ".join(parts)
+
+
+def fallback_summary_lines(
+    alert: dict[str, Any],
+    *,
+    max_items: int = MAX_FALLBACK_ITEMS,
+    max_len: int = MAX_SUMMARY_LEN,
+) -> list[str]:
+    """본문에서 뽑을 핵심 줄이 없을 때도 알림이 항상 1~3줄 요약을 갖도록 만드는 폴백.
+
+    종류·상태·일시 메타 줄 + 정리한 제목을 씁니다. (HTML·쿠폰 코드·꼬리표 없음)
+    """
+    out: list[str] = []
+    meta = _fallback_meta_line(alert)
+    title = _clean_fallback_title(alert.get("title"), max_len=max_len)
+    if meta:
+        out.append(meta[:max_len])
+    if title and title != meta:
+        out.append(title)
+    if not out:
+        game = _WS_RE.sub(" ", _HTML_TAG_RE.sub(" ", html.unescape(str(alert.get("game") or "")))).strip()
+        out.append(f"{game} 새 알림" if game else "새 알림")
+    return out[:max_items]
+
+
+def build_rules_summary(
+    alert: dict[str, Any],
+    *,
+    max_items: int = MAX_SUMMARY_ITEMS,
+    max_len: int = MAX_SUMMARY_LEN,
+) -> list[str]:
+    """규칙 기반 요약 — 항상 1줄 이상 비어 있지 않습니다.
+
+    1) 알림의 summary 원문 + 본문 발췌(detail)를 문장 단위로 정제 (인사말·쿠폰 코드·제목 반복 제거)
+    2) 남는 줄이 없으면 fallback_summary_lines (종류·상태·일시 + 제목) 로 채웁니다.
+    """
     title = str(alert.get("title") or "")
-    if kind == "live":
+    game = str(alert.get("game") or "")
+    kind = str(alert.get("kind") or "")
+    candidates = [*_summary_as_lines(alert.get("summary")), *_split_detail_units(alert.get("detail"))]
+    cleaned = clean_summary_lines(
+        candidates, title=title, game=game, kind=kind, max_items=max_items, max_len=max_len
+    )
+    if cleaned:
+        return cleaned
+    return fallback_summary_lines(alert, max_len=max_len)
+
+
+def should_gemini_summarize(alert: dict[str, Any]) -> bool:
+    """Gemini 요약 대상인지 — 점검(maint) · 라이브(live) · 쿠폰(coupon) 전부 대상"""
+    kind = str(alert.get("kind") or "").strip().lower()
+    if kind in GEMINI_ELIGIBLE_KINDS:
         return True
-    if kind == "maint":
-        return any(keyword in title for keyword in GEMINI_IMPORTANT_MAINT_KEYWORDS)
-    return False  # coupon 등은 Gemini 대상 아님 (쿠폰 코드는 쿠폰함에만)
+    return bool(str(alert.get("title") or "").strip())
 
 
 def _http_post_json(
@@ -255,19 +412,28 @@ def build_gemini_prompt(alert: dict[str, Any], source_text: str) -> str:
     kind_label = KIND_LABEL_FOR_PROMPT.get(kind, kind or "공지")
     game = str(alert.get("game") or "").strip()
     title = str(alert.get("title") or "").strip()
+    status = str(alert.get("status") or "").strip()
+    time_text = str(alert.get("time") or "").strip()
+    extra = ""
+    if status:
+        extra += f"\n상태: {status}"
+    if time_text:
+        extra += f"\n일시: {time_text}"
     return (
-        "너는 한국 게임 공지 요약 도우미다. 아래 공지(제목·본문 발췌)를 읽고, 유저가 실제로 알아야 할 핵심만 "
-        "한국어 불릿 3~4줄로 압축해 JSON 문자열 배열로만 답해라.\n\n"
+        "너는 한국 게임 공지 요약 도우미다. 아래 공지(제목·상태·일시·본문 발췌)를 읽고, 유저가 실제로 알아야 할 핵심만 "
+        "한국어 불릿 1~4줄로 압축해 JSON 문자열 배열로만 답해라.\n\n"
         "절대 규칙:\n"
         "1) 인사말·상투구 금지: \"안녕하세요\", \"운영팀입니다\", \"~입니다\", \"감사합니다\", "
         "\"자세한 내용은 아래에서 확인\", \"안내드립니다\", \"불편을 드려 죄송\" 같은 문장\n"
         "2) 제목을 그대로 반복하지 마라\n"
         "3) 쿠폰 코드(대문자+숫자 조합의 코드, 예: ABC123XYZ)는 절대 쓰지 마라 — 쿠폰 코드는 앱의 쿠폰함에 따로 "
-        "정리된다. 쿠폰 지급 사실만 필요하면 써도 된다.\n"
+        "정리된다. 쿠폰 글은 보상·사용 기한·받는 곳/방법처럼 유저가 실제로 써야 할 내용만 요약해라.\n"
         "4) 날짜·시간, 개선사항, 신규 콘텐츠, 로드맵, 보상 수령 기한처럼 유저가 실제로 써야 할 정보만\n"
         "5) 각 줄 90자 이내, 최대 4줄. 설명·머리말 없이 JSON 배열만 출력. "
-        '예: ["1/6(수) 개선: ...", "1월 업데이트: ..."]\n\n'
-        f"게임: {game}\n종류: {kind_label}\n제목: {title}\n본문 발췌:\n{source_text[:1500]}"
+        '예: ["1/6(수) 개선: ...", "1월 업데이트: ..."]\n'
+        "6) 주어진 제목·상태·일시·본문에 없는 내용은 지어내지 마라. 본문이 짧으면 제목·상태·일시에서 "
+        "확인되는 사실만 간결하게 써라.\n\n"
+        f"게임: {game}\n종류: {kind_label}{extra}\n제목: {title}\n본문 발췌:\n{source_text[:1500]}"
     )
 
 
@@ -412,6 +578,12 @@ def make_gemini_summarizer() -> GeminiSummarizer | None:
     return GeminiSummarizer(api_key, model=model, timeout=timeout, max_calls=max_calls)
 
 
+def _gemini_source_text(alert: dict[str, Any]) -> str:
+    """Gemini 프롬프트에 넣을 본문 재료 — 현재 요약 줄 + 본문 발췌(detail)"""
+    parts = [*_summary_as_lines(alert.get("summary")), str(alert.get("detail") or "")]
+    return "\n".join(part for part in parts if part and part.strip())
+
+
 def refine_alert_summaries(
     alerts: list[dict[str, Any]],
     *,
@@ -419,15 +591,20 @@ def refine_alert_summaries(
     gemini: GeminiSummarizer | None = None,
     max_items: int = MAX_SUMMARY_ITEMS,
 ) -> dict[str, int]:
-    """알림 목록의 summary 를 정제합니다. (규칙 → 중요 신규 글만 선택적 Gemini)
+    """알림 목록의 summary 를 정제합니다. (모든 알림 규칙 요약 보장 + 선택적 Gemini)
 
     캐시 재사용
       · 이전 alerts.json 의 summarySource 가 `curated`(수동 큐레이션) 또는 `gemini` 이고 내용이 있으면
-        재요약하지 않고 그대로 재사용합니다.
-      · `curated` 는 절대 덮어쓰지 않습니다.
-    실패/한도 초과/키 없음
-      · Gemini 가 None/오류를 돌려주면 규칙 정제 결과를 유지합니다.
-      · 실질적인 핵심 줄이 없으면 summary=[] 로 비웁니다. (앱에서 '내용 요약 보기' 버튼 숨김)
+        재요약하지 않고 그대로 재사용합니다. `curated` 는 절대 덮어쓰지 않습니다.
+      · 이미 `rules` 요약이 있는 알림은 그 요약을 유지합니다. (매 실행 같은 결과 → 불필요한 커밋 방지)
+    즉시 규칙 요약
+      · 요약이 없거나 비어 있는 알림도 build_rules_summary 로 1~3줄 이상의 요약을 바로 갖습니다.
+        (종류·상태·일시 + 제목 / 본문 발췌의 핵심 문장, 인사말·쿠폰 코드·제목 반복은 제거)
+    Gemini 백필
+      · GEMINI_API_KEY 가 있으면 `maint` · `live` · `coupon` 전부 대상으로, 실행당 GEMINI_MAX_CALLS 안에서
+         1순위: 기존에 요약이 없던 알림 → 최신순
+         2순위: 규칙 요약만 있던 알림 → 최신순
+        순으로 Gemini 요약으로 승격합니다. 실패·할당량 초과·키 없음이면 규칙 요약을 그대로 유지합니다.
     """
     stats = {
         "curated": 0,
@@ -438,23 +615,22 @@ def refine_alert_summaries(
         "empty": 0,
     }
     prev_map = prev_by_id or {}
+    pending: list[tuple[dict[str, Any], str, bool]] = []  # (alert, source_text, 이미 요약이 있던 알림인지)
     for alert in alerts:
         if not isinstance(alert, dict):
             continue
         alert_id = str(alert.get("id") or "")
-        title = str(alert.get("title") or "")
-        game = str(alert.get("game") or "")
-        kind = str(alert.get("kind") or "")
         own_source = str(alert.get("summarySource") or "")
+        own_summary = alert.get("summary")
 
         # 0) 이미 이 알림 자체가 curated 로 표시돼 있으면 그대로 유지
-        if own_source == "curated" and _has_summary_lines(alert.get("summary")):
-            alert["summary"] = _summary_as_lines(alert.get("summary"))[:max_items]
+        if own_source == "curated" and _has_summary_lines(own_summary):
+            alert["summary"] = _summary_as_lines(own_summary)[:max_items]
             alert["summarySource"] = "curated"
             stats["curated"] += 1
             continue
 
-        # 1) 이전 파일의 캐시(curated / gemini) 재사용
+        # 1) 이전 파일의 캐시(curated / gemini / rules) 재사용
         prev = prev_map.get(alert_id) if alert_id else None
         if isinstance(prev, dict):
             prev_source = str(prev.get("summarySource") or "")
@@ -469,40 +645,51 @@ def refine_alert_summaries(
                 alert["summarySource"] = "gemini"
                 stats["cached_gemini"] += 1
                 continue
+            if prev_source == "rules" and _has_summary_lines(prev_summary) and not _has_summary_lines(own_summary):
+                alert["summary"] = _summary_as_lines(prev_summary)[:max_items]
+                alert["summarySource"] = "rules"
+                pending.append((alert, _gemini_source_text(alert), True))
+                continue
 
-        raw_lines = _summary_as_lines(alert.get("summary"))
-        had_summary = "summary" in alert or any(line.strip() for line in raw_lines)
-        cleaned = clean_summary_lines(raw_lines, title=title, game=game, kind=kind, max_items=max_items)
+        had_summary = _has_summary_lines(own_summary)
+        if own_source == "rules" and had_summary:
+            # 이미 규칙 요약이 있으면 그대로 유지 (다음 Gemini 백필 후보로만 등록)
+            alert["summary"] = _summary_as_lines(own_summary)[:max_items]
+            alert["summarySource"] = "rules"
+        else:
+            # 즉시 규칙 요약 — 비어 있지 않게 보장
+            alert["summary"] = build_rules_summary(alert, max_items=max_items)
+            alert["summarySource"] = "rules"
+        pending.append((alert, _gemini_source_text(alert), had_summary))
 
-        # 2) 선택형 Gemini 요약 (중요 신규 글 + 본문 재료가 있을 때만)
-        if gemini is not None and gemini.enabled() and should_gemini_summarize(alert):
-            source_parts = [*raw_lines, str(alert.get("detail") or "")]
-            source_text = "\n".join(part for part in source_parts if part and part.strip())
-            if len(source_text.strip()) >= 20:
-                ai_lines = gemini.summarize(alert, source_text)
-                ai_clean = clean_summary_lines(
-                    ai_lines or [], title=title, game=game, kind=kind, max_items=max_items
-                )
-                if ai_clean:
-                    alert["summary"] = ai_clean
-                    alert["summarySource"] = "gemini"
-                    stats["gemini"] += 1
-                    continue
+    # 2) 선택형 Gemini 요약·백필 (모든 종류 대상, GEMINI_MAX_CALLS 안에서)
+    if pending and gemini is not None:
+        ordered = sorted(pending, key=lambda item: str(item[0].get("timestamp") or ""), reverse=True)
+        ordered = sorted(ordered, key=lambda item: 1 if item[2] else 0)  # 요약 없던 알림 먼저
+        for alert, source_text, _had in ordered:
+            if not gemini.enabled():
+                break
+            if not should_gemini_summarize(alert):
+                continue
+            title = str(alert.get("title") or "")
+            game = str(alert.get("game") or "")
+            kind = str(alert.get("kind") or "")
+            if len((title + "\n" + source_text).strip()) < 10:
+                continue
+            ai_lines = gemini.summarize(alert, source_text)
+            ai_clean = clean_summary_lines(
+                ai_lines or [], title=title, game=game, kind=kind, max_items=max_items
+            )
+            if ai_clean:
+                alert["summary"] = ai_clean
+                alert["summarySource"] = "gemini"
+                stats["gemini"] += 1
+            else:
                 stats["gemini_failed"] += 1
 
-        # 3) 규칙 정제 결과 (또는 빈 요약)
-        if cleaned:
-            alert["summary"] = cleaned
-            alert["summarySource"] = "rules"
+    for alert, _source_text, _had in pending:
+        if alert.get("summarySource") == "rules":
             stats["rules"] += 1
-        elif had_summary:
-            # 실질적인 핵심 줄이 남지 않으면 빈 목록 → 앱에서 '내용 요약 보기' 버튼 숨김
-            alert["summary"] = []
-            alert.pop("summarySource", None)
-            stats["empty"] += 1
-        else:
-            alert.pop("summarySource", None)
-            stats["empty"] += 1
     return stats
 
 
@@ -778,30 +965,24 @@ def export_static(
         descending=True,
         cap=MAX_STATIC_ALERTS,
     )
-    # 이번에 수집된 항목은 run_scrape 에서 이미 정제(Gemini 포함)했고,
-    # 예전 파일에서 그대로 남은 항목은 규칙 정제로 노이즈(인사말·쿠폰 코드·제목 반복)를 제거합니다.
+    # run_scrape 에서는 합친 목록 전체를 이미 정제(Gemini 백필 포함)했고,
+    # export_static 을 직접 부를 때도 curated/gemini 캐시는 유지하며
+    # 요약이 비어 있는 알림에는 즉시 규칙 요약을 채워 넣습니다. (빈 summary 없음)
     scraped_ids = {
         str(a.get("id")) for a in scraped_alerts if isinstance(a, dict) and a.get("id") is not None
     }
     for item in merged_alerts:
-        if not isinstance(item, dict) or str(item.get("id")) in scraped_ids:
+        if not isinstance(item, dict):
             continue
         source = str(item.get("summarySource") or "")
         if source in ("gemini", "curated") and _has_summary_lines(item.get("summary")):
             continue  # 캐시 재사용 (curated 는 절대 덮어쓰지 않음)
-        if "summary" in item:
-            cleaned = clean_summary_lines(
-                item.get("summary"),
-                title=str(item.get("title") or ""),
-                game=str(item.get("game") or ""),
-                kind=str(item.get("kind") or ""),
-            )
-            if cleaned:
-                item["summary"] = cleaned
-                item["summarySource"] = "rules"
-            else:
-                item["summary"] = []
-                item.pop("summarySource", None)
+        if str(item.get("id")) in scraped_ids and _has_summary_lines(item.get("summary")):
+            continue  # run_scrape 에서 방금 정제한 항목
+        if source == "rules" and _has_summary_lines(item.get("summary")):
+            continue  # 이미 규칙 요약이 있으면 그대로 (매 실행 같은 결과 → 불필요한 커밋 방지)
+        item["summary"] = build_rules_summary(item)
+        item["summarySource"] = "rules"
     if merged_alerts != prev_list or not alerts_path.exists():
         _write_json(
             alerts_path,
@@ -879,18 +1060,32 @@ def run_scrape(
     result.alerts_found = len(scraped_alerts)
     result.per_game = per_game
 
-    # 요약 정제: 규칙 정제 → (중요 신규 글만 · GEMINI_API_KEY 있을 때) 무료 Gemini 요약 → 실패 시 규칙 폴백
+    # 요약 정제·백필: 모든 알림(maint · live · coupon)에 비어 있지 않은 규칙 요약을 즉시 보장하고,
+    # GEMINI_API_KEY 가 있으면 GEMINI_MAX_CALLS 안에서 최신순으로 Gemini 요약으로 승격합니다.
+    # (이번에 수집된 알림 + 기존 alerts.json 전체를 합친 목록을 대상 → 기존 알림도 점진적으로 백필)
     # 이전 alerts.json 에 curated/gemini 요약이 있으면 재요약하지 않고 캐시 재사용
     prev_by_id: dict[str, dict[str, Any]] = {}
+    prev_items: list[dict[str, Any]] = []
     if export_dir is not None and not dry_run:
         prev_doc = _read_json(Path(export_dir) / "alerts.json") or {}
-        prev_items = prev_doc.get("alerts") if isinstance(prev_doc.get("alerts"), list) else []
+        raw_prev = prev_doc.get("alerts") if isinstance(prev_doc.get("alerts"), list) else []
+        prev_items = [item for item in raw_prev if isinstance(item, dict)]
         for item in prev_items:
-            if isinstance(item, dict) and item.get("id") is not None:
+            if item.get("id") is not None:
                 prev_by_id[str(item["id"])] = item
     gemini = make_gemini_summarizer() if not dry_run else None
+    if export_dir is not None and not dry_run and ok_count > 0:
+        refine_targets = _merge_by_id(
+            prev_items,
+            scraped_alerts,
+            sort_key="timestamp",
+            descending=True,
+            cap=MAX_STATIC_ALERTS,
+        )
+    else:
+        refine_targets = scraped_alerts
     result.summary_stats = refine_alert_summaries(
-        scraped_alerts, prev_by_id=prev_by_id or None, gemini=gemini
+        refine_targets, prev_by_id=prev_by_id or None, gemini=gemini
     )
 
     scraped_coupons = coupons_from_alerts(scraped_alerts)
@@ -952,14 +1147,14 @@ def run_scrape(
         prev_ids = existing_alert_ids(export_path / "alerts.json")
         result.exported = export_static(
             export_path,
-            scraped_alerts,
+            refine_targets,
             scraped_coupons,
             checked_at,
             success=ok_count > 0,
         )
         if send_push and ok_count > 0 and prev_ids is not None:
             newly_added = [
-                a for a in scraped_alerts if str(a.get("id")) not in prev_ids
+                a for a in refine_targets if str(a.get("id")) not in prev_ids
             ]
             if newly_added:
                 result.push = notify_fcm_new_alerts(newly_added, export_path)

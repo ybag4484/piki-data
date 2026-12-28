@@ -1,4 +1,4 @@
-"""30게임 레지스트리 + 플랫폼 어댑터(JSON/HTML) 오프라인 단위 테스트."""
+"""게임 레지스트리 + 플랫폼 어댑터(JSON/HTML) 오프라인 단위 테스트."""
 from __future__ import annotations
 
 import json
@@ -31,16 +31,29 @@ import scraper  # noqa: E402
 
 
 class RegistryTests(unittest.TestCase):
-    def test_registry_has_exactly_30_unique_games(self):
+    def test_registry_has_expected_unique_games(self):
         games = reg.list_games()
-        self.assertEqual(len(games), 30)
+        self.assertEqual(len(games), 31)
         ids = [g["id"] for g in games]
         self.assertEqual(len(ids), len(set(ids)))
         statuses = reg.registry_summary()
-        self.assertEqual(sum(statuses.values()), 30)
+        self.assertEqual(sum(statuses.values()), 31)
         for status in statuses:
             self.assertIn(status, ("live", "partial", "blocked", "pending"))
         self.assertGreaterEqual(statuses.get("live", 0), 15)
+
+    def test_eclipse_stove_entry_is_live(self):
+        game = reg.get_game("eclipse")
+        self.assertIsNotNone(game)
+        self.assertEqual(game["name"], "이클립스:더 어웨이크닝")
+        self.assertEqual(game["barotem_id"], "4076")
+        self.assertEqual(game["platform"], "stove")
+        self.assertEqual(game["status"], "live")
+        board_seqs = [b["board_seq"] for b in game["config"]["boards"]]
+        self.assertEqual(board_seqs, [146438, 146439, 146698, 148603])
+        adapter = reg.build_adapter(game)
+        self.assertIsNotNone(adapter)
+        self.assertEqual(adapter.channel_path, "eclipse/kr")
 
     def test_every_game_has_required_metadata(self):
         for game in reg.list_games():

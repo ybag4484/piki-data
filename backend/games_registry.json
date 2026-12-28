@@ -559,6 +559,28 @@
       "status": "pending",
       "note": "메이플스토리 월드(MSW) 내 글로벌 월드 — 공식 공지 게시판 경로 미확인",
       "config": {}
+    },
+    {
+      "id": "eclipse",
+      "name": "이클립스:더 어웨이크닝",
+      "barotem_id": "4076",
+      "rank_source": "바로템",
+      "barotem_hot_rank": null,
+      "itemmania_rank": null,
+      "platform": "stove",
+      "official_url": "https://page.onstove.com/eclipse/kr/",
+      "endpoint": "https://api.onstove.com/cwms/v3.0/article_group/BOARD/{146438,146439,146698,148603}/article/list?interaction_type_code=LIKE,DISLIKE,COMMENT,VIEW&content_yn=N&summary_yn=Y&sort_type_code=LATEST&headline_title_yn=Y&translation_yn=N&page=1&size=24",
+      "status": "live",
+      "note": "STOVE cwms v3 JSON API — 게시판 146438 공지사항 / 146439 이벤트 안내 / 146698 개발자 노트 / 148603 이PD LIVE (사용자 추가 게임)",
+      "config": {
+        "channel_path": "eclipse/kr",
+        "boards": [
+          {"board_seq": 146438, "label": "STOVE 공지"},
+          {"board_seq": 146439, "label": "STOVE 이벤트"},
+          {"board_seq": 146698, "label": "STOVE 개발자 노트"},
+          {"board_seq": 148603, "label": "STOVE 이PD LIVE"}
+        ]
+      }
     }
   ]
 }

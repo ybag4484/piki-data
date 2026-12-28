@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-28T18:00:34+09:00",
-  "lastCheckedAt": "2026-12-28T18:00:34+09:00",
+  "generatedAt": "2026-12-28T18:03:48+09:00",
+  "lastCheckedAt": "2026-12-28T18:03:48+09:00",
   "source": "scraper",
   "alerts": [
     {
@@ -16,6 +16,21 @@
       "barotemId": "1",
       "timestamp": "2026-12-28T18:00:00+09:00",
       "url": "https://lineagem.plaync.com/board/notice/view?articleId=6b3203c4180fd380b8a0c607",
+      "summary": []
+    },
+    {
+      "id": "zeus-6f6321a6d122",
+      "game": "제우스:오만의 신",
+      "kind": "maint",
+      "status": "새 소식",
+      "tone": "neutral",
+      "title": "12월 30일(수) 업데이트 점검 안내",
+      "detail": "안녕하세요. 모두에게 허락된, 가장 거대한 신화 <제우스: 오만의 신> 입니다. 12월 30일(수) 업데이트 점검이 예정되어 안내드립니다. 이번 업데이트에서는 얼어붙은 테베 지역 신규 보스 ‘혹한의 지배자 드라코낙스’가 추가되어, 새로운 환경에서 아르콘 여러분과의 전투를 준비합니다.…",
+      "time": "12/28 18:00",
+      "source": "remote",
+      "barotemId": "4075",
+      "timestamp": "2026-12-28T18:00:00+09:00",
+      "url": "https://zeus.com2us.com/p/b3f54a63-0935-45af-b44a-a929969fced7",
       "summary": []
     },
     {

@@ -1,8 +1,27 @@
 {
-  "generatedAt": "2026-12-29T18:20:29+09:00",
-  "lastCheckedAt": "2026-12-29T18:20:29+09:00",
+  "generatedAt": "2026-12-29T19:00:38+09:00",
+  "lastCheckedAt": "2026-12-29T19:00:38+09:00",
   "source": "scraper",
   "alerts": [
+    {
+      "id": "dokkaebi-7acd6bc65b1d",
+      "game": "도깨비의세계",
+      "kind": "maint",
+      "status": "새 소식",
+      "tone": "neutral",
+      "title": "12월 30일(수) 정기 점검 안내",
+      "detail": "카카오게임즈 공지에서 감지된 새 글",
+      "time": "12/29 18:55",
+      "source": "remote",
+      "barotemId": "4112",
+      "timestamp": "2026-12-29T18:55:00+09:00",
+      "url": "https://bbs.kakaogames.com/ko/1329429/notice/detail?id=8383",
+      "summary": [
+        "공지 · 12/29 18:55",
+        "12월 30일(수) 정기 점검 안내"
+      ],
+      "summarySource": "rules"
+    },
     {
       "id": "eclipse-3916fc71a5a2",
       "game": "이클립스:더 어웨이크닝",
@@ -2247,25 +2266,6 @@
       "url": "https://forum.netmarble.com/rfonlinenext/view/27/23358",
       "summary": [
         "거리마다 반짝이는 불빛이 하나둘 켜지며, 어느덧 한 해의 끝자락인 12월이 찾아왔습니다."
-      ],
-      "summarySource": "rules"
-    },
-    {
-      "id": "mapleland-3f3e5a389c6f",
-      "game": "메이플랜드",
-      "kind": "maint",
-      "status": "예정",
-      "tone": "amber",
-      "title": "2026년 12월 4일(금) 점검 예정 안내",
-      "detail": "Mapleland 공지사항에서 감지된 새 글",
-      "time": "12/03 00:00",
-      "source": "remote",
-      "barotemId": "4038",
-      "timestamp": "2026-12-03T00:00:00+09:00",
-      "url": "https://maple.land/board/notices/hvf1u75icfsg5ytxns9rg212",
-      "summary": [
-        "점검 · 예정 · 12/03 00:00",
-        "2026년 12월 4일(금) 점검 예정 안내"
       ],
       "summarySource": "rules"
     }

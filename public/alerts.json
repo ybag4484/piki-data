@@ -1,8 +1,26 @@
 {
-  "generatedAt": "2026-12-29T16:00:39+09:00",
-  "lastCheckedAt": "2026-12-29T16:00:39+09:00",
+  "generatedAt": "2026-12-29T17:20:41+09:00",
+  "lastCheckedAt": "2026-12-29T17:20:41+09:00",
   "source": "scraper",
   "alerts": [
+    {
+      "id": "eclipse-8dba8e357491",
+      "game": "이클립스:더 어웨이크닝",
+      "kind": "live",
+      "status": "라이브",
+      "tone": "amber",
+      "title": "12/28 이PD의 LIVE 방송 Q&A 안내",
+      "detail": "MMORPG의 새로운 기준 안녕하세요. 입니다. 12/28 이PD의 LIVE 방송에 함께해 주신 구원자님들께 진심으로 감사드립니다. 방송에서 나눈 주요 질문과 답변을 안내해 드립니다. 1. 12/30 업데이트 내용 1) 클래스 체인지 - 클래스 체인지 관련 조금 더 자세한 내용은 [클…",
+      "time": "12/29 17:15",
+      "source": "remote",
+      "barotemId": "4076",
+      "timestamp": "2026-12-29T17:15:49+09:00",
+      "url": "https://page.onstove.com/eclipse/kr/view/14701083",
+      "summary": [
+        "12/30 업데이트 내용 1) 클래스 체인지"
+      ],
+      "summarySource": "rules"
+    },
     {
       "id": "rf-next-95efb2150fc1",
       "game": "RF온라인 넥스트",
@@ -2250,25 +2268,6 @@
       "summary": [
         "공지 · 12/02 09:40",
         "전래동화 : 의좋은 형제 (~27/1/13 정기 점검 전)"
-      ],
-      "summarySource": "rules"
-    },
-    {
-      "id": "mapleland-05188db88663",
-      "game": "메이플랜드",
-      "kind": "maint",
-      "status": "새 소식",
-      "tone": "neutral",
-      "title": "2026년 12월 3일(목) 메이플스토리 월드 (MSW) 점검 안내",
-      "detail": "Mapleland 공지사항에서 감지된 새 글",
-      "time": "12/02 00:00",
-      "source": "remote",
-      "barotemId": "4038",
-      "timestamp": "2026-12-02T00:00:00+09:00",
-      "url": "https://maple.land/board/notices/hx2tuhgedmkjal0pxk3elqrr",
-      "summary": [
-        "공지 · 12/02 00:00",
-        "2026년 12월 3일(목) 메이플스토리 월드 (MSW) 점검 안내"
       ],
       "summarySource": "rules"
     }

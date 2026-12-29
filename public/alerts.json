@@ -1,8 +1,46 @@
 {
-  "generatedAt": "2026-12-29T19:00:38+09:00",
-  "lastCheckedAt": "2026-12-29T19:00:38+09:00",
+  "generatedAt": "2026-12-29T20:00:40+09:00",
+  "lastCheckedAt": "2026-12-29T20:00:40+09:00",
   "source": "scraper",
   "alerts": [
+    {
+      "id": "lineage-m-cea56a4810f0",
+      "game": "리니지M",
+      "kind": "maint",
+      "status": "새 소식",
+      "tone": "neutral",
+      "title": "[안내] 12월 30일(수) 리니지M 정기점검 안내",
+      "detail": "리니지M – UNBREAKABLE: 불굴의 의지 안녕하세요, 리니지M입니다.",
+      "time": "12/29 20:00",
+      "source": "remote",
+      "barotemId": "1",
+      "timestamp": "2026-12-29T20:00:00+09:00",
+      "url": "https://lineagem.plaync.com/board/notice/view?articleId=6b3392b05afb1398135184d3",
+      "summary": [
+        "공지 · 12/29 20:00",
+        "12월 30일(수) 리니지M 정기점검 안내"
+      ],
+      "summarySource": "rules"
+    },
+    {
+      "id": "aion2-fd135b1a8430",
+      "game": "아이온2",
+      "kind": "maint",
+      "status": "새 소식",
+      "tone": "neutral",
+      "title": "[안내] 12/30(수) AION2 정기점검 안내",
+      "detail": "안녕하세요, 아이온2입니다.",
+      "time": "12/29 20:00",
+      "source": "remote",
+      "barotemId": "3839",
+      "timestamp": "2026-12-29T20:00:00+09:00",
+      "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b3392b0792f576aeb656671",
+      "summary": [
+        "공지 · 12/29 20:00",
+        "12/30(수) AION2 정기점검 안내"
+      ],
+      "summarySource": "rules"
+    },
     {
       "id": "dokkaebi-7acd6bc65b1d",
       "game": "도깨비의세계",
@@ -2230,42 +2268,6 @@
       "summary": [
         "점검 · 완료 · 12/07 17:00",
         "12월 9일(수) 정기 점검 안내"
-      ],
-      "summarySource": "rules"
-    },
-    {
-      "id": "rf-20261203-devbnote19",
-      "game": "RF온라인 넥스트",
-      "barotemId": "3614",
-      "kind": "coupon",
-      "status": "진행 중",
-      "tone": "green",
-      "title": "개발자 노트 #19 공개 · XMAS2026 쿠폰 지급",
-      "detail": "쿠폰 XMAS2026 (~12/31 23:59) · 크레딧 500만 · 무기명 신용 주화 2,000 · 사이언 훈련소 입장권 등",
-      "time": "12/31 23:59 마감",
-      "timestamp": "2026-12-03T17:00:06+09:00",
-      "url": "https://forum.netmarble.com/rfonlinenext/view/27/23358",
-      "source": "seed",
-      "summary": [
-        "쿠폰 (~12/31 23:59) · 크레딧 500만 · 무기명 신용 주화 2,000 · 사이언 훈련소 입장권 등"
-      ],
-      "summarySource": "rules"
-    },
-    {
-      "id": "rf-next-8e5086c82df1",
-      "game": "RF온라인 넥스트",
-      "kind": "coupon",
-      "status": "쿠폰",
-      "tone": "green",
-      "title": "[RF 온라인 넥스트] 개발자 노트 #19",
-      "detail": "쿠폰 코드: XMAS2026 · 안녕하세요, RF 온라인 넥스트 개발실입니다. 거리마다 반짝이는 불빛이 하나둘 켜지며, 어느덧 한 해의 끝자락인 12월이 찾아왔습니다. 올 한 해도 변함없는 열정으로 전장을 함께 누벼주신 용병님들께 진심으로 감사드립니다. 설렘 가득한 연말을 맞아, 용병…",
-      "time": "12/03 17:00",
-      "source": "remote",
-      "barotemId": "3614",
-      "timestamp": "2026-12-03T17:00:06+09:00",
-      "url": "https://forum.netmarble.com/rfonlinenext/view/27/23358",
-      "summary": [
-        "거리마다 반짝이는 불빛이 하나둘 켜지며, 어느덧 한 해의 끝자락인 12월이 찾아왔습니다."
       ],
       "summarySource": "rules"
     }

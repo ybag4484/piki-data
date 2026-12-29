@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-12-30T00:00:35+09:00",
-  "lastCheckedAt": "2026-12-30T00:00:35+09:00",
+  "generatedAt": "2026-12-30T06:10:28+09:00",
+  "lastCheckedAt": "2026-12-30T06:10:28+09:00",
   "source": "scraper",
   "alerts": [
     {
       "id": "lineage-m-cea56a4810f0",
       "game": "리니지M",
       "kind": "maint",
-      "status": "새 소식",
-      "tone": "neutral",
-      "title": "[안내] 12월 30일(수) 리니지M 정기점검 안내",
+      "status": "완료",
+      "tone": "green",
+      "title": "[안내][완료] 12월 30일(수) 리니지M 정기점검 안내",
       "detail": "리니지M – UNBREAKABLE: 불굴의 의지 안녕하세요, 리니지M입니다.",
       "time": "12/29 20:00",
       "source": "remote",
@@ -17,7 +17,7 @@
       "timestamp": "2026-12-29T20:00:00+09:00",
       "url": "https://lineagem.plaync.com/board/notice/view?articleId=6b3392b05afb1398135184d3",
       "summary": [
-        "공지 · 12/29 20:00",
+        "점검 · 완료 · 12/29 20:00",
         "12월 30일(수) 리니지M 정기점검 안내"
       ],
       "summarySource": "rules"

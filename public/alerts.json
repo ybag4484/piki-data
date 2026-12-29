@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-29T18:00:36+09:00",
-  "lastCheckedAt": "2026-12-29T18:00:36+09:00",
+  "generatedAt": "2026-12-29T18:20:29+09:00",
+  "lastCheckedAt": "2026-12-29T18:20:29+09:00",
   "source": "scraper",
   "alerts": [
     {
@@ -17,9 +17,9 @@
       "timestamp": "2026-12-29T18:00:01+09:00",
       "url": "https://page.onstove.com/eclipse/kr/view/14701143",
       "summary": [
-        "12/30(수) 정기 점검 안내 [일정] 12/30 02:00 ~ 09:00 [주요 업데이트 사항] - 클래스 변경 기능 추가"
+        "12/30(수) 02:00 ~ 09:00 정기 점검 진행"
       ],
-      "summarySource": "rules"
+      "summarySource": "gemini"
     },
     {
       "id": "eclipse-8dba8e357491",

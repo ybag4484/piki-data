@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-30T06:10:28+09:00",
-  "lastCheckedAt": "2026-12-30T06:10:28+09:00",
+  "generatedAt": "2026-12-30T07:30:29+09:00",
+  "lastCheckedAt": "2026-12-30T07:30:29+09:00",
   "source": "scraper",
   "alerts": [
     {
@@ -26,9 +26,9 @@
       "id": "aion2-fd135b1a8430",
       "game": "아이온2",
       "kind": "maint",
-      "status": "새 소식",
-      "tone": "neutral",
-      "title": "[안내] 12/30(수) AION2 정기점검 안내",
+      "status": "완료",
+      "tone": "green",
+      "title": "[안내] 12/30(수) AION2 정기점검 안내 (완료)",
       "detail": "안녕하세요, 아이온2입니다.",
       "time": "12/29 20:00",
       "source": "remote",
@@ -36,7 +36,7 @@
       "timestamp": "2026-12-29T20:00:00+09:00",
       "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b3392b0792f576aeb656671",
       "summary": [
-        "공지 · 12/29 20:00",
+        "점검 · 완료 · 12/29 20:00",
         "12/30(수) AION2 정기점검 안내"
       ],
       "summarySource": "rules"
@@ -269,9 +269,9 @@
       "id": "zeus-6f6321a6d122",
       "game": "제우스:오만의 신",
       "kind": "maint",
-      "status": "새 소식",
-      "tone": "neutral",
-      "title": "12월 30일(수) 업데이트 점검 안내",
+      "status": "완료",
+      "tone": "green",
+      "title": "12월 30일(수) 업데이트 점검 안내 (완료)",
       "detail": "안녕하세요. 모두에게 허락된, 가장 거대한 신화 <제우스: 오만의 신> 입니다. 12월 30일(수) 업데이트 점검이 예정되어 안내드립니다. 이번 업데이트에서는 얼어붙은 테베 지역 신규 보스 ‘혹한의 지배자 드라코낙스’가 추가되어, 새로운 환경에서 아르콘 여러분과의 전투를 준비합니다.…",
       "time": "12/28 18:00",
       "source": "remote",

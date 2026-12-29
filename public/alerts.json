@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-29T08:00:57+09:00",
-  "lastCheckedAt": "2026-12-29T08:00:57+09:00",
+  "generatedAt": "2026-12-29T10:12:22+09:00",
+  "lastCheckedAt": "2026-12-29T10:12:22+09:00",
   "source": "scraper",
   "alerts": [
     {
@@ -111,10 +111,9 @@
       "timestamp": "2026-12-28T18:00:00+09:00",
       "url": "https://lineagem.plaync.com/board/notice/view?articleId=6b3203c4180fd380b8a0c607",
       "summary": [
-        "점검 · 완료 · 12/28 18:00",
-        "12월 28일(월) 임시점검 안내"
+        "12/28(월) 18:00 임시점검 완료"
       ],
-      "summarySource": "rules"
+      "summarySource": "gemini"
     },
     {
       "id": "zeus-6f6321a6d122",

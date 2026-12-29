@@ -1,8 +1,26 @@
 {
-  "generatedAt": "2026-12-29T17:43:50+09:00",
-  "lastCheckedAt": "2026-12-29T17:43:50+09:00",
+  "generatedAt": "2026-12-29T18:00:36+09:00",
+  "lastCheckedAt": "2026-12-29T18:00:36+09:00",
   "source": "scraper",
   "alerts": [
+    {
+      "id": "eclipse-3916fc71a5a2",
+      "game": "이클립스:더 어웨이크닝",
+      "kind": "maint",
+      "status": "새 소식",
+      "tone": "neutral",
+      "title": "12/30 정기 점검 안내",
+      "detail": "MMORPG의 새로운 기준 안녕하세요. 입니다. 12/30 정기 점검이 진행될 예정입니다. 자세한 내용은 하단을 통해 확인 부탁드립니다. ■ 12/30(수) 정기 점검 안내 [일정] 12/30 02:00 ~ 09:00 [주요 업데이트 사항] - 클래스 변경 기능 추가 - 여러 월드 내…",
+      "time": "12/29 18:00",
+      "source": "remote",
+      "barotemId": "4076",
+      "timestamp": "2026-12-29T18:00:01+09:00",
+      "url": "https://page.onstove.com/eclipse/kr/view/14701143",
+      "summary": [
+        "12/30(수) 정기 점검 안내 [일정] 12/30 02:00 ~ 09:00 [주요 업데이트 사항] - 클래스 변경 기능 추가"
+      ],
+      "summarySource": "rules"
+    },
     {
       "id": "eclipse-8dba8e357491",
       "game": "이클립스:더 어웨이크닝",
@@ -55,6 +73,25 @@
       "summary": [
         "공지 · 12/29 06:50",
         "12월 30일(수) 업데이트 점검 안내"
+      ],
+      "summarySource": "rules"
+    },
+    {
+      "id": "mabinogi-1235e4b872e4",
+      "game": "마비노기",
+      "kind": "maint",
+      "status": "새 소식",
+      "tone": "neutral",
+      "title": "12/31(목) 정식 서버 점검 안내(06:00~11:30)",
+      "detail": "마비노기 공지사항에서 감지된 새 글",
+      "time": "12/29 00:00",
+      "source": "remote",
+      "barotemId": "3254",
+      "timestamp": "2026-12-29T00:00:00+09:00",
+      "url": "https://mabinogi.nexon.com/page/news/notice_view.asp?id=4894011",
+      "summary": [
+        "공지 · 12/29 00:00",
+        "12/31(목) 정식 서버 점검 안내(06:00~11:30)"
       ],
       "summarySource": "rules"
     },
@@ -2229,44 +2266,6 @@
       "summary": [
         "점검 · 예정 · 12/03 00:00",
         "2026년 12월 4일(금) 점검 예정 안내"
-      ],
-      "summarySource": "rules"
-    },
-    {
-      "id": "lineage-ce722b4c37a8",
-      "game": "리니지 (리마스터)",
-      "kind": "maint",
-      "status": "연장",
-      "tone": "red",
-      "title": "12월 2일(수) 점검 연장 보상 안내",
-      "detail": "리니지 고객님, 안녕하세요. 정기점검 연장으로 불편을 드리게 된 점 진심으로 사과의 말씀을 드립니다.",
-      "time": "12/02 11:30",
-      "source": "remote",
-      "barotemId": "2413",
-      "timestamp": "2026-12-02T11:30:00+09:00",
-      "url": "https://lineage.plaync.com/board/notice/view?articleId=6b0f82a84d404d0c15420af1",
-      "summary": [
-        "점검 · 연장 · 12/02 11:30",
-        "12월 2일(수) 점검 연장 보상 안내"
-      ],
-      "summarySource": "rules"
-    },
-    {
-      "id": "dokkaebi-f29a30b35ab5",
-      "game": "도깨비의세계",
-      "kind": "maint",
-      "status": "새 소식",
-      "tone": "neutral",
-      "title": "전래동화 : 의좋은 형제 (~27/1/13 정기 점검 전)",
-      "detail": "카카오게임즈 이벤트에서 감지된 새 글",
-      "time": "12/02 09:40",
-      "source": "remote",
-      "barotemId": "4112",
-      "timestamp": "2026-12-02T09:40:00+09:00",
-      "url": "https://bbs.kakaogames.com/ko/1329429/event/detail?id=3822",
-      "summary": [
-        "공지 · 12/02 09:40",
-        "전래동화 : 의좋은 형제 (~27/1/13 정기 점검 전)"
       ],
       "summarySource": "rules"
     }

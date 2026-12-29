@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-29T17:20:41+09:00",
-  "lastCheckedAt": "2026-12-29T17:20:41+09:00",
+  "generatedAt": "2026-12-29T17:43:50+09:00",
+  "lastCheckedAt": "2026-12-29T17:43:50+09:00",
   "source": "scraper",
   "alerts": [
     {
@@ -183,10 +183,9 @@
       "timestamp": "2026-12-28T17:00:00+09:00",
       "url": "https://lineage.plaync.com/board/notice/view?articleId=6b321700792f576aeb65661f",
       "summary": [
-        "공지 · 12/28 17:00",
-        "12월 30일(수) 정기 점검 안내"
+        "12/30(수) 서비스 안정화를 위한 정기 점검 진행 예정"
       ],
-      "summarySource": "rules"
+      "summarySource": "gemini"
     },
     {
       "id": "dk-20261226-coupon",

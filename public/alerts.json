@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-29T20:00:40+09:00",
-  "lastCheckedAt": "2026-12-29T20:00:40+09:00",
+  "generatedAt": "2026-12-29T20:10:26+09:00",
+  "lastCheckedAt": "2026-12-29T20:10:26+09:00",
   "source": "scraper",
   "alerts": [
     {
@@ -92,9 +92,9 @@
       "timestamp": "2026-12-29T17:15:49+09:00",
       "url": "https://page.onstove.com/eclipse/kr/view/14701083",
       "summary": [
-        "12/30 업데이트 내용 1) 클래스 체인지"
+        "12/30 업데이트 주요 내용으로 클래스 체인지 추가 예정"
       ],
-      "summarySource": "rules"
+      "summarySource": "gemini"
     },
     {
       "id": "rf-next-95efb2150fc1",

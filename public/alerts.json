@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-30T15:40:33+09:00",
-  "lastCheckedAt": "2026-12-30T15:40:33+09:00",
+  "generatedAt": "2026-12-30T16:00:41+09:00",
+  "lastCheckedAt": "2026-12-30T16:00:41+09:00",
   "source": "scraper",
   "alerts": [
     {
@@ -267,6 +267,25 @@
       "summarySource": "rules"
     },
     {
+      "id": "lost-ark-1647d376cf11",
+      "game": "로스트아크",
+      "kind": "maint",
+      "status": "새 소식",
+      "tone": "neutral",
+      "title": "12월 30일(수) 정기 점검 안내",
+      "detail": "로스트아크 공식 공지에서 감지된 새 글",
+      "time": "12/29 00:00",
+      "source": "remote",
+      "barotemId": "2973",
+      "timestamp": "2026-12-29T00:00:00+09:00",
+      "url": "https://lostark.game.onstove.com/News/Notice/Views/13640?page=1&searchtype=0&searchtext=&noticetype=all",
+      "summary": [
+        "공지 · 12/26 00:00",
+        "12월 30일(수) 정기 점검 안내"
+      ],
+      "summarySource": "rules"
+    },
+    {
       "id": "eclipse-ad0b74c793e2",
       "game": "이클립스:더 어웨이크닝",
       "kind": "live",
@@ -524,25 +543,6 @@
       "summary": [
         "점검 · 완료 · 12/26 00:00",
         "12월 26일(토) 로스트아크 임시 점검 완료 안내"
-      ],
-      "summarySource": "rules"
-    },
-    {
-      "id": "lost-ark-1647d376cf11",
-      "game": "로스트아크",
-      "kind": "maint",
-      "status": "새 소식",
-      "tone": "neutral",
-      "title": "12월 30일(수) 정기 점검 안내",
-      "detail": "로스트아크 공식 공지에서 감지된 새 글",
-      "time": "12/26 00:00",
-      "source": "remote",
-      "barotemId": "2973",
-      "timestamp": "2026-12-26T00:00:00+09:00",
-      "url": "https://lostark.game.onstove.com/News/Notice/Views/13640?page=1&searchtype=0&searchtext=&noticetype=all",
-      "summary": [
-        "공지 · 12/26 00:00",
-        "12월 30일(수) 정기 점검 안내"
       ],
       "summarySource": "rules"
     },

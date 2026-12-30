@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-30T18:15:06+09:00",
-  "lastCheckedAt": "2026-12-30T18:15:06+09:00",
+  "generatedAt": "2026-12-31T00:00:38+09:00",
+  "lastCheckedAt": "2026-12-31T00:00:38+09:00",
   "source": "scraper",
   "alerts": [
     {
@@ -112,6 +112,25 @@
       "summary": [
         "공지 · 12/30 00:00",
         "1/1(금) 서든어택 정기점검 안내(오전 4시)"
+      ],
+      "summarySource": "rules"
+    },
+    {
+      "id": "odin-371975dab399",
+      "game": "오딘: 발할라 라이징",
+      "kind": "maint",
+      "status": "완료",
+      "tone": "green",
+      "title": "12/30(수) 정기 점검 완료 안내",
+      "detail": "오딘 다음카페 공지사항에서 감지된 새 글",
+      "time": "12/30 00:00",
+      "source": "remote",
+      "barotemId": "2958",
+      "timestamp": "2026-12-30T00:00:00+09:00",
+      "url": "https://cafe.daum.net/odin/CT9G/2041",
+      "summary": [
+        "점검 · 완료 · 12/30 00:00",
+        "12/30(수) 정기 점검 완료 안내"
       ],
       "summarySource": "rules"
     },
@@ -2248,24 +2267,6 @@
       "summary": [
         "점검 · 완료 · 12/15 00:00",
         "12/16(수) 정기 점검 안내"
-      ],
-      "summarySource": "rules"
-    },
-    {
-      "id": "eclipse-29c6a2eccda7",
-      "game": "이클립스:더 어웨이크닝",
-      "kind": "live",
-      "status": "라이브",
-      "tone": "amber",
-      "title": "12/14 이PD의 LIVE 방송 다시보기 안내",
-      "detail": "MMORPG의 새로운 기준 안녕하세요. 입니다. 라이브 방송에 함께해 주신 구원자님들께 진심으로 감사드립니다. 방송을 놓치셨거나 다시 보고 싶으신 구원자님들을 위해 다시보기 영상과 쿠폰 번호를 안내해 드립니다. 🎬 이PD의 LIVE 방송 다시보기 안내 [12/14 정정 안내] 1. 1…",
-      "time": "12/14 21:41",
-      "source": "remote",
-      "barotemId": "4076",
-      "timestamp": "2026-12-14T21:41:42+09:00",
-      "url": "https://page.onstove.com/eclipse/kr/view/14677691",
-      "summary": [
-        "🎬 이PD의 LIVE 방송 다시보기 안내 [12/14 정정 안내] 1."
       ],
       "summarySource": "rules"
     }

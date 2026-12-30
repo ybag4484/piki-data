@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-31T04:36:40+09:00",
-  "lastCheckedAt": "2026-12-31T04:36:40+09:00",
+  "generatedAt": "2026-12-31T04:40:35+09:00",
+  "lastCheckedAt": "2026-12-31T04:40:35+09:00",
   "source": "scraper",
   "alerts": [
     {
@@ -150,6 +150,25 @@
       "summary": [
         "점검 · 예정 · 12/30 00:00",
         "12/31(목) 챌린저스 월드 서버점검"
+      ],
+      "summarySource": "rules"
+    },
+    {
+      "id": "maple-story-60c0241be18b",
+      "game": "메이플스토리",
+      "kind": "maint",
+      "status": "새 소식",
+      "tone": "neutral",
+      "title": "챌린저스 월드 접속 장애 및 서버 점검 보상 안내",
+      "detail": "메이플스토리 공지사항에서 감지된 새 글",
+      "time": "12/30 00:00",
+      "source": "remote",
+      "barotemId": "2867",
+      "timestamp": "2026-12-30T00:00:00+09:00",
+      "url": "https://maplestory.nexon.com/News/Notice/All/150734",
+      "summary": [
+        "공지 · 12/30 00:00",
+        "챌린저스 월드 접속 장애 및 서버 점검 보상 안내"
       ],
       "summarySource": "rules"
     },
@@ -2248,25 +2267,6 @@
       "summary": [
         "공지 · 12/15 00:00",
         "12/17(목) 서든어택 정기점검 안내(오전 3시)"
-      ],
-      "summarySource": "rules"
-    },
-    {
-      "id": "sudden-attack-27bb4b593c2f",
-      "game": "서든어택",
-      "kind": "maint",
-      "status": "새 소식",
-      "tone": "neutral",
-      "title": "(수정) 12/17(목) 넥슨 정기점검 안내",
-      "detail": "서든어택 공지사항에서 감지된 새 글",
-      "time": "12/15 00:00",
-      "source": "remote",
-      "barotemId": "3189",
-      "timestamp": "2026-12-15T00:00:00+09:00",
-      "url": "https://notice.nexon.com/Notice/NoticeView?sn=150622",
-      "summary": [
-        "공지 · 12/15 00:00",
-        "12/17(목) 넥슨 정기점검 안내"
       ],
       "summarySource": "rules"
     }

@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-30T16:00:41+09:00",
-  "lastCheckedAt": "2026-12-30T16:00:41+09:00",
+  "generatedAt": "2026-12-30T17:00:34+09:00",
+  "lastCheckedAt": "2026-12-30T17:00:34+09:00",
   "source": "scraper",
   "alerts": [
     {
@@ -17,10 +17,9 @@
       "timestamp": "2026-12-30T15:00:00+09:00",
       "url": "https://bbs.kakaogames.com/ko/1329429/notice/detail?id=8395",
       "summary": [
-        "점검 · 임시 점검 · 12/30 15:00",
-        "12월 30일(수) 임시 점검 안내"
+        "12/30(수) 15:00부터 임시 점검 진행"
       ],
-      "summarySource": "rules"
+      "summarySource": "gemini"
     },
     {
       "id": "aion2-b697a7e66052",

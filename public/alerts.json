@@ -1,8 +1,27 @@
 {
-  "generatedAt": "2026-12-30T17:10:30+09:00",
-  "lastCheckedAt": "2026-12-30T17:10:30+09:00",
+  "generatedAt": "2026-12-30T17:20:29+09:00",
+  "lastCheckedAt": "2026-12-30T17:20:29+09:00",
   "source": "scraper",
   "alerts": [
+    {
+      "id": "dokkaebi-0ae27e5ca165",
+      "game": "도깨비의세계",
+      "kind": "maint",
+      "status": "완료",
+      "tone": "green",
+      "title": "12월 30일(수) 임시 점검 완료 및 보상 지급 안내",
+      "detail": "카카오게임즈 공지에서 감지된 새 글",
+      "time": "12/30 17:10",
+      "source": "remote",
+      "barotemId": "4112",
+      "timestamp": "2026-12-30T17:10:00+09:00",
+      "url": "https://bbs.kakaogames.com/ko/1329429/notice/detail?id=8397",
+      "summary": [
+        "점검 · 완료 · 12/30 17:10",
+        "12월 30일(수) 임시 점검 완료 및 보상 지급 안내"
+      ],
+      "summarySource": "rules"
+    },
     {
       "id": "dokkaebi-58ba1d7d2628",
       "game": "도깨비의세계",
@@ -2248,25 +2267,6 @@
       "summary": [
         "점검 · 완료 · 12/14 17:00",
         "12월 16일(수) 정기 점검 안내"
-      ],
-      "summarySource": "rules"
-    },
-    {
-      "id": "eclipse-222e93d76451",
-      "game": "이클립스:더 어웨이크닝",
-      "kind": "live",
-      "status": "라이브",
-      "tone": "amber",
-      "title": "이클립스 100일 기념 Live 방송 안내 [12/14 20:00]",
-      "detail": "MMORPG의 새로운 기준 안녕하세요. 입니다. 이PD의 라이브 방송이 12월 14일(월) 저녁 8시, 공식 유튜브 채널에서 진행됩니다. 이번 방송에서는 카스티아 지역 확장을 포함한 론칭 100일 기념 대규모 업데이트의 주요 내용을 안내해 드릴 예정입니다. 또한 그간 보내주신 성원에…",
-      "time": "12/11 14:40",
-      "source": "remote",
-      "barotemId": "4076",
-      "timestamp": "2026-12-11T14:40:00+09:00",
-      "url": "https://page.onstove.com/eclipse/kr/view/14673379",
-      "summary": [
-        "이PD의 라이브 방송이 12월 14일(월) 저녁 8시, 공식 유튜브 채널에서 진행됩니다.",
-        "이번 방송에서는 카스티아 지역 확장을 포함한 론칭 100일 기념 대규모 업데이트의 주요 내용을 안내해 드릴 예정입니다."
       ],
       "summarySource": "rules"
     }

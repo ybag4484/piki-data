@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-12-30T11:10:29+09:00",
-  "lastCheckedAt": "2026-12-30T11:10:29+09:00",
+  "generatedAt": "2026-12-30T12:00:36+09:00",
+  "lastCheckedAt": "2026-12-30T12:00:36+09:00",
   "source": "scraper",
   "alerts": [
     {
       "id": "aion2-b697a7e66052",
       "game": "아이온2",
       "kind": "maint",
-      "status": "임시 점검",
-      "tone": "amber",
-      "title": "[안내] 12/30(수) AION2 임시점검 안내",
+      "status": "완료",
+      "tone": "green",
+      "title": "[안내] 12/30(수) AION2 임시점검 안내 (완료)",
       "detail": "안녕하세요, 아이온2입니다.",
       "time": "12/30 10:06",
       "source": "remote",
@@ -17,7 +17,7 @@
       "timestamp": "2026-12-30T10:06:00+09:00",
       "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b3457905afb139813518608",
       "summary": [
-        "점검 · 임시 점검 · 12/30 10:06",
+        "점검 · 완료 · 12/30 10:06",
         "12/30(수) AION2 임시점검 안내"
       ],
       "summarySource": "rules"

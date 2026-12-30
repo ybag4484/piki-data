@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-30T17:20:29+09:00",
-  "lastCheckedAt": "2026-12-30T17:20:29+09:00",
+  "generatedAt": "2026-12-30T18:10:30+09:00",
+  "lastCheckedAt": "2026-12-30T18:10:30+09:00",
   "source": "scraper",
   "alerts": [
     {
@@ -54,10 +54,9 @@
       "timestamp": "2026-12-30T10:06:00+09:00",
       "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b3457905afb139813518608",
       "summary": [
-        "점검 · 완료 · 12/30 10:06",
-        "12/30(수) AION2 임시점검 안내"
+        "12/30(수) 임시점검 완료 (10:06 기준 정상 접속 가능)"
       ],
-      "summarySource": "rules"
+      "summarySource": "gemini"
     },
     {
       "id": "dokkaebi-2f71f63c6cb6",
@@ -94,6 +93,25 @@
       "summary": [
         "점검 · 예정 · 12/30 00:00",
         "2026년 12월 31일(목) 점검 예정 안내"
+      ],
+      "summarySource": "rules"
+    },
+    {
+      "id": "sudden-attack-3de47897a72d",
+      "game": "서든어택",
+      "kind": "maint",
+      "status": "새 소식",
+      "tone": "neutral",
+      "title": "1/1(금) 서든어택 정기점검 안내(오전 4시)",
+      "detail": "서든어택 공지사항에서 감지된 새 글",
+      "time": "12/30 00:00",
+      "source": "remote",
+      "barotemId": "3189",
+      "timestamp": "2026-12-30T00:00:00+09:00",
+      "url": "https://notice.nexon.com/Notice/NoticeView?sn=150729",
+      "summary": [
+        "공지 · 12/30 00:00",
+        "1/1(금) 서든어택 정기점검 안내(오전 4시)"
       ],
       "summarySource": "rules"
     },
@@ -2248,25 +2266,6 @@
       "url": "https://page.onstove.com/eclipse/kr/view/14677691",
       "summary": [
         "🎬 이PD의 LIVE 방송 다시보기 안내 [12/14 정정 안내] 1."
-      ],
-      "summarySource": "rules"
-    },
-    {
-      "id": "lineage-20306a39733e",
-      "game": "리니지 (리마스터)",
-      "kind": "maint",
-      "status": "완료",
-      "tone": "green",
-      "title": "[완료] 12월 16일(수) 정기 점검 안내",
-      "detail": "리니지 고객님, 안녕하세요. 리니지는 안정된 서비스를 제공하기 위해 매주 정기 점검을 진행하고 있습니다.",
-      "time": "12/14 17:00",
-      "source": "remote",
-      "barotemId": "2413",
-      "timestamp": "2026-12-14T17:00:00+09:00",
-      "url": "https://lineage.plaync.com/board/notice/view?articleId=6b1fa2004e6662e14249edf9",
-      "summary": [
-        "점검 · 완료 · 12/14 17:00",
-        "12월 16일(수) 정기 점검 안내"
       ],
       "summarySource": "rules"
     }

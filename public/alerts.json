@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-31T03:43:59+09:00",
-  "lastCheckedAt": "2026-12-31T03:43:59+09:00",
+  "generatedAt": "2026-12-31T04:00:39+09:00",
+  "lastCheckedAt": "2026-12-31T04:00:39+09:00",
   "source": "scraper",
   "alerts": [
     {
@@ -138,9 +138,9 @@
       "id": "maple-story-a92f85698ec1",
       "game": "메이플스토리",
       "kind": "maint",
-      "status": "예정",
-      "tone": "amber",
-      "title": "[점검예정] 12/31(목) 챌린저스 월드 서버점검",
+      "status": "새 소식",
+      "tone": "neutral",
+      "title": "(추가) [점검중] 12/31(목) 챌린저스 월드 서버점검 (04:00~04:30)",
       "detail": "메이플스토리 공지사항에서 감지된 새 글",
       "time": "12/30 00:00",
       "source": "remote",

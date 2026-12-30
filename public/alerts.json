@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-30T10:29:30+09:00",
-  "lastCheckedAt": "2026-12-30T10:29:30+09:00",
+  "generatedAt": "2026-12-30T10:40:29+09:00",
+  "lastCheckedAt": "2026-12-30T10:40:29+09:00",
   "source": "scraper",
   "alerts": [
     {
@@ -213,9 +213,9 @@
       "id": "odin-1047df5d875a",
       "game": "오딘: 발할라 라이징",
       "kind": "maint",
-      "status": "새 소식",
-      "tone": "neutral",
-      "title": "12/30(수) 정기 점검 안내",
+      "status": "완료",
+      "tone": "green",
+      "title": "12/30(수) 정기 점검 안내 (완료)",
       "detail": "오딘 다음카페 공지사항에서 감지된 새 글",
       "time": "12/29 00:00",
       "source": "remote",

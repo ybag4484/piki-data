@@ -1,8 +1,27 @@
 {
-  "generatedAt": "2026-12-30T10:00:38+09:00",
-  "lastCheckedAt": "2026-12-30T10:00:38+09:00",
+  "generatedAt": "2026-12-30T10:10:29+09:00",
+  "lastCheckedAt": "2026-12-30T10:10:29+09:00",
   "source": "scraper",
   "alerts": [
+    {
+      "id": "aion2-b697a7e66052",
+      "game": "아이온2",
+      "kind": "maint",
+      "status": "임시 점검",
+      "tone": "amber",
+      "title": "[안내] 12/30(수) AION2 임시점검 안내",
+      "detail": "안녕하세요, 아이온2입니다.",
+      "time": "12/30 10:06",
+      "source": "remote",
+      "barotemId": "3839",
+      "timestamp": "2026-12-30T10:06:00+09:00",
+      "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b3457905afb139813518608",
+      "summary": [
+        "점검 · 임시 점검 · 12/30 10:06",
+        "12/30(수) AION2 임시점검 안내"
+      ],
+      "summarySource": "rules"
+    },
     {
       "id": "dokkaebi-2f71f63c6cb6",
       "game": "도깨비의세계",
@@ -251,9 +270,9 @@
       "id": "lineage-classic-2f69370ece8d",
       "game": "리니지 클래식",
       "kind": "maint",
-      "status": "새 소식",
-      "tone": "neutral",
-      "title": "12월 30일(수) 정기 점검 안내",
+      "status": "완료",
+      "tone": "green",
+      "title": "[완료] 12월 30일(수) 정기 점검 안내",
       "detail": "안녕하세요, 리니지 클래식입니다. 리니지 클래식은 안정된 서비스를 제공하기 위해 매주 정기 점검을 진행하고 있습니다.",
       "time": "12/28 19:00",
       "source": "remote",
@@ -261,7 +280,7 @@
       "timestamp": "2026-12-28T19:00:00+09:00",
       "url": "https://lineageclassic.plaync.com/ko-kr/board/notice/view?articleId=6b323320792f576aeb656612",
       "summary": [
-        "공지 · 12/28 19:00",
+        "점검 · 완료 · 12/28 19:00",
         "12월 30일(수) 정기 점검 안내"
       ],
       "summarySource": "rules"
@@ -324,9 +343,9 @@
       "id": "lineage-9dc6cd6abede",
       "game": "리니지 (리마스터)",
       "kind": "maint",
-      "status": "새 소식",
-      "tone": "neutral",
-      "title": "12월 30일(수) 정기 점검 안내",
+      "status": "완료",
+      "tone": "green",
+      "title": "[완료] 12월 30일(수) 정기 점검 안내",
       "detail": "리니지 고객님, 안녕하세요. 리니지는 안정된 서비스를 제공하기 위해 매주 정기 점검을 진행하고 있습니다.",
       "time": "12/28 17:00",
       "source": "remote",
@@ -2249,25 +2268,6 @@
       "summary": [
         "점검 · 연장 · 12/09 11:10",
         "12월 9일(수) 점검 연장 보상 안내"
-      ],
-      "summarySource": "rules"
-    },
-    {
-      "id": "mapleland-349c38a305e7",
-      "game": "메이플랜드",
-      "kind": "maint",
-      "status": "예정",
-      "tone": "amber",
-      "title": "2026년 12월 10일(목) 점검 예정 안내",
-      "detail": "Mapleland 공지사항에서 감지된 새 글",
-      "time": "12/09 00:00",
-      "source": "remote",
-      "barotemId": "4038",
-      "timestamp": "2026-12-09T00:00:00+09:00",
-      "url": "https://maple.land/board/notices/j5dirgeely4xqopmsndbdp2s",
-      "summary": [
-        "점검 · 예정 · 12/09 00:00",
-        "2026년 12월 10일(목) 점검 예정 안내"
       ],
       "summarySource": "rules"
     }

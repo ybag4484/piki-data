@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-12-30T17:00:34+09:00",
-  "lastCheckedAt": "2026-12-30T17:00:34+09:00",
+  "generatedAt": "2026-12-30T17:10:30+09:00",
+  "lastCheckedAt": "2026-12-30T17:10:30+09:00",
   "source": "scraper",
   "alerts": [
     {
       "id": "dokkaebi-58ba1d7d2628",
       "game": "도깨비의세계",
       "kind": "maint",
-      "status": "임시 점검",
-      "tone": "amber",
-      "title": "12월 30일(수) 임시 점검 안내",
+      "status": "완료",
+      "tone": "green",
+      "title": "[조기종료] 12월 30일(수) 임시 점검 안내",
       "detail": "카카오게임즈 공지에서 감지된 새 글",
       "time": "12/30 15:00",
       "source": "remote",

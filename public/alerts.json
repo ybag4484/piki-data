@@ -1,8 +1,27 @@
 {
-  "generatedAt": "2026-12-30T12:00:36+09:00",
-  "lastCheckedAt": "2026-12-30T12:00:36+09:00",
+  "generatedAt": "2026-12-30T15:08:42+09:00",
+  "lastCheckedAt": "2026-12-30T15:08:42+09:00",
   "source": "scraper",
   "alerts": [
+    {
+      "id": "dokkaebi-58ba1d7d2628",
+      "game": "도깨비의세계",
+      "kind": "maint",
+      "status": "임시 점검",
+      "tone": "amber",
+      "title": "12월 30일(수) 임시 점검 안내",
+      "detail": "카카오게임즈 공지에서 감지된 새 글",
+      "time": "12/30 15:00",
+      "source": "remote",
+      "barotemId": "4112",
+      "timestamp": "2026-12-30T15:00:00+09:00",
+      "url": "https://bbs.kakaogames.com/ko/1329429/notice/detail?id=8395",
+      "summary": [
+        "점검 · 임시 점검 · 12/30 15:00",
+        "12월 30일(수) 임시 점검 안내"
+      ],
+      "summarySource": "rules"
+    },
     {
       "id": "aion2-b697a7e66052",
       "game": "아이온2",
@@ -2249,25 +2268,6 @@
       "summary": [
         "쿠폰 · 예정 · 12/11 00:00",
         "한 해의 감사를 담은 오딘의 쿠폰 5종 선물 사전 안내"
-      ],
-      "summarySource": "rules"
-    },
-    {
-      "id": "lineage-e2ad0b9dca0b",
-      "game": "리니지 (리마스터)",
-      "kind": "maint",
-      "status": "연장",
-      "tone": "red",
-      "title": "12월 9일(수) 점검 연장 보상 안내",
-      "detail": "리니지 고객님, 안녕하세요. 정기점검 연장으로 불편을 드리게 된 점 진심으로 사과의 말씀을 드립니다.",
-      "time": "12/09 11:10",
-      "source": "remote",
-      "barotemId": "2413",
-      "timestamp": "2026-12-09T11:10:00+09:00",
-      "url": "https://lineage.plaync.com/board/notice/view?articleId=6b18b878784f3502781050a5",
-      "summary": [
-        "점검 · 연장 · 12/09 11:10",
-        "12월 9일(수) 점검 연장 보상 안내"
       ],
       "summarySource": "rules"
     }

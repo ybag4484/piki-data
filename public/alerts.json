@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-30T15:08:42+09:00",
-  "lastCheckedAt": "2026-12-30T15:08:42+09:00",
+  "generatedAt": "2026-12-30T15:40:33+09:00",
+  "lastCheckedAt": "2026-12-30T15:40:33+09:00",
   "source": "scraper",
   "alerts": [
     {
@@ -57,6 +57,25 @@
       "summary": [
         "점검 · 완료 · 12/30 10:00",
         "12월 30일(수) 정기 점검 완료 및 보상 지급 안내"
+      ],
+      "summarySource": "rules"
+    },
+    {
+      "id": "mapleland-5e8c75f64f22",
+      "game": "메이플랜드",
+      "kind": "maint",
+      "status": "예정",
+      "tone": "amber",
+      "title": "2026년 12월 31일(목) 점검 예정 안내",
+      "detail": "Mapleland 공지사항에서 감지된 새 글",
+      "time": "12/30 00:00",
+      "source": "remote",
+      "barotemId": "4038",
+      "timestamp": "2026-12-30T00:00:00+09:00",
+      "url": "https://maple.land/board/notices/ftofeqj69w2cp7w0igu2jmem",
+      "summary": [
+        "점검 · 예정 · 12/30 00:00",
+        "2026년 12월 31일(목) 점검 예정 안내"
       ],
       "summarySource": "rules"
     },
@@ -2249,25 +2268,6 @@
       "summary": [
         "이PD의 라이브 방송이 12월 14일(월) 저녁 8시, 공식 유튜브 채널에서 진행됩니다.",
         "이번 방송에서는 카스티아 지역 확장을 포함한 론칭 100일 기념 대규모 업데이트의 주요 내용을 안내해 드릴 예정입니다."
-      ],
-      "summarySource": "rules"
-    },
-    {
-      "id": "odin-67339092cc48",
-      "game": "오딘: 발할라 라이징",
-      "kind": "coupon",
-      "status": "예정",
-      "tone": "amber",
-      "title": "한 해의 감사를 담은 오딘의 쿠폰 5종 선물 사전 안내 (수정)",
-      "detail": "오딘 다음카페 공지사항에서 감지된 새 글",
-      "time": "12/11 00:00",
-      "source": "remote",
-      "barotemId": "2958",
-      "timestamp": "2026-12-11T00:00:00+09:00",
-      "url": "https://cafe.daum.net/odin/CT9G/2024",
-      "summary": [
-        "쿠폰 · 예정 · 12/11 00:00",
-        "한 해의 감사를 담은 오딘의 쿠폰 5종 선물 사전 안내"
       ],
       "summarySource": "rules"
     }

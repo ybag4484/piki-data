@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-31T15:20:27+09:00",
-  "lastCheckedAt": "2026-12-31T15:20:27+09:00",
+  "generatedAt": "2026-12-31T15:30:30+09:00",
+  "lastCheckedAt": "2026-12-31T15:30:30+09:00",
   "source": "scraper",
   "alerts": [
     {
@@ -17,7 +17,6 @@
       "timestamp": "2026-12-31T15:15:00+09:00",
       "url": "https://lineageclassic.plaync.com/ko-kr/board/notice/view?articleId=6b35ef60792f576aeb656780",
       "summary": [
-        "점검 · 연장 · 12/31 15:15",
         "12/30(수) 점검 시 만료된 시간 충전석 연장 지급 안내"
       ],
       "summarySource": "rules"

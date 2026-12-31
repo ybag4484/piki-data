@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-31T17:00:38+09:00",
-  "lastCheckedAt": "2026-12-31T17:00:38+09:00",
+  "generatedAt": "2026-12-31T17:10:26+09:00",
+  "lastCheckedAt": "2026-12-31T17:10:26+09:00",
   "source": "scraper",
   "alerts": [
     {
@@ -73,9 +73,10 @@
       "timestamp": "2026-12-31T10:11:45+09:00",
       "url": "https://page.onstove.com/eclipse/kr/view/14704441",
       "summary": [
-        "게임 내 일부 오류 수정을 위한 무점검 데이터 작업이 진행됩니다."
+        "12/31 10:30 이후 게임 내 일부 오류 수정을 위한 무점검 데이터 작업 진행",
+        "작업이 진행되는 동안 일부 기능 이용이 원활하지 않을 수 있음"
       ],
-      "summarySource": "rules"
+      "summarySource": "gemini"
     },
     {
       "id": "dokkaebi-0ae27e5ca165",

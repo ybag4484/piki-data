@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-31T17:10:26+09:00",
-  "lastCheckedAt": "2026-12-31T17:10:26+09:00",
+  "generatedAt": "2026-12-31T17:20:23+09:00",
+  "lastCheckedAt": "2026-12-31T17:20:23+09:00",
   "source": "scraper",
   "alerts": [
     {
@@ -54,10 +54,9 @@
       "timestamp": "2026-12-31T12:30:00+09:00",
       "url": "https://lineagem.plaync.com/board/notice/view?articleId=6b35cc38792f576aeb656779",
       "summary": [
-        "점검 · 완료 · 12/31 12:30",
-        "12월 31일(목) 임시점검 안내"
+        "12/31(목) 12:30 임시점검이 완료되었습니다."
       ],
-      "summarySource": "rules"
+      "summarySource": "gemini"
     },
     {
       "id": "eclipse-5a61af68d900",
@@ -147,10 +146,10 @@
       "timestamp": "2026-12-30T10:00:00+09:00",
       "url": "https://bbs.kakaogames.com/ko/1329429/notice/detail?id=8385",
       "summary": [
-        "점검 · 완료 · 12/30 10:00",
-        "12월 30일(수) 정기 점검 완료 및 보상 지급 안내"
+        "12/30(수) 10:00 정기 점검 완료",
+        "점검 완료 보상 지급"
       ],
-      "summarySource": "rules"
+      "summarySource": "gemini"
     },
     {
       "id": "mapleland-5e8c75f64f22",

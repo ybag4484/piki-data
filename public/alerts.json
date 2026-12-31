@@ -1,8 +1,26 @@
 {
-  "generatedAt": "2026-12-31T04:40:35+09:00",
-  "lastCheckedAt": "2026-12-31T04:40:35+09:00",
+  "generatedAt": "2026-12-31T10:20:38+09:00",
+  "lastCheckedAt": "2026-12-31T10:20:38+09:00",
   "source": "scraper",
   "alerts": [
+    {
+      "id": "eclipse-5a61af68d900",
+      "game": "이클립스:더 어웨이크닝",
+      "kind": "maint",
+      "status": "새 소식",
+      "tone": "neutral",
+      "title": "12/31 무점검 데이터 작업 안내",
+      "detail": "MMORPG의 새로운 기준 안녕하세요. 입니다. 게임 내 일부 오류 수정을 위한 무점검 데이터 작업이 진행됩니다. 자세한 내용은 하단을 확인해 주세요. ■ 12/31(목) 데이터 작업 안내 [일정] 12/31 10:30 이후 *작업이 진행되는 동안 일부 기능 이용이 원활하지 않을 수…",
+      "time": "12/31 10:11",
+      "source": "remote",
+      "barotemId": "4076",
+      "timestamp": "2026-12-31T10:11:45+09:00",
+      "url": "https://page.onstove.com/eclipse/kr/view/14704441",
+      "summary": [
+        "게임 내 일부 오류 수정을 위한 무점검 데이터 작업이 진행됩니다."
+      ],
+      "summarySource": "rules"
+    },
     {
       "id": "dokkaebi-0ae27e5ca165",
       "game": "도깨비의세계",
@@ -2248,25 +2266,6 @@
       "summary": [
         "공지 · 12/15 00:00",
         "12/17(목) 정식 서버 점검 안내(02:30~11:30)"
-      ],
-      "summarySource": "rules"
-    },
-    {
-      "id": "sudden-attack-6449f87f483c",
-      "game": "서든어택",
-      "kind": "maint",
-      "status": "새 소식",
-      "tone": "neutral",
-      "title": "12/17(목) 서든어택 정기점검 안내(오전 3시)",
-      "detail": "서든어택 공지사항에서 감지된 새 글",
-      "time": "12/15 00:00",
-      "source": "remote",
-      "barotemId": "3189",
-      "timestamp": "2026-12-15T00:00:00+09:00",
-      "url": "https://notice.nexon.com/Notice/NoticeView?sn=150627",
-      "summary": [
-        "공지 · 12/15 00:00",
-        "12/17(목) 서든어택 정기점검 안내(오전 3시)"
       ],
       "summarySource": "rules"
     }

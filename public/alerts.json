@@ -1,8 +1,27 @@
 {
-  "generatedAt": "2026-12-31T14:00:36+09:00",
-  "lastCheckedAt": "2026-12-31T14:00:36+09:00",
+  "generatedAt": "2026-12-31T15:20:27+09:00",
+  "lastCheckedAt": "2026-12-31T15:20:27+09:00",
   "source": "scraper",
   "alerts": [
+    {
+      "id": "lineage-classic-83acec24e541",
+      "game": "리니지 클래식",
+      "kind": "maint",
+      "status": "연장",
+      "tone": "red",
+      "title": "12/30(수) 점검 시 만료된 시간 충전석 연장 지급 안내",
+      "detail": "12/30(수) 점검 시 만료된 시간 충전석 연장 지급 안내",
+      "time": "12/31 15:15",
+      "source": "remote",
+      "barotemId": "3931",
+      "timestamp": "2026-12-31T15:15:00+09:00",
+      "url": "https://lineageclassic.plaync.com/ko-kr/board/notice/view?articleId=6b35ef60792f576aeb656780",
+      "summary": [
+        "점검 · 연장 · 12/31 15:15",
+        "12/30(수) 점검 시 만료된 시간 충전석 연장 지급 안내"
+      ],
+      "summarySource": "rules"
+    },
     {
       "id": "lineage-m-e655bb2db4db",
       "game": "리니지M",
@@ -2247,25 +2266,6 @@
       "summary": [
         "공지 · 12/15 00:00",
         "12/17(목) 정기점검 안내"
-      ],
-      "summarySource": "rules"
-    },
-    {
-      "id": "mabinogi-5272e8b1072f",
-      "game": "마비노기",
-      "kind": "maint",
-      "status": "새 소식",
-      "tone": "neutral",
-      "title": "12/17(목) 테스트 서버 점검 안내(02:30~12:00)",
-      "detail": "마비노기 공지사항에서 감지된 새 글",
-      "time": "12/15 00:00",
-      "source": "remote",
-      "barotemId": "3254",
-      "timestamp": "2026-12-15T00:00:00+09:00",
-      "url": "https://mabinogi.nexon.com/page/news/notice_view.asp?id=4893996",
-      "summary": [
-        "공지 · 12/15 00:00",
-        "12/17(목) 테스트 서버 점검 안내(02:30~12:00)"
       ],
       "summarySource": "rules"
     }

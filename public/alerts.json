@@ -1,8 +1,27 @@
 {
-  "generatedAt": "2026-12-31T15:30:30+09:00",
-  "lastCheckedAt": "2026-12-31T15:30:30+09:00",
+  "generatedAt": "2026-12-31T17:00:38+09:00",
+  "lastCheckedAt": "2026-12-31T17:00:38+09:00",
   "source": "scraper",
   "alerts": [
+    {
+      "id": "dokkaebi-875de5355068",
+      "game": "도깨비의세계",
+      "kind": "live",
+      "status": "라이브",
+      "tone": "amber",
+      "title": "2027년 1월 1일(금) 11:00 소통 라이브 방송 안내",
+      "detail": "카카오게임즈 공지에서 감지된 새 글",
+      "time": "12/31 17:00",
+      "source": "remote",
+      "barotemId": "4112",
+      "timestamp": "2026-12-31T17:00:00+09:00",
+      "url": "https://bbs.kakaogames.com/ko/1329429/notice/detail?id=8406",
+      "summary": [
+        "방송 · 12/31 17:00",
+        "2027년 1월 1일(금) 11:00 소통 라이브 방송 안내"
+      ],
+      "summarySource": "rules"
+    },
     {
       "id": "lineage-classic-83acec24e541",
       "game": "리니지 클래식",
@@ -2246,25 +2265,6 @@
       "summary": [
         "공지 · 12/15 00:00",
         "12/16(수) 도서문화상품권 결제서비스 점검 안내"
-      ],
-      "summarySource": "rules"
-    },
-    {
-      "id": "dungeon-fighter-cb77e7266736",
-      "game": "던전앤파이터",
-      "kind": "maint",
-      "status": "새 소식",
-      "tone": "neutral",
-      "title": "12/17(목) 정기점검 안내",
-      "detail": "던전앤파이터 공지사항에서 감지된 새 글",
-      "time": "12/15 00:00",
-      "source": "remote",
-      "barotemId": "3121",
-      "timestamp": "2026-12-15T00:00:00+09:00",
-      "url": "https://df.nexon.com/community/news/notice/2929179",
-      "summary": [
-        "공지 · 12/15 00:00",
-        "12/17(목) 정기점검 안내"
       ],
       "summarySource": "rules"
     }

@@ -1,8 +1,27 @@
 {
-  "generatedAt": "2026-12-31T10:20:38+09:00",
-  "lastCheckedAt": "2026-12-31T10:20:38+09:00",
+  "generatedAt": "2026-12-31T12:30:36+09:00",
+  "lastCheckedAt": "2026-12-31T12:30:36+09:00",
   "source": "scraper",
   "alerts": [
+    {
+      "id": "lineage-m-e655bb2db4db",
+      "game": "리니지M",
+      "kind": "maint",
+      "status": "임시 점검",
+      "tone": "amber",
+      "title": "[안내] 12월 31일(목) 임시점검 안내",
+      "detail": "리니지M – UNBREAKABLE: 불굴의 의지 안녕하세요, 리니지M입니다.",
+      "time": "12/31 12:30",
+      "source": "remote",
+      "barotemId": "1",
+      "timestamp": "2026-12-31T12:30:00+09:00",
+      "url": "https://lineagem.plaync.com/board/notice/view?articleId=6b35cc38792f576aeb656779",
+      "summary": [
+        "점검 · 임시 점검 · 12/31 12:30",
+        "12월 31일(목) 임시점검 안내"
+      ],
+      "summarySource": "rules"
+    },
     {
       "id": "eclipse-5a61af68d900",
       "game": "이클립스:더 어웨이크닝",
@@ -2247,25 +2266,6 @@
       "summary": [
         "공지 · 12/15 00:00",
         "12/17(목) 테스트 서버 점검 안내(02:30~12:00)"
-      ],
-      "summarySource": "rules"
-    },
-    {
-      "id": "mabinogi-6fc06b1696c1",
-      "game": "마비노기",
-      "kind": "maint",
-      "status": "새 소식",
-      "tone": "neutral",
-      "title": "12/17(목) 정식 서버 점검 안내(02:30~11:30)",
-      "detail": "마비노기 공지사항에서 감지된 새 글",
-      "time": "12/15 00:00",
-      "source": "remote",
-      "barotemId": "3254",
-      "timestamp": "2026-12-15T00:00:00+09:00",
-      "url": "https://mabinogi.nexon.com/page/news/notice_view.asp?id=4893995",
-      "summary": [
-        "공지 · 12/15 00:00",
-        "12/17(목) 정식 서버 점검 안내(02:30~11:30)"
       ],
       "summarySource": "rules"
     }

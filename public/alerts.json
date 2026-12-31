@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2027-01-01T00:00:56+09:00",
-  "lastCheckedAt": "2027-01-01T00:00:56+09:00",
+  "generatedAt": "2027-01-01T05:30:33+09:00",
+  "lastCheckedAt": "2027-01-01T05:30:33+09:00",
   "source": "scraper",
   "alerts": [
     {
@@ -925,7 +925,7 @@
       "kind": "live",
       "status": "라이브",
       "tone": "amber",
-      "title": "홈페이지 거래소 내 라이브 검색 활성화 오류 안내",
+      "title": "[정상화] 홈페이지 거래소 내 라이브 검색 활성화 오류 안내",
       "detail": "패스 오브 엑자일 2 공식 새소식에서 감지된 새 글",
       "time": "12/24 18:08",
       "source": "remote",

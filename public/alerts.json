@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2027-01-01T12:40:25+09:00",
-  "lastCheckedAt": "2027-01-01T12:40:25+09:00",
+  "generatedAt": "2027-01-01T14:10:21+09:00",
+  "lastCheckedAt": "2027-01-01T14:10:21+09:00",
   "source": "scraper",
   "alerts": [
     {
@@ -47,7 +47,7 @@
       "kind": "maint",
       "status": "새 소식",
       "tone": "neutral",
-      "title": "(추가)1/1(금) 정기점검 이후 발생한 오류 안내",
+      "title": "(수정)1/1(금) 정기점검 이후 발생한 오류 안내",
       "detail": "서든어택 공지사항에서 감지된 새 글",
       "time": "01/01 00:00",
       "source": "remote",

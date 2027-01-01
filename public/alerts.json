@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2027-01-01T05:30:33+09:00",
-  "lastCheckedAt": "2027-01-01T05:30:33+09:00",
+  "generatedAt": "2027-01-01T11:00:36+09:00",
+  "lastCheckedAt": "2027-01-01T11:00:36+09:00",
   "source": "scraper",
   "alerts": [
     {
@@ -23,12 +23,31 @@
       "summarySource": "rules"
     },
     {
+      "id": "sudden-attack-5e16b92f0ca9",
+      "game": "서든어택",
+      "kind": "maint",
+      "status": "새 소식",
+      "tone": "neutral",
+      "title": "1/1(금) 정기점검 이후 발생한 오류 안내",
+      "detail": "서든어택 공지사항에서 감지된 새 글",
+      "time": "01/01 00:00",
+      "source": "remote",
+      "barotemId": "3189",
+      "timestamp": "2027-01-01T00:00:00+09:00",
+      "url": "https://notice.nexon.com/Notice/NoticeView?sn=150744",
+      "summary": [
+        "공지 · 01/01 00:00",
+        "1/1(금) 정기점검 이후 발생한 오류 안내"
+      ],
+      "summarySource": "rules"
+    },
+    {
       "id": "dokkaebi-875de5355068",
       "game": "도깨비의세계",
       "kind": "live",
       "status": "라이브",
       "tone": "amber",
-      "title": "2027년 1월 1일(금) 11:00 소통 라이브 방송 안내",
+      "title": "[링크추가] 2027년 1월 1일(금) 11:00 소통 라이브 방송 안내",
       "detail": "카카오게임즈 공지에서 감지된 새 글",
       "time": "12/31 17:00",
       "source": "remote",
@@ -2247,24 +2266,6 @@
       "summary": [
         "방송 · 12/15 14:50",
         "12/14 이PD의 LIVE 방송 Q&A 안내"
-      ],
-      "summarySource": "rules"
-    },
-    {
-      "id": "rf-next-dbf27383ee82",
-      "game": "RF온라인 넥스트",
-      "kind": "maint",
-      "status": "완료",
-      "tone": "green",
-      "title": "12월 16일(수) 업데이트 점검 일정 안내 (완료)",
-      "detail": "안녕하세요. 다시, 낭만의 전장으로 RF 온라인 넥스트입니다. 12월 16일(수) 08:00부터 업데이트 점검이 예정되어 안내해 드립니다. 업데이트 점검 진행 중에는 게임 접속 및 이용이 불가합니다. 용병님의 소중한 캐릭터의 정보 보호를 위하여 점검이 시작되기 전 안전한 장소로 이동하…",
-      "time": "12/15 08:00",
-      "source": "remote",
-      "barotemId": "3614",
-      "timestamp": "2026-12-15T08:00:19+09:00",
-      "url": "https://forum.netmarble.com/rfonlinenext/view/3/23483",
-      "summary": [
-        "업데이트 점검 진행 중에는 게임 접속 및 이용이 불가합니다."
       ],
       "summarySource": "rules"
     }

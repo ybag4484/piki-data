@@ -1,8 +1,27 @@
 {
-  "generatedAt": "2027-01-01T12:00:32+09:00",
-  "lastCheckedAt": "2027-01-01T12:00:32+09:00",
+  "generatedAt": "2027-01-01T12:18:38+09:00",
+  "lastCheckedAt": "2027-01-01T12:18:38+09:00",
   "source": "scraper",
   "alerts": [
+    {
+      "id": "dokkaebi-42c24d61ccde",
+      "game": "도깨비의세계",
+      "kind": "live",
+      "status": "라이브",
+      "tone": "amber",
+      "title": "2027년 1월 1일(금) 소통 라이브 방송 다시보기 및 감사 선물 안내",
+      "detail": "카카오게임즈 공지에서 감지된 새 글",
+      "time": "01/01 12:10",
+      "source": "remote",
+      "barotemId": "4112",
+      "timestamp": "2027-01-01T12:10:00+09:00",
+      "url": "https://bbs.kakaogames.com/ko/1329429/notice/detail?id=8412",
+      "summary": [
+        "방송 · 01/01 12:10",
+        "2027년 1월 1일(금) 소통 라이브 방송 다시보기 및 감사 선물 안내"
+      ],
+      "summarySource": "rules"
+    },
     {
       "id": "lineage-classic-2f19d9bf227c",
       "game": "리니지 클래식",
@@ -2249,25 +2268,6 @@
         "우편함에서 보상 수령 기한 내 수령 필요"
       ],
       "summarySource": "gemini"
-    },
-    {
-      "id": "poe2-5fc2581ffbc3",
-      "game": "패스 오브 엑자일 2 (POE2)",
-      "kind": "live",
-      "status": "라이브",
-      "tone": "amber",
-      "title": "유배자 올림픽 라이브 방송 안내",
-      "detail": "패스 오브 엑자일 2 공식 새소식에서 감지된 새 글",
-      "time": "12/15 16:58",
-      "source": "remote",
-      "barotemId": "3580",
-      "timestamp": "2026-12-15T16:58:30+09:00",
-      "url": "https://poe2.kakaogames.com/kr/news/9429",
-      "summary": [
-        "방송 · 12/15 16:58",
-        "유배자 올림픽 라이브 방송 안내"
-      ],
-      "summarySource": "rules"
     }
   ]
 }

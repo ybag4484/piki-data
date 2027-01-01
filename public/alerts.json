@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2027-01-01T17:10:27+09:00",
-  "lastCheckedAt": "2027-01-01T17:10:27+09:00",
+  "generatedAt": "2027-01-01T18:20:44+09:00",
+  "lastCheckedAt": "2027-01-01T18:20:44+09:00",
   "source": "scraper",
   "alerts": [
     {
@@ -55,10 +55,9 @@
       "timestamp": "2027-01-01T00:00:00+09:00",
       "url": "https://notice.nexon.com/Notice/NoticeView?sn=150744",
       "summary": [
-        "공지 · 01/01 00:00",
-        "1/1(금) 정기점검 이후 발생한 오류 안내"
+        "1/1(금) 정기점검 이후 발생한 게임 내 오류 관련 추가 공지 등록"
       ],
-      "summarySource": "rules"
+      "summarySource": "gemini"
     },
     {
       "id": "sudden-attack-2e736cfe9473",
@@ -315,10 +314,9 @@
       "timestamp": "2026-12-30T00:00:00+09:00",
       "url": "https://cafe.daum.net/odin/CT9G/2041",
       "summary": [
-        "점검 · 완료 · 12/30 00:00",
-        "12/30(수) 정기 점검 완료 안내"
+        "12/30(수) 00:00 정기 점검 완료되어 정상 게임 이용 가능"
       ],
-      "summarySource": "rules"
+      "summarySource": "gemini"
     },
     {
       "id": "lineage-m-cea56a4810f0",

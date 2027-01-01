@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2027-01-01T20:11:49+09:00",
-  "lastCheckedAt": "2027-01-01T20:11:49+09:00",
+  "generatedAt": "2027-01-02T00:50:26+09:00",
+  "lastCheckedAt": "2027-01-02T00:50:26+09:00",
   "source": "scraper",
   "alerts": [
     {
@@ -295,10 +295,9 @@
       "timestamp": "2026-12-30T00:00:00+09:00",
       "url": "https://notice.nexon.com/Notice/NoticeView?sn=150729",
       "summary": [
-        "공지 · 12/30 00:00",
-        "1/1(금) 서든어택 정기점검 안내(오전 4시)"
+        "1/1(금) 오전 4시 정기점검 진행 예정"
       ],
-      "summarySource": "rules"
+      "summarySource": "gemini"
     },
     {
       "id": "odin-371975dab399",

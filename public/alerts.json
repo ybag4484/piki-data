@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2027-01-01T11:00:36+09:00",
-  "lastCheckedAt": "2027-01-01T11:00:36+09:00",
+  "generatedAt": "2027-01-01T12:00:32+09:00",
+  "lastCheckedAt": "2027-01-01T12:00:32+09:00",
   "source": "scraper",
   "alerts": [
     {
@@ -28,7 +28,7 @@
       "kind": "maint",
       "status": "새 소식",
       "tone": "neutral",
-      "title": "1/1(금) 정기점검 이후 발생한 오류 안내",
+      "title": "(추가)1/1(금) 정기점검 이후 발생한 오류 안내",
       "detail": "서든어택 공지사항에서 감지된 새 글",
       "time": "01/01 00:00",
       "source": "remote",
@@ -38,6 +38,25 @@
       "summary": [
         "공지 · 01/01 00:00",
         "1/1(금) 정기점검 이후 발생한 오류 안내"
+      ],
+      "summarySource": "rules"
+    },
+    {
+      "id": "sudden-attack-2e736cfe9473",
+      "game": "서든어택",
+      "kind": "maint",
+      "status": "새 소식",
+      "tone": "neutral",
+      "title": "1/1(금) 오류 수정을 위한 순차점검 안내(오후 1시)",
+      "detail": "서든어택 공지사항에서 감지된 새 글",
+      "time": "01/01 00:00",
+      "source": "remote",
+      "barotemId": "3189",
+      "timestamp": "2027-01-01T00:00:00+09:00",
+      "url": "https://notice.nexon.com/Notice/NoticeView?sn=150745",
+      "summary": [
+        "공지 · 01/01 00:00",
+        "1/1(금) 오류 수정을 위한 순차점검 안내(오후 1시)"
       ],
       "summarySource": "rules"
     },
@@ -2247,25 +2266,6 @@
       "summary": [
         "방송 · 12/15 16:58",
         "유배자 올림픽 라이브 방송 안내"
-      ],
-      "summarySource": "rules"
-    },
-    {
-      "id": "eclipse-5a98c94da42e",
-      "game": "이클립스:더 어웨이크닝",
-      "kind": "live",
-      "status": "라이브",
-      "tone": "amber",
-      "title": "12/14 이PD의 LIVE 방송 Q&A 안내",
-      "detail": "MMORPG의 새로운 기준 안녕하세요. 입니다. 론칭 100일을 함께해 주신 구원자님들께 진심으로 감사드립니다. 12/14 론칭 100일 기념 LIVE 방송에서 나눈 주요 질문과 답변을 안내해 드립니다. 1. 12/16 업데이트 내용 항목 구분 내용 카스티아 지역 확장 Q 카스티아는…",
-      "time": "12/15 14:50",
-      "source": "remote",
-      "barotemId": "4076",
-      "timestamp": "2026-12-15T14:50:01+09:00",
-      "url": "https://page.onstove.com/eclipse/kr/view/14679249",
-      "summary": [
-        "방송 · 12/15 14:50",
-        "12/14 이PD의 LIVE 방송 Q&A 안내"
       ],
       "summarySource": "rules"
     }

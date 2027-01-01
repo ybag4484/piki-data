@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2027-01-01T14:20:22+09:00",
-  "lastCheckedAt": "2027-01-01T14:20:22+09:00",
+  "generatedAt": "2027-01-01T17:10:27+09:00",
+  "lastCheckedAt": "2027-01-01T17:10:27+09:00",
   "source": "scraper",
   "alerts": [
     {
@@ -17,10 +17,10 @@
       "timestamp": "2027-01-01T12:10:00+09:00",
       "url": "https://bbs.kakaogames.com/ko/1329429/notice/detail?id=8412",
       "summary": [
-        "방송 · 01/01 12:10",
-        "2027년 1월 1일(금) 소통 라이브 방송 다시보기 및 감사 선물 안내"
+        "2027년 1월 1일(금) 진행된 소통 라이브 방송 다시보기 영상 공개",
+        "소통 라이브 방송 시청에 따른 감사 선물 지급 안내"
       ],
-      "summarySource": "rules"
+      "summarySource": "gemini"
     },
     {
       "id": "lineage-classic-2f19d9bf227c",
@@ -74,10 +74,9 @@
       "timestamp": "2027-01-01T00:00:00+09:00",
       "url": "https://notice.nexon.com/Notice/NoticeView?sn=150745",
       "summary": [
-        "공지 · 01/01 00:00",
-        "1/1(금) 오류 수정을 위한 순차점검 안내(오후 1시)"
+        "1/1(금) 오후 1시 오류 수정을 위한 순차점검 진행"
       ],
-      "summarySource": "rules"
+      "summarySource": "gemini"
     },
     {
       "id": "dokkaebi-875de5355068",
@@ -167,10 +166,9 @@
       "timestamp": "2026-12-31T00:00:00+09:00",
       "url": "https://maplestory.nexon.com/News/Notice/All/150733",
       "summary": [
-        "점검 · 예정 · 12/30 00:00",
-        "12/31(목) 챌린저스 월드 서버점검"
+        "12/31(목) 04:00~04:30에 진행된 챌린저스 월드 서버점검 완료"
       ],
-      "summarySource": "rules"
+      "summarySource": "gemini"
     },
     {
       "id": "maple-story-60c0241be18b",

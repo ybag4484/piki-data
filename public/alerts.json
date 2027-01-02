@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2027-01-02T00:50:26+09:00",
-  "lastCheckedAt": "2027-01-02T00:50:26+09:00",
+  "generatedAt": "2027-01-02T17:00:32+09:00",
+  "lastCheckedAt": "2027-01-02T17:00:32+09:00",
   "source": "scraper",
   "alerts": [
     {
@@ -368,10 +368,9 @@
       "timestamp": "2026-12-29T18:55:00+09:00",
       "url": "https://bbs.kakaogames.com/ko/1329429/notice/detail?id=8383",
       "summary": [
-        "공지 · 12/29 18:55",
-        "12월 30일(수) 정기 점검 안내"
+        "12월 30일(수) 진행 예정이었던 정기 점검이 완료되었습니다."
       ],
-      "summarySource": "rules"
+      "summarySource": "gemini"
     },
     {
       "id": "eclipse-3916fc71a5a2",
@@ -423,9 +422,9 @@
       "timestamp": "2026-12-29T08:00:17+09:00",
       "url": "https://forum.netmarble.com/rfonlinenext/view/3/23631",
       "summary": [
-        "업데이트 점검 진행 중에는 게임 접속 및 이용이 불가합니다."
+        "12월 30일(수) 08:00부터 진행된 업데이트 점검이 완료되었습니다."
       ],
-      "summarySource": "rules"
+      "summarySource": "gemini"
     },
     {
       "id": "sol-enchant-08b3cab1816f",

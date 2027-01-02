@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2027-01-02T17:10:24+09:00",
-  "lastCheckedAt": "2027-01-02T17:10:24+09:00",
+  "generatedAt": "2027-01-02T17:20:22+09:00",
+  "lastCheckedAt": "2027-01-02T17:20:22+09:00",
   "source": "scraper",
   "alerts": [
     {
@@ -439,10 +439,9 @@
       "timestamp": "2026-12-29T06:50:16+09:00",
       "url": "https://forum.netmarble.com/sol/view/2/12781",
       "summary": [
-        "점검 · 완료 · 12/29 06:50",
-        "12월 30일(수) 업데이트 점검 안내"
+        "점검 완료에 따른 보상 지급 진행"
       ],
-      "summarySource": "rules"
+      "summarySource": "gemini"
     },
     {
       "id": "mabinogi-1235e4b872e4",
